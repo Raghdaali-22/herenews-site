@@ -12,6 +12,13 @@ eleventyExcludeFromCollections: true
 {%- for item in collections.publications %}
   <url><loc>{{ site.url }}{{ item | pubUrl }}</loc>{% if item.data.date %}<lastmod>{{ item.data.date | isoDate }}</lastmod>{% endif %}</url>
 {%- endfor %}
+  <url><loc>{{ site.url }}/businesses/</loc></url>
+{%- for biz in collections.businesses %}
+  <url><loc>{{ site.url }}/businesses/{{ biz | pageSlug }}/</loc></url>
+{%- endfor %}
+{%- if advertise.published %}
+  <url><loc>{{ site.url }}/advertise.html</loc></url>
+{%- endif %}
 {%- for group in collections.categoryList %}
   <url><loc>{{ site.url }}/publications/category/{{ group.slug }}/</loc></url>
 {%- endfor %}

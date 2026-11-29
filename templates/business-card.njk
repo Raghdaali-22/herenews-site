@@ -1,0 +1,19 @@
+{#- One business in the directory. Expects: biz -#}
+{%- set bd = biz.data %}
+{%- set bizUrl = "/businesses/" + (biz | pageSlug) + "/" %}
+<article class="card business-card{% if bd | isPartner %} is-partner{% endif %}" data-business="{{ bd.title | escape }}" data-business-type="{{ bd.business_type | default('') | escape }}">
+  {% if bd.image %}<a href="{{ bizUrl }}" class="business-card-photo"><img src="{{ bd.image | escape }}" alt="" loading="lazy"></a>{% endif %}
+  <div class="business-card-head">
+    {% if bd.logo %}<img class="business-logo" src="{{ bd.logo | escape }}" alt="" loading="lazy">{% endif %}
+    <div>
+      <p class="small business-meta">
+        {%- if bd | tierLabel %}<span class="partner-badge">{{ bd | tierLabel }}</span>{% endif -%}
+        {{ bd.business_type | default('') | escape }}{% if bd.location %} · {{ bd.location | escape }}{% endif %}
+      </p>
+      <h2><a href="{{ bizUrl }}">{{ bd.title | escape }}</a></h2>
+    </div>
+  </div>
+  {% if bd.description %}<p>{{ bd.description | escape }}</p>{% endif %}
+  {% if bd.offer | offerActive %}<p class="business-offer-teaser"><strong>Reader offer:</strong> {{ bd.offer.title | escape }}</p>{% endif %}
+  <a class="publication-read" href="{{ bizUrl }}">View business →</a>
+</article>

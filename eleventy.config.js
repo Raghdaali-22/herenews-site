@@ -79,8 +79,20 @@ function readSettings(name) {
 const SETTINGS = {
   categories: asList(readSettings("categories").categories),
   locations: asList(readSettings("locations").locations),
-  showLocalMenu: readSettings("locations").show_menu === true
+  showLocalMenu: readSettings("locations").show_menu === true,
+  advertise: readSettings("advertise")
 };
+
+// Business directory: paying partners first.
+const TIERS = {
+  featured: { rank: 0, label: "Featured Partner", partner: true },
+  sponsor: { rank: 1, label: "Partner", partner: true },
+  listing: { rank: 2, label: "", partner: false },
+  free: { rank: 3, label: "", partner: false }
+};
+function tierOf(data) {
+  return TIERS[data && data.tier] || TIERS.listing;
+}
 
 function plainText(value) {
   return String(value || "")
@@ -210,6 +222,13 @@ function adsFor(ads, context, placement, limit) {
     candidates = live.filter(ad => ad.slug === sponsor || ad.id === sponsor).map(ad => ({ ad, score: 100 }));
   } else {
     candidates = live
+      // Area targeting: an ad limited to some areas only runs next to stories
+      // from those areas, never on general lists that every reader sees.
+      .filter(ad => {
+        const areas = asList(ad.locations).map(a => String(a).trim().toLowerCase());
+        if (!areas.length) return true;
+        return !!context.location && areas.includes(String(context.location).trim().toLowerCase());
+      })
       .filter(ad => {
         const langs = asList(ad.languages);
         if (!contextLang || langs.length === 0) return true;
@@ -299,6 +318,7 @@ module.exports = function(eleventyConfig) {
   // Settings the editor preview and the reader's browser also read.
   eleventyConfig.addPassthroughCopy({ "content/settings": "data" });
   eleventyConfig.addGlobalData("settings", SETTINGS);
+  eleventyConfig.addGlobalData("advertise", SETTINGS.advertise);
   // Writers with a profile page: bylines link there, and search engines are
   // told it's the same person as the listed profiles (sameAs).
   const AUTHORS = {
@@ -343,6 +363,24 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addCollection("series", collection =>
     collection.getFilteredByGlob("./content/series/*.md")
       .sort((a, b) => String(a.data.title || "").localeCompare(String(b.data.title || ""))));
+
+  // Local business directory (Businesses & Sponsors in the editor).
+  eleventyConfig.addCollection("businesses", collection =>
+    collection.getFilteredByGlob("./content/businesses/*.md")
+      .filter(item => item.data.active !== false)
+      .map(item => {
+        const d = item.data;
+        if (!d.location && d.address) {
+          const guess = smart.suggestLocation({ title: `${d.address} ${d.address}` }, SETTINGS.locations);
+          if (guess) d.location = guess.name;
+        }
+        for (const key of ["logo", "image"]) {
+          if (d[key] && !assetExists(d[key])) { warnMissing(d[key], item.inputPath); d[key] = ""; }
+        }
+        return item;
+      })
+      .sort((a, b) => tierOf(a.data).rank - tierOf(b.data).rank ||
+        String(a.data.title || "").localeCompare(String(b.data.title || ""))));
 
   eleventyConfig.addCollection("advertisements", collection =>
     collection.getFilteredByGlob("./content/ads/*.md"));
@@ -396,6 +434,21 @@ module.exports = function(eleventyConfig) {
       locations: SETTINGS.locations.map(loc => ({ ...loc, stories: counts[String(loc.name || "").trim().toLowerCase()] || 0 }))
     };
   });
+  eleventyConfig.addFilter("tierLabel", data => tierOf(data).label);
+  eleventyConfig.addFilter("isPartner", data => tierOf(data).partner);
+  eleventyConfig.addFilter("mapsUrl", (name, address) =>
+    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([name, address].filter(Boolean).join(", "))}`);
+  eleventyConfig.addFilter("telHref", phone => {
+    const digits = String(phone || "").replace(/[^0-9+]/g, "");
+    return digits ? `tel:${digits}` : "";
+  });
+  eleventyConfig.addFilter("offerActive", offer => {
+    if (!offer || !offer.title) return false;
+    const until = toTime(offer.valid_until);
+    return until === null || until > Date.now();
+  });
+  eleventyConfig.addFilter("lines", value => String(value || "").split(/\n+/).map(l => l.trim()).filter(Boolean));
+  eleventyConfig.addFilter("businessTypes", items => [...new Set(asList(items).map(i => i.data.business_type).filter(Boolean))].sort());
   eleventyConfig.addFilter("newestFirst", items =>
     asList(items).slice().sort((a, b) => new Date(b.data.date || 0) - new Date(a.data.date || 0)));
   // Items published within the last `hours` hours of this build (Google News sitemaps cover 2 days).

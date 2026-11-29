@@ -6,7 +6,9 @@
  * Events (all carry page_path):
  *   ad_impression   an ad became visible    ad_id, ad_advertiser, ad_slot
  *   ad_click        an ad was clicked       ad_id, ad_advertiser, ad_slot, link_url
- *   outbound_click  a link off the site     link_url, link_domain, link_text, link_kind
+ *   outbound_click  a link off the site     link_url, link_domain, link_text, link_kind,
+ *                                           business (directory pages), package (Advertise page)
+ *   offer_code_copy "Copy code" on an offer  business, code
  *   search          site search used        search_term, search_results
  *   read_progress   article read to 25/50/75/100%   percent, article_title
  *
@@ -16,7 +18,7 @@
 (function () {
   var SITE_HOST = 'herenews.net';
   // Don't add labels to links where they're pointless or could break things.
-  var NO_UTM = /(^|\.)(google\.[a-z.]+|goo\.gl|youtube\.com|youtu\.be|facebook\.com|instagram\.com|linkedin\.com|x\.com|twitter\.com|wikipedia\.org|whatsapp\.com|wa\.me|apple\.com|github\.com|decapbridge\.com)$/i;
+  var NO_UTM = /(^|\.)(google\.[a-z.]+|goo\.gl|youtube\.com|youtu\.be|facebook\.com|instagram\.com|linkedin\.com|x\.com|twitter\.com|wikipedia\.org|whatsapp\.com|wa\.me|apple\.com|github\.com|decapbridge\.com|stripe\.com)$/i;
 
   window.dataLayer = window.dataLayer || [];
   function send(event, data) {
@@ -78,7 +80,9 @@
       link_url: url.href,
       link_domain: url.hostname || url.protocol.replace(':', ''),
       link_text: (link.textContent || '').trim().slice(0, 100),
-      link_kind: link.getAttribute('data-track-kind') || kind
+      link_kind: link.getAttribute('data-track-kind') || kind,
+      business: (link.closest('[data-business]') || { getAttribute: function () { return ''; } }).getAttribute('data-business') || undefined,
+      package: link.getAttribute('data-package') || undefined
     });
   }, true);
 

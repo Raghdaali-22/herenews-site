@@ -1,0 +1,33 @@
+{
+  "published": false,
+  "headline": "Reach Springfield readers with Here News",
+  "intro": "Here News is independent local journalism from Springfield, Virginia. Partner with us to put your business in front of neighbours who read local news, with clear monthly reports on how many people saw and acted on your listing.",
+  "contact_email": "thehonanews@gmail.com",
+  "packages": [
+    {
+      "name": "Local Listing",
+      "price": "50",
+      "period": "month",
+      "features": ["Your business page in the Here News local directory", "Map, call, website and menu buttons", "Listed in your neighbourhood and category"],
+      "stripe_link": "",
+      "highlight": false
+    },
+    {
+      "name": "Sponsor",
+      "price": "150",
+      "period": "month",
+      "features": ["Everything in Local Listing", "Ads next to relevant Springfield stories", "An exclusive offer for Here News readers", "“Partner” badge, listed above regular listings", "Monthly performance report"],
+      "stripe_link": "",
+      "highlight": true
+    },
+    {
+      "name": "Featured Partner",
+      "price": "300",
+      "period": "month",
+      "features": ["Everything in Sponsor", "Featured at the top of the directory", "Highest ad priority in your area", "Mentions in relevant community round-ups, clearly labelled as sponsored"],
+      "stripe_link": "",
+      "highlight": false
+    }
+  ],
+  "fine_print": "Prices are introductory and may change. Sponsorship never buys news coverage: Here News reporting stays independent, and all paid placements are labelled."
+}
