@@ -12,7 +12,7 @@ description: "Shop Early, Beat the Rain: Sunday's Forecast Favors Springfield
 featured: false
 pinned: false
 author: Ali Gamal
-image: /assets/uploads/20261128-145649-target-20261129-032855.jpg
+image: /assets/uploads/20261128-145649-target-20261129-033345.jpg
 image_size: medium
 ads: true
 ---
