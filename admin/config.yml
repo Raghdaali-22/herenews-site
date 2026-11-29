@@ -469,6 +469,14 @@ collections:
     label: "Site Settings"
     editor: { preview: false }
     files:
+      - name: "donations"
+        label: "Donations"
+        file: "content/settings/donations.json"
+        description: "The Thigmo donation widget: the floating Donate button and the Support buttons on the About, Here News Project and Scientific Project pages and at the end of articles."
+        fields:
+          - { label: "Show donations on the site", name: "enabled", widget: "boolean", default: false, required: false, hint: "Off: no Donate button or Support buttons anywhere. Turn on once donation plans are set up in Thigmo." }
+          - { label: "Floating button text", name: "button_text", widget: "string", default: "Donate Now", required: false }
+          - { label: "Thigmo business ID", name: "business_id", widget: "string", hint: "From the Thigmo embed code (data-business-id). Only change this if the Thigmo account changes." }
       - name: "categories"
         label: "Categories"
         file: "content/settings/categories.json"
