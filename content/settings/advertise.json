@@ -1,31 +1,46 @@
 {
-  "published": false,
-  "headline": "Reach Springfield readers with Here News",
-  "intro": "Here News is independent local journalism from Springfield, Virginia. Partner with us to put your business in front of neighbours who read local news, with clear monthly reports on how many people saw and acted on your listing.",
+  "published": true,
+  "headline": "Reach local readers with Here News",
+  "intro": "Here News is independent local journalism. Partner with us to put your business in front of neighbours who read local news, with clear monthly reports on how many people saw and acted on your listing.",
   "contact_email": "thehonanews@gmail.com",
   "packages": [
     {
       "name": "Local Listing",
-      "price": "50",
+      "price": "5",
       "period": "month",
-      "features": ["Your business page in the Here News local directory", "Map, call, website and menu buttons", "Listed in your neighbourhood and category"],
-      "stripe_link": "",
+      "features": [
+        "Your business page in the Here News local directory",
+        "Map, call, website and menu buttons",
+        "Listed in your neighbourhood and category"
+      ],
+      "stripe_link": "https://buy.stripe.com/cNi8wQ6Rl4ty1pegqD3oA00",
       "highlight": false
     },
     {
       "name": "Sponsor",
-      "price": "150",
+      "price": "50",
       "period": "month",
-      "features": ["Everything in Local Listing", "Ads next to relevant Springfield stories", "An exclusive offer for Here News readers", "“Partner” badge, listed above regular listings", "Monthly performance report"],
-      "stripe_link": "",
+      "features": [
+        "Everything in Local Listing",
+        "Ads next to relevant stories",
+        "An exclusive offer for Here News readers",
+        "“Partner” badge, listed above regular listings",
+        "Monthly performance report"
+      ],
+      "stripe_link": "https://buy.stripe.com/8x29AU0sX9NS0lader3oA01",
       "highlight": true
     },
     {
       "name": "Featured Partner",
-      "price": "300",
+      "price": "150",
       "period": "month",
-      "features": ["Everything in Sponsor", "Featured at the top of the directory", "Highest ad priority in your area", "Mentions in relevant community round-ups, clearly labelled as sponsored"],
-      "stripe_link": "",
+      "features": [
+        "Everything in Sponsor",
+        "Featured at the top of the directory",
+        "Highest ad priority in your area",
+        "Mentions in relevant community round-ups, clearly labelled as sponsored"
+      ],
+      "stripe_link": "https://buy.stripe.com/14A8wQa3x0did7Wcan3oA02",
       "highlight": false
     }
   ],
