@@ -1,0 +1,56 @@
+---
+layout: layout.njk
+title: Local Businesses
+description: "Local businesses in Springfield, VA and nearby: places to eat, shop and get things done, with offers for Here News readers."
+permalink: /businesses/index.html
+eleventyExcludeFromCollections: true
+---
+<section class="publication-heading">
+  <span class="kicker"><span class="dot" aria-hidden="true"></span> Local businesses</span>
+  <h1>Around Springfield.</h1>
+  <p class="lede">Places to eat, shop and get things done near you, with offers for Here News readers.</p>
+</section>
+
+{%- set types = collections.businesses | businessTypes %}
+{%- if collections.businesses.length %}
+{%- if types.length > 1 %}
+<nav class="taxonomy-nav business-filter" aria-label="Filter businesses by type" data-business-filter>
+  <button type="button" class="pill active" data-type="">All</button>
+  {%- for t in types %}
+  <button type="button" class="pill" data-type="{{ t | escape }}">{{ t | escape }}</button>
+  {%- endfor %}
+</nav>
+{%- endif %}
+<div class="publication-grid business-grid">
+  {%- for biz in collections.businesses %}
+  {% include "business-card.njk" %}
+  {%- endfor %}
+</div>
+<p class="small directory-note">Businesses marked <span class="partner-badge">Partner</span> support Here News. Paid listings never affect our reporting.</p>
+{%- else %}
+<div class="card">
+  <p>Local business listings are coming soon.</p>
+  <p class="small">Own a business in Springfield or nearby? {% if advertise.published %}<a href="/advertise.html">See how to get listed →</a>{% else %}Email <a href="mailto:{{ advertise.contact_email | default('thehonanews@gmail.com') }}">{{ advertise.contact_email | default('thehonanews@gmail.com') }}</a> to get listed.{% endif %}</p>
+</div>
+{%- endif %}
+
+{%- if collections.businesses.length and advertise.published %}
+<p class="small directory-note">Own a business? <a href="/advertise.html">Get listed on Here News →</a></p>
+{%- endif %}
+
+<script>
+  // Filter by type of business, without leaving the page.
+  (function () {
+    var nav = document.querySelector('[data-business-filter]');
+    if (!nav) return;
+    nav.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-type]');
+      if (!btn) return;
+      var type = btn.getAttribute('data-type');
+      nav.querySelectorAll('[data-type]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+      document.querySelectorAll('.business-card').forEach(function (card) {
+        card.hidden = !!type && card.getAttribute('data-business-type') !== type;
+      });
+    });
+  })();
+</script>

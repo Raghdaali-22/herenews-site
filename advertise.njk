@@ -1,0 +1,48 @@
+---
+layout: layout.njk
+title: Advertise with Here News
+description: "Sponsorship and local listing packages for businesses in Springfield, VA and nearby."
+permalink: /advertise.html
+eleventyExcludeFromCollections: true
+eleventyComputed:
+  noindex: "{{ not advertise.published }}"
+---
+{%- set email = advertise.contact_email | default('thehonanews@gmail.com') %}
+{%- if not advertise.published %}
+<p class="notice preview-banner">Preview: this page isn't published yet. Turn it on in the editor under Site Settings → Advertise page &amp; packages.</p>
+{%- endif %}
+<section class="publication-heading">
+  <span class="kicker"><span class="dot" aria-hidden="true"></span> For local businesses</span>
+  <h1>{{ advertise.headline | default('Advertise with Here News') | escape }}</h1>
+  {% for para in advertise.intro | default('') | paragraphs %}<p class="lede">{{ para | escape }}</p>{% endfor %}
+</section>
+
+<div class="package-grid">
+  {%- for pkg in advertise.packages | asList %}
+  <section class="card package{% if pkg.highlight %} package-highlight{% endif %}" aria-label="{{ pkg.name | escape }}">
+    {% if pkg.highlight %}<p class="package-flag">Most popular</p>{% endif %}
+    <h2>{{ pkg.name | escape }}</h2>
+    <p class="package-price"><span class="amount">${{ pkg.price | escape }}</span>{% if pkg.period and pkg.period != 'one-time' %}<span class="per"> / {{ pkg.period | escape }}</span>{% endif %}</p>
+    <ul class="package-features">
+      {%- for f in pkg.features | asList %}<li>{{ f | escape }}</li>{% endfor %}
+    </ul>
+    {%- if pkg.stripe_link %}
+    <a class="btn{% if pkg.highlight %} primary{% endif %} package-cta" href="{{ pkg.stripe_link | escape }}" target="_blank" rel="noopener" data-track-kind="subscribe" data-package="{{ pkg.name | escape }}">Get started</a>
+    {%- else %}
+    <a class="btn{% if pkg.highlight %} primary{% endif %} package-cta" href="mailto:{{ email }}?subject={{ ('Here News ' + pkg.name) | urlencode }}" data-track-kind="email" data-package="{{ pkg.name | escape }}">Get in touch</a>
+    {%- endif %}
+  </section>
+  {%- endfor %}
+</div>
+
+<section class="card advertise-how">
+  <h2>How it works</h2>
+  <ol>
+    <li><strong>Choose a package</strong> and subscribe. You can cancel any time.</li>
+    <li><strong>We set up your listing</strong>, your ads and, if you'd like, a reader offer with the code <strong>HERENEWS</strong>.</li>
+    <li><strong>Each month you get a report</strong>: how many readers saw your listing and ads, and how many tapped to call, get directions or visit your website.</li>
+  </ol>
+  <p class="small">Questions? Email <a href="mailto:{{ email }}">{{ email }}</a>.</p>
+</section>
+
+{% if advertise.fine_print %}<p class="small directory-note">{{ advertise.fine_print | escape }}</p>{% endif %}

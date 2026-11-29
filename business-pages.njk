@@ -1,0 +1,92 @@
+---
+layout: layout.njk
+pagination:
+  data: collections.businesses
+  size: 1
+  alias: biz
+  addAllPagesToCollections: false
+permalink: "businesses/{{ biz | pageSlug }}/index.html"
+eleventyComputed:
+  title: "{{ biz.data.title }}"
+  description: "{{ biz.data.description }}"
+  ogImage: "{{ biz.data.image or biz.data.logo }}"
+---
+{%- set bd = biz.data %}
+{%- set canonical = page.url | absoluteUrl(site.url) %}
+<article class="publication-article business-page" data-business="{{ bd.title | escape }}">
+  <p class="article-back"><a href="/businesses/">← Local businesses</a></p>
+
+  <div class="business-header">
+    {% if bd.logo %}<img class="business-logo business-logo-lg" src="{{ bd.logo | escape }}" alt="{{ bd.title | escape }} logo">{% endif %}
+    <div>
+      <p class="small article-meta">
+        {%- if bd | tierLabel %}<span class="partner-badge">{{ bd | tierLabel }}</span>{% endif -%}
+        {{ bd.business_type | default('') | escape }}{% if bd.location %} · {{ bd.location | escape }}{% endif %}
+      </p>
+      <h1>{{ bd.title | escape }}</h1>
+    </div>
+  </div>
+  {% if bd.description %}<p class="article-subtitle">{{ bd.description | escape }}</p>{% endif %}
+
+  <div class="btn-row business-actions">
+    {%- if bd.phone %}<a class="btn primary" href="{{ bd.phone | telHref }}" data-track-kind="call">Call {{ bd.phone | escape }}</a>{% endif %}
+    {%- if bd.address %}<a class="btn" href="{{ bd.title | mapsUrl(bd.address) }}" target="_blank" rel="noopener" data-track-kind="directions">Directions</a>{% endif %}
+    {%- if bd.website %}<a class="btn" href="{{ bd.website | escape }}" target="_blank" rel="noopener" data-track-kind="website">Website</a>{% endif %}
+    {%- if bd.menu_url %}<a class="btn" href="{{ bd.menu_url | escape }}" target="_blank" rel="noopener" data-track-kind="menu">Menu</a>{% endif %}
+    {%- if bd.booking_url %}<a class="btn" href="{{ bd.booking_url | escape }}" target="_blank" rel="noopener" data-track-kind="booking">Book / Order</a>{% endif %}
+  </div>
+
+  {% if bd.offer | offerActive %}
+  <section class="business-offer" aria-label="Here News reader offer">
+    <p class="ad-label">{% if bd | isPartner %}Partner offer{% else %}Reader offer{% endif %} · Here News readers</p>
+    <h2>{{ bd.offer.title | escape }}</h2>
+    {% if bd.offer.code %}
+    <p class="offer-code-row">Show this or mention the code at checkout:
+      <span class="offer-code" data-offer-code>{{ bd.offer.code | escape }}</span>
+      <button type="button" class="btn offer-copy" data-copy-code="{{ bd.offer.code | escape }}">Copy code</button>
+    </p>
+    {% endif %}
+    {% if bd.offer.terms %}<p class="small">{{ bd.offer.terms | escape }}</p>{% endif %}
+    {% if bd.offer.valid_until %}<p class="small">Valid until {{ bd.offer.valid_until | shortDate }}.</p>{% endif %}
+  </section>
+  {% endif %}
+
+  {% if bd.image %}
+  <figure class="publication-cover-wrapper cover-large"><img class="publication-cover" src="{{ bd.image | escape }}" alt="{{ bd.title | escape }}"></figure>
+  {% endif %}
+
+  <div class="business-details">
+    {% if bd.address %}<div><h2 class="small-heading">Address</h2><p>{{ bd.address | escape }}</p></div>{% endif %}
+    {% set hours = bd.hours | lines %}
+    {% if hours.length %}<div><h2 class="small-heading">Hours</h2>{% for h in hours %}<p>{{ h | escape }}</p>{% endfor %}</div>{% endif %}
+    {% if bd.instagram or bd.facebook %}<div><h2 class="small-heading">Follow</h2><p>
+      {%- if bd.instagram %}<a href="{{ bd.instagram | escape }}" target="_blank" rel="noopener" data-track-kind="instagram">Instagram</a>{% endif %}
+      {%- if bd.instagram and bd.facebook %} · {% endif %}
+      {%- if bd.facebook %}<a href="{{ bd.facebook | escape }}" target="_blank" rel="noopener" data-track-kind="facebook">Facebook</a>{% endif %}
+    </p></div>{% endif %}
+  </div>
+
+  {% if biz.templateContent | trim %}
+  <div class="publication-body">{{ biz.templateContent | safe }}</div>
+  {% endif %}
+
+  {% if bd | isPartner %}
+  <p class="small directory-note">{{ bd.title | escape }} is a Here News partner and supports our local journalism. Partners don't influence our reporting.</p>
+  {% endif %}
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":{{ bd.title | json | safe }},"url":{{ canonical | json | safe }}{% if bd.description %},"description":{{ bd.description | json | safe }}{% endif %}{% if bd.address %},"address":{{ bd.address | json | safe }}{% endif %}{% if bd.phone %},"telephone":{{ bd.phone | json | safe }}{% endif %}{% if bd.image or bd.logo %},"image":{{ ((bd.image or bd.logo) | absoluteUrl(site.url)) | json | safe }}{% endif %}{% set same = [bd.website, bd.instagram, bd.facebook] | select | list %}{% if same.length %},"sameAs":{{ same | json | safe }}{% endif %}}</script>
+</article>
+
+<script>
+  // "Copy code" button for the reader offer.
+  (function () {
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-copy-code]');
+      if (!btn) return;
+      var code = btn.getAttribute('data-copy-code');
+      var done = function () { btn.textContent = 'Copied!'; setTimeout(function () { btn.textContent = 'Copy code'; }, 2000); };
+      if (navigator.clipboard) navigator.clipboard.writeText(code).then(done, done); else done();
+      if (window.hereTrack) window.hereTrack('offer_code_copy', { business: {{ bd.title | json | safe }}, code: code });
+    });
+  })();
+</script>

@@ -776,3 +776,57 @@ button.btn{ font: inherit; font-weight: 700; cursor: pointer; }
 .thigmo-donation-empty a{ color: #1e1d1c !important; text-decoration: underline !important; }
 .thigmo-donation-spinner{ border-top-color: #1e1d1c !important; }
 body.has-donate footer{ padding-bottom: 96px; }
+
+/* ---------- Local business directory ---------- */
+.partner-badge{
+  display:inline-block; margin-right:8px; padding:1px 9px; border-radius:999px;
+  background:#1e1d1c; color:#fff; font-size:12px; letter-spacing:.02em; vertical-align:1px;
+}
+.business-card{ display:flex; flex-direction:column; gap:10px; }
+.business-card.is-partner{ border-color: rgba(30,29,28,.35); }
+.business-card-photo img{ display:block; width:100%; aspect-ratio:16/10; height:auto; object-fit:cover; border-radius:12px; margin:0; }
+.business-card-head{ display:flex; gap:12px; align-items:center; }
+.business-card h2{ font-size:22px; line-height:1.2; margin:2px 0 0; }
+.business-card p{ margin:0; }
+.business-meta{ margin:0; }
+.business-logo{ width:52px; height:52px; object-fit:contain; border-radius:12px; background:#fff; border:1px solid var(--line); flex:none; margin:0 !important; }
+.business-logo-lg{ width:84px; height:84px; }
+.business-offer-teaser{ font-size:15px; color:var(--text); }
+.directory-note{ margin-top:22px; }
+
+.business-header{ display:flex; gap:18px; align-items:center; }
+.business-header h1{ margin:4px 0 0; }
+.business-actions{ margin: 6px 0 26px; }
+.business-offer{
+  margin: 0 0 28px; padding: 20px 22px; border-radius: var(--radius);
+  background:#fff; border: 2px dashed rgba(30,29,28,.35);
+}
+.business-offer h2{ margin: 4px 0 10px; font-size: 26px; }
+.offer-code-row{ display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin: 0 0 8px; }
+.offer-code{ font: 700 20px/1 ui-monospace, Menlo, Consolas, monospace; letter-spacing:.08em; padding:8px 14px; border-radius:10px; background:#f5f2e8; border:1px solid var(--line); }
+.offer-copy{ padding: 8px 14px; box-shadow:none; }
+.business-details{ display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px 28px; margin: 8px 0 18px; }
+.business-details p{ margin: 0 0 4px; }
+.small-heading{ font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 6px; }
+@media (max-width: 560px){
+  .business-header{ align-items:flex-start; }
+  .business-logo-lg{ width:64px; height:64px; }
+}
+
+/* ---------- Advertise page ---------- */
+.preview-banner{ margin: 0 0 18px; }
+.package-grid{ display:grid; gap:18px; grid-template-columns: 1fr; margin-bottom: 26px; }
+@media (min-width: 860px){ .package-grid{ grid-template-columns: repeat(3, minmax(0,1fr)); align-items: stretch; } }
+.package{ display:flex; flex-direction:column; gap:8px; position:relative; }
+.package-highlight{ border: 2px solid #1e1d1c; }
+.package-flag{ position:absolute; top:-12px; left:20px; margin:0; padding:2px 12px; border-radius:999px; background:#1e1d1c; color:#fff; font-size:13px; }
+.package h2{ margin: 6px 0 0; font-size: 24px; }
+.package-price{ margin:0; }
+.package-price .amount{ font-size: 40px; font-weight: 700; }
+.package-price .per{ color: var(--muted); }
+.package-features{ margin: 6px 0 16px; padding-left: 20px; color: var(--muted); }
+.package-features li{ margin: 4px 0; }
+.package-cta{ margin-top:auto; align-self:flex-start; }
+.advertise-how ol{ padding-left: 22px; }
+.advertise-how li{ margin: 6px 0; }
+button.pill{ font: inherit; font-size: 14px; cursor: pointer; }

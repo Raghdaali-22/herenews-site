@@ -259,6 +259,88 @@ collections:
       - { label: "Description", name: "description", widget: "text", required: false }
       - { label: "Cover Image", name: "image", widget: "image", required: false }
 
+  - name: "businesses"
+    label: "Businesses & Sponsors"
+    label_singular: "Business"
+    folder: "content/businesses"
+    create: true
+    slug: "{{fields.slug}}"
+    preview_path: "businesses/{{filename}}/"
+    extension: "md"
+    format: "frontmatter"
+    summary: "{{title}} — {{tier}}"
+    sortable_fields: ["title", "tier", "partner_since"]
+    view_groups:
+      - { label: "Package", field: "tier" }
+      - { label: "Type", field: "business_type" }
+    fields:
+      # ---- Basics ----
+      - { label: "Business name", name: "title", widget: "string" }
+      - label: "URL name (English letters, numbers, dashes)"
+        name: "slug"
+        widget: "string"
+        hint: "Used in the web address, e.g. shawarma-taco → herenews.net/businesses/shawarma-taco/"
+        pattern: ["^[a-z0-9]+(?:-[a-z0-9]+)*$", "Use lowercase English letters, numbers and single dashes only (no spaces)."]
+      - label: "Package"
+        name: "tier"
+        widget: "select"
+        default: "listing"
+        options:
+          - { label: "Featured Partner", value: "featured" }
+          - { label: "Sponsor", value: "sponsor" }
+          - { label: "Local Listing", value: "listing" }
+          - { label: "Free listing (not paying)", value: "free" }
+        hint: "Featured Partners and Sponsors get a “Partner” badge and are listed first."
+      - { label: "Show on the site", name: "active", widget: "boolean", default: true, required: false, hint: "Switch off to hide the business (e.g. when a sponsorship ends) without deleting it." }
+      - label: "Type of business"
+        name: "business_type"
+        widget: "select"
+        default: "Restaurants & Cafés"
+        options: ["Restaurants & Cafés", "Shopping", "Health & Beauty", "Services", "Home & Auto", "Arts & Entertainment", "Education & Kids", "Community", "Other"]
+      - { label: "Short description", name: "description", widget: "text", hint: "One or two sentences shown in the directory." }
+      - { label: "About the business", name: "body", widget: "markdown", required: false }
+      - { label: "Logo", name: "logo", widget: "image", required: false }
+      - { label: "Photo", name: "image", widget: "image", required: false, hint: "A wide photo of the shop, food or team." }
+
+      # ---- Contact & location ----
+      - { label: "Street address", name: "address", widget: "string", required: false, hint: "e.g. 6500 Springfield Mall, Springfield, VA 22150" }
+      - label: "Area"
+        name: "location"
+        widget: "relation"
+        collection: "settings"
+        file: "locations"
+        search_fields: ["locations.*.name"]
+        display_fields: ["locations.*.name"]
+        value_field: "locations.*.name"
+        required: false
+        hint: "Leave empty to detect it from the address. Area ads and the directory use this."
+      - { label: "Phone", name: "phone", widget: "string", required: false, hint: "e.g. (703) 555-0123" }
+      - { label: "Website", name: "website", widget: "string", required: false, pattern: ["^https?://", "Start with http:// or https://"] }
+      - { label: "Menu link", name: "menu_url", widget: "string", required: false, pattern: ["^https?://", "Start with http:// or https://"] }
+      - { label: "Booking / ordering link", name: "booking_url", widget: "string", required: false, pattern: ["^https?://", "Start with http:// or https://"] }
+      - { label: "Instagram", name: "instagram", widget: "string", required: false, hint: "Full link, e.g. https://instagram.com/yourbusiness" }
+      - { label: "Facebook", name: "facebook", widget: "string", required: false, hint: "Full link" }
+      - { label: "Opening hours", name: "hours", widget: "text", required: false, hint: "One line per day or range, e.g. Mon–Fri 11am–9pm" }
+
+      # ---- Reader offer ----
+      - label: "Here News reader offer"
+        name: "offer"
+        widget: "object"
+        required: false
+        collapsed: true
+        summary: "{{fields.title}}"
+        fields:
+          - { label: "Offer", name: "title", widget: "string", required: false, hint: "e.g. 10% off your order" }
+          - { label: "Promo code", name: "code", widget: "string", required: false, default: "HERENEWS", hint: "The code the business enters at the register. HERENEWS for all partners unless agreed otherwise." }
+          - { label: "Terms", name: "terms", widget: "text", required: false, hint: "e.g. Dine-in or takeout. One use per visit. Not valid with other offers." }
+          - { label: "Valid until", name: "valid_until", widget: "datetime", required: false, hint: "Leave empty for ongoing." }
+
+      # ---- Partnership (internal, not shown on the site) ----
+      - { label: "Partner since", name: "partner_since", widget: "datetime", required: false }
+      - { label: "Contact person", name: "contact_name", widget: "string", required: false, hint: "Internal only." }
+      - { label: "Contact email", name: "contact_email", widget: "string", required: false, hint: "Internal only." }
+      - { label: "Internal notes", name: "notes", widget: "text", required: false, hint: "Internal only: agreed price, commission, reporting day, etc." }
+
   - name: "advertisements"
     label: "Advertisements"
     label_singular: "Advertisement"
@@ -315,6 +397,17 @@ collections:
         required: false
         field: { label: "Tag", name: "tag", widget: "string" }
         hint: "Use the same spelling as the article tags."
+      - label: "Area targeting"
+        name: "locations"
+        widget: "relation"
+        collection: "settings"
+        file: "locations"
+        search_fields: ["locations.*.name"]
+        display_fields: ["locations.*.name"]
+        value_field: "locations.*.name"
+        multiple: true
+        required: false
+        hint: "Show this ad only next to stories from these areas. Empty = all areas."
       - label: "Language targeting"
         name: "languages"
         widget: "select"
@@ -469,6 +562,28 @@ collections:
     label: "Site Settings"
     editor: { preview: false }
     files:
+      - name: "advertise"
+        label: "Advertise page & packages"
+        file: "content/settings/advertise.json"
+        description: "The “Advertise with Here News” page (herenews.net/advertise.html) and the sponsorship packages on it."
+        fields:
+          - { label: "Publish the page", name: "published", widget: "boolean", default: false, required: false, hint: "Off: the page exists but isn't linked anywhere or shown to search engines, so you can check it first at herenews.net/advertise.html." }
+          - { label: "Headline", name: "headline", widget: "string" }
+          - { label: "Introduction", name: "intro", widget: "text" }
+          - { label: "Contact email", name: "contact_email", widget: "string" }
+          - label: "Packages"
+            name: "packages"
+            widget: "list"
+            summary: "{{fields.name}} — ${{fields.price}}/{{fields.period}}"
+            hint: "Drag to reorder."
+            fields:
+              - { label: "Package name", name: "name", widget: "string" }
+              - { label: "Price (USD, numbers only)", name: "price", widget: "string", hint: "e.g. 150" }
+              - { label: "Billed every", name: "period", widget: "select", default: "month", options: ["month", "year", "one-time"] }
+              - { label: "What's included", name: "features", widget: "list", field: { label: "Feature", name: "feature", widget: "string" } }
+              - { label: "Stripe payment link", name: "stripe_link", widget: "string", required: false, pattern: ["^(https://buy\\.stripe\\.com/.*)?$", "Paste the Stripe Payment Link (starts with https://buy.stripe.com/)"], hint: "From Stripe → Payment Links. Empty = the button emails you instead." }
+              - { label: "Highlight as most popular", name: "highlight", widget: "boolean", default: false, required: false }
+          - { label: "Fine print", name: "fine_print", widget: "text", required: false }
       - name: "donations"
         label: "Donations"
         file: "content/settings/donations.json"

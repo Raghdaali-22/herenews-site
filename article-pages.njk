@@ -18,7 +18,7 @@ eleventyComputed:
 ---
 {%- set d = post.data %}
 {%- set lang = d | pubLang %}
-{%- set adContext = { category: d.category, topics: d.topics, language: lang, ads: d.ads, sponsor: d.sponsor } %}
+{%- set adContext = { category: d.category, topics: d.topics, language: lang, location: d.location, ads: d.ads, sponsor: d.sponsor } %}
 {%- set seriesItem = collections.series | findSeries(d.series) %}
 {%- set seriesItems = collections.articles | inSeries(d.series) %}
 {%- set sidebarAds = collections.advertisements | adsFor(adContext, 'sidebar') %}
