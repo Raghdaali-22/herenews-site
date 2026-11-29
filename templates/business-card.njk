@@ -1,7 +1,7 @@
 {#- One business in the directory. Expects: biz -#}
 {%- set bd = biz.data %}
 {%- set bizUrl = "/businesses/" + (biz | pageSlug) + "/" %}
-<article class="card business-card{% if bd | isPartner %} is-partner{% endif %}" data-business="{{ bd.title | escape }}" data-business-type="{{ bd.business_type | default('') | escape }}">
+<article class="card business-card{% if bd | isPartner %} is-partner{% endif %}" data-business="{{ bd.title | escape }}" data-business-type="{{ bd.business_type | default('') | escape }}" data-location="{{ bd.location | default('') | escape }}" data-tier-rank="{{ bd | tierRank }}">
   {% if bd.image %}<a href="{{ bizUrl }}" class="business-card-photo"><img src="{{ bd.image | escape }}" alt="" loading="lazy"></a>{% endif %}
   <div class="business-card-head">
     {% if bd.logo %}<img class="business-logo" src="{{ bd.logo | escape }}" alt="" loading="lazy">{% endif %}

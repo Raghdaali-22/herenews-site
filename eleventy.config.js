@@ -435,6 +435,7 @@ module.exports = function(eleventyConfig) {
     };
   });
   eleventyConfig.addFilter("tierLabel", data => tierOf(data).label);
+  eleventyConfig.addFilter("tierRank", data => tierOf(data).rank);
   eleventyConfig.addFilter("isPartner", data => tierOf(data).partner);
   eleventyConfig.addFilter("mapsUrl", (name, address) =>
     `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([name, address].filter(Boolean).join(", "))}`);

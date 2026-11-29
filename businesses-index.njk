@@ -7,7 +7,7 @@ eleventyExcludeFromCollections: true
 ---
 <section class="publication-heading">
   <span class="kicker"><span class="dot" aria-hidden="true"></span> Local businesses</span>
-  <h1>Around Springfield.</h1>
+  <h1 data-here-template="Around {place}.">Around here.</h1>
   <p class="lede">Places to eat, shop and get things done near you, with offers for Here News readers.</p>
 </section>
 
@@ -21,7 +21,7 @@ eleventyExcludeFromCollections: true
   {%- endfor %}
 </nav>
 {%- endif %}
-<div class="publication-grid business-grid">
+<div class="publication-grid business-grid" data-business-grid>
   {%- for biz in collections.businesses %}
   {% include "business-card.njk" %}
   {%- endfor %}
@@ -30,7 +30,7 @@ eleventyExcludeFromCollections: true
 {%- else %}
 <div class="card">
   <p>Local business listings are coming soon.</p>
-  <p class="small">Own a business in Springfield or nearby? {% if advertise.published %}<a href="/advertise.html">See how to get listed →</a>{% else %}Email <a href="mailto:{{ advertise.contact_email | default('thehonanews@gmail.com') }}">{{ advertise.contact_email | default('thehonanews@gmail.com') }}</a> to get listed.{% endif %}</p>
+  <p class="small">Own a local business? {% if advertise.published %}<a href="/advertise.html">See how to get listed →</a>{% else %}Email <a href="mailto:{{ advertise.contact_email | default('thehonanews@gmail.com') }}">{{ advertise.contact_email | default('thehonanews@gmail.com') }}</a> to get listed.{% endif %}</p>
 </div>
 {%- endif %}
 
