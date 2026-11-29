@@ -775,4 +775,4 @@ button.btn{ font: inherit; font-weight: 700; cursor: pointer; }
    and leave room so the floating "Donate Now" button never covers the footer. */
 .thigmo-donation-empty a{ color: #1e1d1c !important; text-decoration: underline !important; }
 .thigmo-donation-spinner{ border-top-color: #1e1d1c !important; }
-footer{ padding-bottom: 96px; }
+body.has-donate footer{ padding-bottom: 96px; }

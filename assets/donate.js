@@ -1,9 +1,15 @@
 /* Here News "Support" buttons, using the Thigmo donation widget.
  *
- * The widget (thigmos.com/embed/donations-widget.js, layout "modal") adds one
- * floating "Donate Now" button that opens its donation pop-up. It has no
- * public API, so any element with data-donate simply presses that button.
- * If the widget can't load (blocked, offline), the button emails us instead.
+ * Switched on and off in the editor: Site Settings > Donations
+ * (content/settings/donations.json, published as /data/donations.json).
+ * While it's off, nothing is shown and the widget isn't loaded at all.
+ *
+ * When on, this loads the widget (thigmos.com/embed/donations-widget.js,
+ * layout "modal"), which adds one floating "Donate Now" button that opens its
+ * donation pop-up, and shows the Support buttons ([data-donate]) and notes
+ * ([data-donate-block]). The widget has no public API, so a Support button
+ * simply presses the floating button. If the widget can't load (blocked,
+ * offline), the button emails us instead.
  *
  * Google Analytics events (via track.js): donate_open (where: floating or
  * the button's label) and donate_checkout (when a donation amount is chosen
@@ -25,6 +31,43 @@
       setTimeout(look, 200);
     })();
   }
+
+  // The widget's look, as set up for Here News (light theme, site colours).
+  var WIDGET_ATTRS = {
+    'data-max-plans': '3',
+    'data-layout': 'modal',
+    'data-theme': 'light',
+    'data-primary-color': '#1e1d1c',
+    'data-accent-color': '#f5f2e8',
+    'data-show-descriptions': 'true',
+    'data-show-custom-amounts': 'true',
+    'data-show-recurring': 'true',
+    'data-modal-position': 'bottom-right'
+  };
+
+  function enable(settings) {
+    var script = document.createElement('script');
+    script.src = 'https://thigmos.com/embed/donations-widget.js';
+    script.setAttribute('data-business-id', settings.business_id);
+    script.setAttribute('data-modal-button-text', settings.button_text || 'Donate Now');
+    Object.keys(WIDGET_ATTRS).forEach(function (k) { script.setAttribute(k, WIDGET_ATTRS[k]); });
+    document.body.appendChild(script);
+    document.body.classList.add('has-donate');
+    var hidden = document.querySelectorAll('[data-donate][hidden], [data-donate-block][hidden]');
+    for (var i = 0; i < hidden.length; i++) hidden[i].hidden = false;
+  }
+
+  function start() {
+    if (!window.fetch) return;
+    fetch('/data/donations.json', { credentials: 'omit' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (settings) {
+        if (settings && settings.enabled === true && settings.business_id) enable(settings);
+      })
+      .catch(function () { /* settings unavailable: leave donations off */ });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
 
   document.addEventListener('click', function (event) {
     var el = event.target.closest && event.target.closest('[data-donate], ' + FLOATING + ', .thigmo-cta');
