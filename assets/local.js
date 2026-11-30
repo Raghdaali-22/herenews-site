@@ -132,24 +132,6 @@
     }
   }
 
-  // Business directory: businesses near the reader first (paying partners
-  // first within that), then everything else in the usual order.
-  function reorderBusinesses(grid, place, locations) {
-    var cards = Array.prototype.slice.call(grid.querySelectorAll('.business-card'));
-    if (!cards.length) return;
-    var info = cards.map(function (card, i) {
-      var loc = findLocation(locations, card.getAttribute('data-location') || '');
-      var p = loc ? window.HereSmart.pointOf(loc) : null;
-      var d = p && place.point ? window.HereSmart.distanceKm(place.point, p) : Infinity;
-      if (place.covered && window.HereSmart.sameName(card.getAttribute('data-location'), place.covered.name)) d = 0;
-      return { card: card, near: d <= NEARBY_KM, rank: Number(card.getAttribute('data-tier-rank')) || 0, d: d, i: i };
-    });
-    info.sort(function (a, b) {
-      return (b.near - a.near) || (a.rank - b.rank) || (a.near ? a.d - b.d : 0) || (a.i - b.i);
-    });
-    info.forEach(function (x) { grid.appendChild(x.card); });
-  }
-
   // Show the city's banner (Site Settings → Locations → Banner image) next to
   // the headline, only once the picture has loaded so nothing jumps around.
   function setBanner(location) {
@@ -256,8 +238,10 @@
       return resolvePlace(locations, menuOn).then(function (place) {
         setHeadline(place.name);
         setTemplates(place.name);
-        var bizGrid = document.querySelector('[data-business-grid]');
-        if (bizGrid && place.point) reorderBusinesses(bizGrid, place, locations);
+        // Share the reader's area with other scripts (the business directory
+        // uses it to put nearby places first and for "Nearest" sorting).
+        window.herePlace = { name: place.name, point: place.point, covered: place.covered, locations: locations };
+        try { document.dispatchEvent(new CustomEvent('here:place', { detail: window.herePlace })); } catch (e) {}
         setBanner(place.covered);
         var grid = document.querySelector('[data-local-grid]');
         if (grid && place.point) reorder(grid, place, locations);
