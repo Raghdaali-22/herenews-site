@@ -1,7 +1,7 @@
 {#- One business in the directory. Expects: biz -#}
 {%- set bd = biz.data %}
 {%- set bizUrl = "/businesses/" + (biz | pageSlug) + "/" %}
-<article class="card business-card{% if bd | isPartner %} is-partner{% endif %}" data-business="{{ bd.title | escape }}" data-business-type="{{ bd.business_type | default('') | escape }}" data-location="{{ bd.location | default('') | escape }}" data-tier-rank="{{ bd | tierRank }}">
+<article class="card business-card{% if bd | isPartner %} is-partner{% endif %}" data-id="{{ biz | pageSlug }}" data-business="{{ bd.title | escape }}" data-business-type="{{ bd.business_type | default('') | escape }}" data-location="{{ bd.location | default('') | escape }}" data-tier-rank="{{ bd | tierRank }}">
   {% if bd.image %}<a href="{{ bizUrl }}" class="business-card-photo"><img src="{{ bd.image | escape }}" alt="" loading="lazy"></a>{% endif %}
   <div class="business-card-head">
     {% if bd.logo %}<img class="business-logo" src="{{ bd.logo | escape }}" alt="" loading="lazy">{% endif %}
@@ -11,9 +11,13 @@
         {{ bd.business_type | default('') | escape }}{% if bd.location %} · {{ bd.location | escape }}{% endif %}
       </p>
       <h2><a href="{{ bizUrl }}">{{ bd.title | escape }}</a></h2>
+      {% if bd.name_ar %}<p class="business-name-ar" lang="ar" dir="rtl">{{ bd.name_ar | escape }}</p>{% endif %}
     </div>
   </div>
   {% if bd.description %}<p>{{ bd.description | escape }}</p>{% endif %}
+  {%- set chips = (bd.vibes | asList) | concat(bd.amenities | asList) | head(4) %}
+  <p class="business-chips"><span class="chip-sm open-badge" data-open-badge hidden></span>{% if bd.price_level %}<span class="chip-sm">{{ bd.price_level | priceLabel }}</span>{% endif %}{% for c in chips %}<span class="chip-sm">{{ c | escape }}</span>{% endfor %}</p>
+  <p class="small match-reason" data-match-reason hidden></p>
   {% if bd.offer | offerActive %}<p class="business-offer-teaser"><strong>Reader offer:</strong> {{ bd.offer.title | escape }}</p>{% endif %}
   <a class="publication-read" href="{{ bizUrl }}">View business →</a>
 </article>

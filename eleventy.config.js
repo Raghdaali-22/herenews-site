@@ -306,8 +306,6 @@ function videoEmbed(value) {
 }
 
 module.exports = function(eleventyConfig) {
-  eleventyConfig.addPassthroughCopy("about.html");
-  eleventyConfig.addPassthroughCopy("project.html");
   eleventyConfig.addPassthroughCopy("admin");
   eleventyConfig.addPassthroughCopy("assets");
   eleventyConfig.addPassthroughCopy("favicon.png");
@@ -332,6 +330,7 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addFilter("authorSameAs", name => (authorOf(name) || {}).sameAs || []);
 
   eleventyConfig.addGlobalData("site", { url: "https://herenews.net", name: "Here News" });
+  eleventyConfig.addGlobalData("buildYear", new Date().getFullYear());
   eleventyConfig.addFilter("absoluteUrl", (path, base) => {
     if (!path) return "";
     try { return new URL(path, base || "https://herenews.net").href; } catch { return path; }
@@ -450,6 +449,65 @@ module.exports = function(eleventyConfig) {
   });
   eleventyConfig.addFilter("lines", value => String(value || "").split(/\n+/).map(l => l.trim()).filter(Boolean));
   eleventyConfig.addFilter("businessTypes", items => [...new Set(asList(items).map(i => i.data.business_type).filter(Boolean))].sort());
+  // Local business search: everything the browser needs to search and
+  // filter the directory (assets/directory.js), published as /data/businesses.json.
+  eleventyConfig.addFilter("businessesData", items => asList(items).map(item => {
+    const d = item.data;
+    const offerActive = !!(d.offer && d.offer.title) && (toTime(d.offer.valid_until) === null || toTime(d.offer.valid_until) > Date.now());
+    return {
+      id: pageSlug(item),
+      url: `/businesses/${pageSlug(item)}/`,
+      name: d.title || "",
+      name_ar: d.name_ar || "",
+      type: d.business_type || "",
+      tier: tierOf(d).rank,
+      location: d.location || "",
+      address: d.address || "",
+      description: d.description || "",
+      description_ar: d.description_ar || "",
+      vibes: asList(d.vibes),
+      activities: asList(d.activities),
+      amenities: asList(d.amenities),
+      languages: asList(d.languages),
+      price: d.price_level ? String(d.price_level) : "",
+      tags: asList(d.tags),
+      hours: asList(d.opening_hours).filter(h => h && h.open && h.close && asList(h.days).length)
+        .map(h => ({ days: asList(h.days), open: String(h.open), close: String(h.close) })),
+      offer: offerActive ? { title: d.offer.title } : null,
+      text: plainText(bodyOf(item)).slice(0, 3000)
+    };
+  }));
+  // Filter choices for the directory: only values some business actually uses.
+  eleventyConfig.addFilter("directoryFacets", items => {
+    const list = asList(items);
+    const used = key => {
+      const set = new Set();
+      list.forEach(i => asList(i.data[key]).forEach(v => v && set.add(String(v))));
+      return set;
+    };
+    const vocab = readSettings("directory");
+    const ordered = (kind, set) => {
+      const names = asList(vocab[kind]).map(v => v.name).filter(n => set.has(n));
+      const extra = [...set].filter(n => !names.includes(n)).sort();
+      return names.concat(extra).map(n => {
+        const v = asList(vocab[kind]).find(x => x.name === n);
+        return { name: n, name_ar: (v && v.name_ar) || "" };
+      });
+    };
+    return {
+      types: ordered("types", used("business_type")),
+      areas: [...used("location")].sort(),
+      vibes: ordered("vibes", used("vibes")),
+      activities: ordered("activities", used("activities")),
+      amenities: ordered("amenities", used("amenities")),
+      languages: [...used("languages")].sort(),
+      prices: [...used("price_level")].sort(),
+      hasHours: list.some(i => asList(i.data.opening_hours).length),
+      hasOffers: list.some(i => i.data.offer && i.data.offer.title)
+    };
+  });
+  eleventyConfig.addFilter("concat", (a, b) => asList(a).concat(asList(b)));
+  eleventyConfig.addFilter("priceLabel", v => v ? "$".repeat(Number(v) || 0) : "");
   eleventyConfig.addFilter("newestFirst", items =>
     asList(items).slice().sort((a, b) => new Date(b.data.date || 0) - new Date(a.data.date || 0)));
   // Items published within the last `hours` hours of this build (Google News sitemaps cover 2 days).

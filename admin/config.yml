@@ -294,13 +294,73 @@ collections:
       - { label: "Show on the site", name: "active", widget: "boolean", default: true, required: false, hint: "Switch off to hide the business (e.g. when a sponsorship ends) without deleting it." }
       - label: "Type of business"
         name: "business_type"
-        widget: "select"
-        default: "Restaurants & Cafés"
-        options: ["Restaurants & Cafés", "Shopping", "Health & Beauty", "Services", "Home & Auto", "Arts & Entertainment", "Education & Kids", "Community", "Other"]
+        widget: "relation"
+        collection: "settings"
+        file: "directory"
+        search_fields: ["types.*.name"]
+        display_fields: ["types.*.name"]
+        value_field: "types.*.name"
+        hint: "Add or rename types under Site Settings → Directory."
       - { label: "Short description", name: "description", widget: "text", hint: "One or two sentences shown in the directory." }
+      - { label: "Name in Arabic (optional)", name: "name_ar", widget: "string", required: false, hint: "Shown next to the English name and found by Arabic searches." }
+      - { label: "Short description in Arabic (optional)", name: "description_ar", widget: "text", required: false }
       - { label: "About the business", name: "body", widget: "markdown", required: false }
       - { label: "Logo", name: "logo", widget: "image", required: false }
       - { label: "Photo", name: "image", widget: "image", required: false, hint: "A wide photo of the shop, food or team." }
+
+      # ---- What it's like (powers search and filters) ----
+      - label: "Vibe"
+        name: "vibes"
+        widget: "relation"
+        collection: "settings"
+        file: "directory"
+        search_fields: ["vibes.*.name"]
+        display_fields: ["vibes.*.name"]
+        value_field: "vibes.*.name"
+        multiple: true
+        required: false
+        hint: "e.g. Family-friendly, Cozy, Quiet. Readers can filter and search by these."
+      - label: "Things to do here"
+        name: "activities"
+        widget: "relation"
+        collection: "settings"
+        file: "directory"
+        search_fields: ["activities.*.name"]
+        display_fields: ["activities.*.name"]
+        value_field: "activities.*.name"
+        multiple: true
+        required: false
+      - label: "Amenities"
+        name: "amenities"
+        widget: "relation"
+        collection: "settings"
+        file: "directory"
+        search_fields: ["amenities.*.name"]
+        display_fields: ["amenities.*.name"]
+        value_field: "amenities.*.name"
+        multiple: true
+        required: false
+        hint: "e.g. Halal, Free Wi-Fi, Outdoor seating, Wheelchair accessible."
+      - label: "Price"
+        name: "price_level"
+        widget: "select"
+        required: false
+        options:
+          - { label: "$ (inexpensive)", value: "1" }
+          - { label: "$$ (moderate)", value: "2" }
+          - { label: "$$$ (pricey)", value: "3" }
+          - { label: "$$$$ (high-end)", value: "4" }
+      - label: "Languages spoken"
+        name: "languages"
+        widget: "select"
+        multiple: true
+        required: false
+        options: ["English", "Arabic", "Spanish", "Urdu", "Hindi", "Farsi", "Turkish", "Amharic", "Korean", "Vietnamese", "Chinese", "French", "Tagalog", "Other"]
+      - label: "Search keywords"
+        name: "tags"
+        widget: "list"
+        required: false
+        hint: "Anything people might search for that isn't above, in English or Arabic, separated by commas: dishes, products, services, e.g. shawarma, knafeh, catering, شاورما."
 
       # ---- Contact & location ----
       - { label: "Street address", name: "address", widget: "string", required: false, hint: "e.g. 6500 Springfield Mall, Springfield, VA 22150" }
@@ -320,7 +380,17 @@ collections:
       - { label: "Booking / ordering link", name: "booking_url", widget: "string", required: false, pattern: ["^https?://", "Start with http:// or https://"] }
       - { label: "Instagram", name: "instagram", widget: "string", required: false, hint: "Full link, e.g. https://instagram.com/yourbusiness" }
       - { label: "Facebook", name: "facebook", widget: "string", required: false, hint: "Full link" }
-      - { label: "Opening hours", name: "hours", widget: "text", required: false, hint: "One line per day or range, e.g. Mon–Fri 11am–9pm" }
+      - label: "Opening hours"
+        name: "opening_hours"
+        widget: "list"
+        required: false
+        summary: "{{fields.days}}: {{fields.open}}–{{fields.close}}"
+        hint: "One row per set of days with the same hours, e.g. Mon–Thu 11:00–21:00, then Fri–Sat 11:00–23:00. Powers the “Open now” filter. Closing after midnight is fine (e.g. 18:00–02:00)."
+        fields:
+          - { label: "Days", name: "days", widget: "select", multiple: true, options: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] }
+          - { label: "Opens", name: "open", widget: "datetime", date_format: false, time_format: "HH:mm", format: "HH:mm", picker_utc: false }
+          - { label: "Closes", name: "close", widget: "datetime", date_format: false, time_format: "HH:mm", format: "HH:mm", picker_utc: false }
+      - { label: "Hours note (optional)", name: "hours", widget: "text", required: false, hint: "Anything the hours above can't say, e.g. “Closed on holidays” or “Kitchen closes 30 minutes early”." }
 
       # ---- Reader offer ----
       - label: "Here News reader offer"
@@ -562,6 +632,56 @@ collections:
     label: "Site Settings"
     editor: { preview: false }
     files:
+      - name: "directory"
+        label: "Directory (search words & filters)"
+        file: "content/settings/directory.json"
+        description: "The types, vibes, activities and amenities businesses can be tagged with, and the English and Arabic words that find them. Adding related words makes the Local Businesses search smarter."
+        fields:
+          - label: "Types of business"
+            name: "types"
+            widget: "list"
+            summary: "{{fields.name}} · {{fields.name_ar}}"
+            hint: "Renaming a type does not change businesses that already use the old name."
+            fields:
+              - { label: "Name (English)", name: "name", widget: "string" }
+              - { label: "Name (Arabic)", name: "name_ar", widget: "string", required: false }
+              - { label: "Related words (English or Arabic)", name: "words", widget: "list", required: false, hint: "Words people might search for, separated by commas. The search finds this when any of them is typed." }
+          - label: "Vibes"
+            name: "vibes"
+            widget: "list"
+            summary: "{{fields.name}} · {{fields.name_ar}}"
+            hint: "e.g. Family-friendly, Cozy, Quiet."
+            fields:
+              - { label: "Name (English)", name: "name", widget: "string" }
+              - { label: "Name (Arabic)", name: "name_ar", widget: "string", required: false }
+              - { label: "Related words (English or Arabic)", name: "words", widget: "list", required: false, hint: "Words people might search for, separated by commas. The search finds this when any of them is typed." }
+          - label: "Things to do"
+            name: "activities"
+            widget: "list"
+            summary: "{{fields.name}} · {{fields.name_ar}}"
+            hint: "e.g. Dine in, Coffee & dessert, Fitness."
+            fields:
+              - { label: "Name (English)", name: "name", widget: "string" }
+              - { label: "Name (Arabic)", name: "name_ar", widget: "string", required: false }
+              - { label: "Related words (English or Arabic)", name: "words", widget: "list", required: false, hint: "Words people might search for, separated by commas. The search finds this when any of them is typed." }
+          - label: "Amenities"
+            name: "amenities"
+            widget: "list"
+            summary: "{{fields.name}} · {{fields.name_ar}}"
+            hint: "e.g. Halal, Free Wi-Fi, Outdoor seating."
+            fields:
+              - { label: "Name (English)", name: "name", widget: "string" }
+              - { label: "Name (Arabic)", name: "name_ar", widget: "string", required: false }
+              - { label: "Related words (English or Arabic)", name: "words", widget: "list", required: false, hint: "Words people might search for, separated by commas. The search finds this when any of them is typed." }
+          - label: "Extra search words"
+            name: "words"
+            widget: "list"
+            summary: "{{fields.name}} · {{fields.name_ar}}"
+            hint: "Not shown as filters; only help the search, e.g. a cuisine and its dishes in English and Arabic (Middle Eastern: shawarma, falafel, شاورما)."
+            fields:
+              - { label: "Name (English)", name: "name", widget: "string" }
+              - { label: "Name (Arabic)", name: "name_ar", widget: "string", required: false }
+              - { label: "Related words (English or Arabic)", name: "words", widget: "list", required: false, hint: "Words people might search for, separated by commas. The search finds this when any of them is typed." }
       - name: "advertise"
         label: "Advertise page & packages"
         file: "content/settings/advertise.json"

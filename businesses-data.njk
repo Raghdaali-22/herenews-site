@@ -1,0 +1,5 @@
+---
+permalink: /data/businesses.json
+eleventyExcludeFromCollections: true
+---
+{{ collections.businesses | businessesData | json | safe }}

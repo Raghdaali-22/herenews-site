@@ -24,9 +24,17 @@ eleventyComputed:
         {{ bd.business_type | default('') | escape }}{% if bd.location %} · {{ bd.location | escape }}{% endif %}
       </p>
       <h1>{{ bd.title | escape }}</h1>
+      {% if bd.name_ar %}<p class="business-name-ar business-name-ar-lg" lang="ar" dir="rtl">{{ bd.name_ar | escape }}</p>{% endif %}
     </div>
   </div>
   {% if bd.description %}<p class="article-subtitle">{{ bd.description | escape }}</p>{% endif %}
+  {% if bd.description_ar %}<p class="article-subtitle" lang="ar" dir="rtl">{{ bd.description_ar | escape }}</p>{% endif %}
+  {%- set chips = (bd.vibes | asList) | concat(bd.activities | asList) | concat(bd.amenities | asList) %}
+  <p class="business-chips business-chips-lg">
+    <span class="chip-sm open-badge" data-open-badge hidden></span>
+    {%- if bd.price_level %}<span class="chip-sm">{{ bd.price_level | priceLabel }}</span>{% endif %}
+    {%- for c in chips %}<span class="chip-sm">{{ c | escape }}</span>{% endfor %}
+  </p>
 
   <div class="btn-row business-actions">
     {%- if bd.phone %}<a class="btn primary" href="{{ bd.phone | telHref }}" data-track-kind="call">Call {{ bd.phone | escape }}</a>{% endif %}
@@ -57,8 +65,22 @@ eleventyComputed:
 
   <div class="business-details">
     {% if bd.address %}<div><h2 class="small-heading">Address</h2><p>{{ bd.address | escape }}</p></div>{% endif %}
-    {% set hours = bd.hours | lines %}
-    {% if hours.length %}<div><h2 class="small-heading">Hours</h2>{% for h in hours %}<p>{{ h | escape }}</p>{% endfor %}</div>{% endif %}
+    {% set rows = bd.opening_hours | asList %}
+    {% set note = bd.hours | lines %}
+    {% if rows.length or note.length %}<div><h2 class="small-heading">Hours</h2>
+      {%- if rows.length %}
+      <table class="hours-table" data-hours>
+        {%- for day in ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'] %}
+        <tr data-day="{{ day }}"><th scope="row">{{ day }}</th><td>
+          {%- set n = 0 %}{% for r in rows %}{% if day in (r.days | asList) %}{% if n %}, {% endif %}{{ r.open }}–{{ r.close }}{% set n = n + 1 %}{% endif %}{% endfor %}{% if not n %}Closed{% endif -%}
+        </td></tr>
+        {%- endfor %}
+      </table>
+      {%- endif %}
+      {% for h in note %}<p class="small">{{ h | escape }}</p>{% endfor %}
+    </div>{% endif %}
+    {% set langs = bd.languages | asList %}
+    {% if langs.length %}<div><h2 class="small-heading">Languages spoken</h2><p>{{ langs | join(', ') }}</p></div>{% endif %}
     {% if bd.instagram or bd.facebook %}<div><h2 class="small-heading">Follow</h2><p>
       {%- if bd.instagram %}<a href="{{ bd.instagram | escape }}" target="_blank" rel="noopener" data-track-kind="instagram">Instagram</a>{% endif %}
       {%- if bd.instagram and bd.facebook %} · {% endif %}
@@ -77,6 +99,23 @@ eleventyComputed:
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":{{ bd.title | json | safe }},"url":{{ canonical | json | safe }}{% if bd.description %},"description":{{ bd.description | json | safe }}{% endif %}{% if bd.address %},"address":{{ bd.address | json | safe }}{% endif %}{% if bd.phone %},"telephone":{{ bd.phone | json | safe }}{% endif %}{% if bd.image or bd.logo %},"image":{{ ((bd.image or bd.logo) | absoluteUrl(site.url)) | json | safe }}{% endif %}{% set same = [bd.website, bd.instagram, bd.facebook] | select | list %}{% if same.length %},"sameAs":{{ same | json | safe }}{% endif %}}</script>
 </article>
 
+<script src="/assets/dirsearch-core.js"></script>
+<script>
+  // Today's row in the hours table, and an "Open now / Closed now" badge.
+  (function () {
+    var S = window.HereDirSearch, table = document.querySelector('[data-hours]');
+    if (!S || !table) return;
+    var hours = {{ (bd.opening_hours | asList) | json | safe }};
+    function update() {
+      var now = S.localNow(), names = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      table.querySelectorAll('tr').forEach(function (tr) { tr.classList.toggle('today', tr.getAttribute('data-day') === names[now.day]); });
+      var badge = document.querySelector('[data-open-badge]'), open = S.openAt(hours, now.day, now.min);
+      if (badge) { badge.textContent = open ? 'Open now' : 'Closed now'; badge.classList.toggle('is-open', open); badge.hidden = false; }
+    }
+    update();
+    setInterval(update, 60 * 1000);
+  })();
+</script>
 <script>
   // "Copy code" button for the reader offer.
   (function () {

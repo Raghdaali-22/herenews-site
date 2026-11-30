@@ -5,52 +5,116 @@ description: "Local businesses in Springfield, VA and nearby: places to eat, sho
 permalink: /businesses/index.html
 eleventyExcludeFromCollections: true
 ---
-<section class="publication-heading">
-  <span class="kicker"><span class="dot" aria-hidden="true"></span> Local businesses</span>
-  <h1 data-here-template="Around {place}.">Around here.</h1>
-  <p class="lede">Places to eat, shop and get things done near you, with offers for Here News readers.</p>
+{%- set email = advertise.contact_email | default('thehonanews@gmail.com') %}
+{%- set listedHref = '/advertise.html' if advertise.published else 'mailto:' + email + '?subject=' + ('Get listed on Here News' | urlencode) %}
+<section class="publication-heading directory-heading">
+  <div>
+    <span class="kicker"><span class="dot" aria-hidden="true"></span> Local businesses</span>
+    <h1 data-here-template="Around {place}.">Around here.</h1>
+    <p class="lede">Places to eat, shop and get things done near you, with offers for Here News readers.</p>
+  </div>
+  <a class="btn primary get-listed" href="{{ listedHref }}" data-track-kind="get-listed">Get listed</a>
 </section>
 
-{%- set types = collections.businesses | businessTypes %}
-{%- if collections.businesses.length %}
-{%- if types.length > 1 %}
-<nav class="taxonomy-nav business-filter" aria-label="Filter businesses by type" data-business-filter>
-  <button type="button" class="pill active" data-type="">All</button>
-  {%- for t in types %}
-  <button type="button" class="pill" data-type="{{ t | escape }}">{{ t | escape }}</button>
-  {%- endfor %}
-</nav>
-{%- endif %}
+{%- set biz = collections.businesses %}
+{%- if biz.length %}
+{%- set f = biz | directoryFacets %}
+<section class="dir-search" data-dir hidden aria-label="Search local businesses">
+  <form class="dir-bar" role="search" onsubmit="return false">
+    <label class="dir-q">
+      <span class="visually-hidden">Search businesses</span>
+      <input type="search" data-dir-q autocomplete="off"
+        placeholder="Try “halal family dinner”, “quiet café with Wi-Fi” or “شاورما”">
+    </label>
+    <label class="dir-sort">
+      <span class="visually-hidden">Sort</span>
+      <select data-dir-sort>
+        <option value="">Best match</option>
+        <option value="near">Nearest</option>
+        <option value="az">A–Z</option>
+      </select>
+    </label>
+    <button type="button" class="btn dir-toggle" data-dir-toggle aria-expanded="false">Filters<span data-dir-count></span></button>
+  </form>
+
+  <div class="dir-quick" aria-label="Quick filters">
+    {%- if f.hasHours %}<button type="button" class="pill" data-quick="open" data-value="now">Open now</button>{% endif %}
+    {%- if f.hasOffers %}<button type="button" class="pill" data-quick="offers" data-value="1">Reader offers</button>{% endif %}
+    {%- for v in f.vibes | head(4) %}<button type="button" class="pill" data-quick="vibe" data-value="{{ v.name | escape }}">{{ v.name | escape }}</button>{% endfor %}
+    {%- for v in f.amenities | head(3) %}<button type="button" class="pill" data-quick="amen" data-value="{{ v.name | escape }}">{{ v.name | escape }}</button>{% endfor %}
+  </div>
+
+  <div class="dir-panel card" data-dir-panel hidden>
+    {%- if f.types.length > 1 %}
+    <fieldset><legend>Type</legend>
+      <label class="chip"><input type="radio" name="type" value="" checked> All</label>
+      {%- for t in f.types %}<label class="chip"><input type="radio" name="type" value="{{ t.name | escape }}"> {{ t.name | escape }}{% if t.name_ar %} · <span lang="ar" dir="rtl">{{ t.name_ar }}</span>{% endif %}</label>{% endfor %}
+    </fieldset>
+    {%- endif %}
+    {%- if f.areas.length > 1 %}
+    <fieldset><legend>Area</legend>
+      <select name="area"><option value="">All areas</option>{% for a in f.areas %}<option value="{{ a | escape }}">{{ a | escape }}</option>{% endfor %}</select>
+    </fieldset>
+    {%- endif %}
+    {%- if f.hasHours %}
+    <fieldset><legend>Open</legend>
+      <label class="chip"><input type="radio" name="open" value="" checked> Any time</label>
+      <label class="chip"><input type="radio" name="open" value="now"> Open now</label>
+      <label class="chip"><input type="radio" name="open" value="early"> Opens early</label>
+      <label class="chip"><input type="radio" name="open" value="late"> Open late</label>
+      <label class="chip"><input type="radio" name="open" value="weekend"> Weekends</label>
+    </fieldset>
+    {%- endif %}
+    {%- if f.prices.length %}
+    <fieldset><legend>Price</legend>
+      <label class="chip"><input type="radio" name="price" value="" checked> Any</label>
+      {%- for p in ['1','2','3','4'] %}<label class="chip"><input type="radio" name="price" value="{{ p }}"> Up to {{ p | priceLabel }}</label>{% endfor %}
+    </fieldset>
+    {%- endif %}
+    {%- for group in [['vibe', 'Vibe', f.vibes], ['act', 'Things to do', f.activities], ['amen', 'Amenities', f.amenities]] %}
+    {%- if group[2].length %}
+    <fieldset><legend>{{ group[1] }}</legend>
+      {%- for v in group[2] %}<label class="chip"><input type="checkbox" name="{{ group[0] }}" value="{{ v.name | escape }}"> {{ v.name | escape }}</label>{% endfor %}
+    </fieldset>
+    {%- endif %}
+    {%- endfor %}
+    {%- if f.languages.length %}
+    <fieldset><legend>Languages spoken</legend>
+      {%- for l in f.languages %}<label class="chip"><input type="checkbox" name="lang" value="{{ l | escape }}"> {{ l | escape }}</label>{% endfor %}
+    </fieldset>
+    {%- endif %}
+    {%- if f.hasOffers %}
+    <fieldset><legend>Offers</legend>
+      <label class="chip"><input type="checkbox" name="offers" value="1"> Has a Here News reader offer</label>
+    </fieldset>
+    {%- endif %}
+    <p><button type="button" class="btn" data-dir-clear>Clear all</button></p>
+  </div>
+  <p class="small dir-status" data-dir-status aria-live="polite"></p>
+</section>
+
 <div class="publication-grid business-grid" data-business-grid>
   {%- for biz in collections.businesses %}
   {% include "business-card.njk" %}
   {%- endfor %}
 </div>
+<div class="card dir-empty" data-dir-empty hidden>
+  <p><strong>No places match that yet.</strong> Try fewer words or another way of saying it, or clear the filters.</p>
+  <p><button type="button" class="btn" data-dir-clear>Show all businesses</button></p>
+</div>
 <p class="small directory-note">Businesses marked <span class="partner-badge">Partner</span> support Here News. Paid listings never affect our reporting.</p>
 {%- else %}
 <div class="card">
   <p>Local business listings are coming soon.</p>
-  <p class="small">Own a local business? {% if advertise.published %}<a href="/advertise.html">See how to get listed →</a>{% else %}Email <a href="mailto:{{ advertise.contact_email | default('thehonanews@gmail.com') }}">{{ advertise.contact_email | default('thehonanews@gmail.com') }}</a> to get listed.{% endif %}</p>
+  <p class="small">Own a local business? <a href="{{ listedHref }}">Get listed on Here News →</a></p>
 </div>
 {%- endif %}
 
-{%- if collections.businesses.length and advertise.published %}
-<p class="small directory-note">Own a business? <a href="/advertise.html">Get listed on Here News →</a></p>
-{%- endif %}
+<section class="card get-listed-box">
+  <h2>Own a local business?</h2>
+  <p>Get in front of neighbours who read local news: a listing in this directory, ads next to stories from your area, and a monthly report on how many people saw and contacted you.</p>
+  <a class="btn primary" href="{{ listedHref }}" data-track-kind="get-listed">Get listed</a>
+</section>
 
-<script>
-  // Filter by type of business, without leaving the page.
-  (function () {
-    var nav = document.querySelector('[data-business-filter]');
-    if (!nav) return;
-    nav.addEventListener('click', function (e) {
-      var btn = e.target.closest('[data-type]');
-      if (!btn) return;
-      var type = btn.getAttribute('data-type');
-      nav.querySelectorAll('[data-type]').forEach(function (b) { b.classList.toggle('active', b === btn); });
-      document.querySelectorAll('.business-card').forEach(function (card) {
-        card.hidden = !!type && card.getAttribute('data-business-type') !== type;
-      });
-    });
-  })();
-</script>
+<script src="/assets/dirsearch-core.js" defer></script>
+<script src="/assets/directory.js" defer></script>

@@ -1,0 +1,1005 @@
+{
+  "types": [
+    {
+      "name": "Restaurants & Cafés",
+      "name_ar": "مطاعم ومقاهي",
+      "words": [
+        "restaurant",
+        "cafe",
+        "coffee shop",
+        "food",
+        "eat",
+        "eating",
+        "dine",
+        "dining",
+        "dinner",
+        "lunch",
+        "breakfast",
+        "brunch",
+        "takeout",
+        "delivery",
+        "مطعم",
+        "مطاعم",
+        "مقهى",
+        "كافيه",
+        "أكل",
+        "طعام",
+        "غداء",
+        "عشاء",
+        "فطور"
+      ]
+    },
+    {
+      "name": "Shopping",
+      "name_ar": "تسوق",
+      "words": [
+        "shop",
+        "shops",
+        "store",
+        "stores",
+        "boutique",
+        "retail",
+        "buy",
+        "mall",
+        "market",
+        "gifts",
+        "clothes",
+        "clothing",
+        "متجر",
+        "محل",
+        "محلات",
+        "سوق",
+        "مول",
+        "شراء",
+        "ملابس",
+        "هدايا"
+      ]
+    },
+    {
+      "name": "Health & Beauty",
+      "name_ar": "صحة وجمال",
+      "words": [
+        "salon",
+        "barber",
+        "hair",
+        "nails",
+        "spa",
+        "beauty",
+        "skincare",
+        "clinic",
+        "doctor",
+        "dentist",
+        "pharmacy",
+        "health",
+        "massage",
+        "صالون",
+        "حلاق",
+        "شعر",
+        "أظافر",
+        "سبا",
+        "تجميل",
+        "عيادة",
+        "طبيب",
+        "دكتور",
+        "أسنان",
+        "صيدلية",
+        "صحة",
+        "مساج"
+      ]
+    },
+    {
+      "name": "Services",
+      "name_ar": "خدمات",
+      "words": [
+        "service",
+        "services",
+        "repair",
+        "cleaning",
+        "dry cleaning",
+        "laundry",
+        "tailor",
+        "accountant",
+        "tax",
+        "lawyer",
+        "insurance",
+        "real estate",
+        "printing",
+        "shipping",
+        "خدمة",
+        "خدمات",
+        "تصليح",
+        "إصلاح",
+        "تنظيف",
+        "مغسلة",
+        "خياط",
+        "محاسب",
+        "ضرائب",
+        "محامي",
+        "تأمين",
+        "عقارات",
+        "طباعة",
+        "شحن"
+      ]
+    },
+    {
+      "name": "Home & Auto",
+      "name_ar": "المنزل والسيارات",
+      "words": [
+        "home",
+        "house",
+        "furniture",
+        "garden",
+        "hardware",
+        "plumber",
+        "electrician",
+        "car",
+        "auto",
+        "mechanic",
+        "tires",
+        "oil change",
+        "car wash",
+        "منزل",
+        "بيت",
+        "أثاث",
+        "حديقة",
+        "سباك",
+        "كهربائي",
+        "سيارة",
+        "سيارات",
+        "ميكانيكي",
+        "إطارات",
+        "غسيل سيارات"
+      ]
+    },
+    {
+      "name": "Arts & Entertainment",
+      "name_ar": "فنون وترفيه",
+      "words": [
+        "fun",
+        "entertainment",
+        "movies",
+        "cinema",
+        "theater",
+        "music",
+        "concert",
+        "art",
+        "gallery",
+        "games",
+        "bowling",
+        "arcade",
+        "ترفيه",
+        "سينما",
+        "مسرح",
+        "موسيقى",
+        "حفلة",
+        "فن",
+        "معرض",
+        "ألعاب"
+      ]
+    },
+    {
+      "name": "Education & Kids",
+      "name_ar": "تعليم وأطفال",
+      "words": [
+        "school",
+        "tutoring",
+        "tutor",
+        "classes",
+        "lessons",
+        "learning",
+        "daycare",
+        "preschool",
+        "kids",
+        "children",
+        "camp",
+        "مدرسة",
+        "دروس",
+        "تعليم",
+        "مدرس",
+        "حضانة",
+        "أطفال",
+        "معسكر"
+      ]
+    },
+    {
+      "name": "Community",
+      "name_ar": "مجتمع",
+      "words": [
+        "community",
+        "mosque",
+        "church",
+        "center",
+        "library",
+        "nonprofit",
+        "charity",
+        "volunteer",
+        "مجتمع",
+        "مسجد",
+        "كنيسة",
+        "مركز",
+        "مكتبة",
+        "جمعية",
+        "خيري",
+        "تطوع"
+      ]
+    },
+    {
+      "name": "Other",
+      "name_ar": "أخرى",
+      "words": []
+    }
+  ],
+  "vibes": [
+    {
+      "name": "Family-friendly",
+      "name_ar": "مناسب للعائلات",
+      "words": [
+        "family",
+        "families",
+        "kids",
+        "children",
+        "child",
+        "kid friendly",
+        "عائلة",
+        "عائلي",
+        "عائلات",
+        "أطفال",
+        "أولاد"
+      ]
+    },
+    {
+      "name": "Casual",
+      "name_ar": "غير رسمي",
+      "words": [
+        "casual",
+        "relaxed",
+        "laid back",
+        "chill",
+        "easygoing",
+        "بسيط",
+        "مريح",
+        "هادئ وبسيط"
+      ]
+    },
+    {
+      "name": "Cozy",
+      "name_ar": "دافئ ومريح",
+      "words": [
+        "cozy",
+        "cosy",
+        "warm",
+        "comfy",
+        "comfortable",
+        "مريح",
+        "دافئ"
+      ]
+    },
+    {
+      "name": "Quiet",
+      "name_ar": "هادئ",
+      "words": [
+        "quiet",
+        "calm",
+        "peaceful",
+        "study",
+        "studying",
+        "work",
+        "working",
+        "laptop",
+        "read",
+        "reading",
+        "هادئ",
+        "هدوء",
+        "دراسة",
+        "مذاكرة",
+        "عمل",
+        "قراءة"
+      ]
+    },
+    {
+      "name": "Lively",
+      "name_ar": "حيوي",
+      "words": [
+        "lively",
+        "busy",
+        "energetic",
+        "fun",
+        "party",
+        "loud",
+        "حيوي",
+        "مزدحم",
+        "حفلة",
+        "مرح"
+      ]
+    },
+    {
+      "name": "Date night",
+      "name_ar": "مناسب للمواعيد",
+      "words": [
+        "date",
+        "date night",
+        "romantic",
+        "couples",
+        "anniversary",
+        "رومانسي",
+        "موعد",
+        "ثنائي",
+        "ذكرى"
+      ]
+    },
+    {
+      "name": "Upscale",
+      "name_ar": "راقٍ",
+      "words": [
+        "upscale",
+        "fancy",
+        "fine dining",
+        "elegant",
+        "luxury",
+        "special occasion",
+        "راقي",
+        "فاخر",
+        "أنيق",
+        "مناسبة خاصة"
+      ]
+    },
+    {
+      "name": "Quick & easy",
+      "name_ar": "سريع وسهل",
+      "words": [
+        "quick",
+        "fast",
+        "grab and go",
+        "on the go",
+        "quick bite",
+        "takeout",
+        "سريع",
+        "على السريع",
+        "تيك أواي"
+      ]
+    },
+    {
+      "name": "Good for groups",
+      "name_ar": "مناسب للمجموعات",
+      "words": [
+        "groups",
+        "group",
+        "friends",
+        "party",
+        "gathering",
+        "large table",
+        "مجموعة",
+        "مجموعات",
+        "أصدقاء",
+        "تجمع",
+        "عزومة"
+      ]
+    },
+    {
+      "name": "Local favorite",
+      "name_ar": "مفضل محلياً",
+      "words": [
+        "local",
+        "favorite",
+        "favourite",
+        "popular",
+        "beloved",
+        "hidden gem",
+        "neighborhood",
+        "محلي",
+        "مشهور",
+        "مفضل",
+        "جوهرة"
+      ]
+    },
+    {
+      "name": "Family-owned",
+      "name_ar": "مشروع عائلي",
+      "words": [
+        "family owned",
+        "family run",
+        "small business",
+        "mom and pop",
+        "independent",
+        "عائلي",
+        "مشروع صغير",
+        "مستقل"
+      ]
+    }
+  ],
+  "activities": [
+    {
+      "name": "Dine in",
+      "name_ar": "تناول الطعام في المكان",
+      "words": [
+        "dine in",
+        "sit down",
+        "eat in",
+        "dining",
+        "أكل في المطعم",
+        "جلوس"
+      ]
+    },
+    {
+      "name": "Takeout & delivery",
+      "name_ar": "طلبات خارجية وتوصيل",
+      "words": [
+        "takeout",
+        "take out",
+        "to go",
+        "delivery",
+        "order online",
+        "pickup",
+        "تيك أواي",
+        "توصيل",
+        "ديليفري",
+        "طلب",
+        "استلام"
+      ]
+    },
+    {
+      "name": "Coffee & dessert",
+      "name_ar": "قهوة وحلويات",
+      "words": [
+        "coffee",
+        "espresso",
+        "latte",
+        "tea",
+        "dessert",
+        "desserts",
+        "sweets",
+        "bakery",
+        "pastry",
+        "cake",
+        "ice cream",
+        "قهوة",
+        "شاي",
+        "حلويات",
+        "حلو",
+        "مخبز",
+        "معجنات",
+        "كيك",
+        "آيس كريم",
+        "بوظة"
+      ]
+    },
+    {
+      "name": "Shopping",
+      "name_ar": "تسوق",
+      "words": [
+        "shopping",
+        "browse",
+        "gifts",
+        "تسوق",
+        "هدايا"
+      ]
+    },
+    {
+      "name": "Groceries",
+      "name_ar": "بقالة",
+      "words": [
+        "grocery",
+        "groceries",
+        "supermarket",
+        "market",
+        "halal meat",
+        "butcher",
+        "spices",
+        "بقالة",
+        "سوبر ماركت",
+        "جزار",
+        "لحم حلال",
+        "بهارات"
+      ]
+    },
+    {
+      "name": "Fitness",
+      "name_ar": "رياضة ولياقة",
+      "words": [
+        "gym",
+        "fitness",
+        "workout",
+        "yoga",
+        "pilates",
+        "martial arts",
+        "swim",
+        "رياضة",
+        "جيم",
+        "نادي",
+        "لياقة",
+        "يوغا",
+        "سباحة"
+      ]
+    },
+    {
+      "name": "Classes & lessons",
+      "name_ar": "دورات ودروس",
+      "words": [
+        "class",
+        "classes",
+        "lessons",
+        "course",
+        "workshop",
+        "learn",
+        "دورة",
+        "دورات",
+        "دروس",
+        "ورشة",
+        "تعلم"
+      ]
+    },
+    {
+      "name": "Kids activities",
+      "name_ar": "أنشطة الأطفال",
+      "words": [
+        "kids",
+        "children",
+        "play",
+        "playground",
+        "birthday party",
+        "camp",
+        "أطفال",
+        "لعب",
+        "ملعب",
+        "عيد ميلاد",
+        "معسكر"
+      ]
+    },
+    {
+      "name": "Events & live music",
+      "name_ar": "فعاليات وموسيقى حية",
+      "words": [
+        "events",
+        "event",
+        "live music",
+        "concert",
+        "show",
+        "open mic",
+        "trivia",
+        "فعالية",
+        "فعاليات",
+        "موسيقى حية",
+        "حفلة",
+        "عرض"
+      ]
+    },
+    {
+      "name": "Outdoors",
+      "name_ar": "أنشطة خارجية",
+      "words": [
+        "outdoor",
+        "outdoors",
+        "park",
+        "trail",
+        "hiking",
+        "nature",
+        "patio",
+        "خارجي",
+        "حديقة",
+        "منتزه",
+        "مشي",
+        "طبيعة"
+      ]
+    },
+    {
+      "name": "Self-care",
+      "name_ar": "عناية شخصية",
+      "words": [
+        "self care",
+        "spa",
+        "massage",
+        "facial",
+        "haircut",
+        "nails",
+        "عناية",
+        "سبا",
+        "مساج",
+        "قص شعر",
+        "أظافر"
+      ]
+    },
+    {
+      "name": "Errands & services",
+      "name_ar": "مشاوير وخدمات",
+      "words": [
+        "errands",
+        "repair",
+        "fix",
+        "cleaning",
+        "laundry",
+        "tailoring",
+        "مشاوير",
+        "تصليح",
+        "تنظيف",
+        "غسيل",
+        "خياطة"
+      ]
+    }
+  ],
+  "amenities": [
+    {
+      "name": "Halal",
+      "name_ar": "حلال",
+      "words": [
+        "halal",
+        "zabiha",
+        "حلال",
+        "ذبيحة"
+      ]
+    },
+    {
+      "name": "Vegetarian options",
+      "name_ar": "خيارات نباتية",
+      "words": [
+        "vegetarian",
+        "veggie",
+        "vegan",
+        "plant based",
+        "نباتي",
+        "نباتية",
+        "فيجن"
+      ]
+    },
+    {
+      "name": "Outdoor seating",
+      "name_ar": "جلسات خارجية",
+      "words": [
+        "outdoor seating",
+        "patio",
+        "terrace",
+        "outside",
+        "جلسة خارجية",
+        "تراس",
+        "في الهواء الطلق"
+      ]
+    },
+    {
+      "name": "Free Wi-Fi",
+      "name_ar": "واي فاي مجاني",
+      "words": [
+        "wifi",
+        "wi-fi",
+        "internet",
+        "laptop",
+        "work",
+        "واي فاي",
+        "انترنت",
+        "إنترنت"
+      ]
+    },
+    {
+      "name": "Free parking",
+      "name_ar": "موقف مجاني",
+      "words": [
+        "parking",
+        "free parking",
+        "park",
+        "موقف",
+        "مواقف",
+        "باركنج"
+      ]
+    },
+    {
+      "name": "Wheelchair accessible",
+      "name_ar": "مناسب للكراسي المتحركة",
+      "words": [
+        "accessible",
+        "wheelchair",
+        "ramp",
+        "disability",
+        "كرسي متحرك",
+        "ذوي الاحتياجات",
+        "سهل الوصول"
+      ]
+    },
+    {
+      "name": "Kid-friendly",
+      "name_ar": "مناسب للأطفال",
+      "words": [
+        "kids menu",
+        "high chairs",
+        "kids",
+        "children",
+        "قائمة أطفال",
+        "كرسي أطفال",
+        "أطفال"
+      ]
+    },
+    {
+      "name": "Pet-friendly",
+      "name_ar": "مسموح بالحيوانات الأليفة",
+      "words": [
+        "pets",
+        "pet",
+        "dog",
+        "dogs",
+        "dog friendly",
+        "حيوانات أليفة",
+        "كلب",
+        "كلاب"
+      ]
+    },
+    {
+      "name": "Reservations",
+      "name_ar": "حجز مسبق",
+      "words": [
+        "reservation",
+        "reservations",
+        "book",
+        "booking",
+        "table",
+        "حجز",
+        "طاولة"
+      ]
+    },
+    {
+      "name": "Delivery",
+      "name_ar": "توصيل",
+      "words": [
+        "delivery",
+        "deliver",
+        "doordash",
+        "ubereats",
+        "grubhub",
+        "توصيل",
+        "ديليفري"
+      ]
+    },
+    {
+      "name": "Catering",
+      "name_ar": "تموين حفلات",
+      "words": [
+        "catering",
+        "events",
+        "party trays",
+        "تموين",
+        "بوفيه",
+        "حفلات"
+      ]
+    },
+    {
+      "name": "Late night",
+      "name_ar": "مفتوح لوقت متأخر",
+      "words": [
+        "late",
+        "late night",
+        "open late",
+        "midnight",
+        "سهر",
+        "متأخر",
+        "بعد منتصف الليل"
+      ]
+    },
+    {
+      "name": "Accepts cards",
+      "name_ar": "يقبل البطاقات",
+      "words": [
+        "card",
+        "credit card",
+        "contactless",
+        "apple pay",
+        "بطاقة",
+        "فيزا"
+      ]
+    }
+  ],
+  "words": [
+    {
+      "name": "Middle Eastern",
+      "name_ar": "شرق أوسطي",
+      "words": [
+        "middle eastern",
+        "arab",
+        "arabic",
+        "lebanese",
+        "syrian",
+        "egyptian",
+        "palestinian",
+        "jordanian",
+        "mediterranean",
+        "shawarma",
+        "shawerma",
+        "falafel",
+        "hummus",
+        "kebab",
+        "kabob",
+        "kofta",
+        "manakish",
+        "عربي",
+        "شرقي",
+        "لبناني",
+        "سوري",
+        "مصري",
+        "فلسطيني",
+        "أردني",
+        "شاورما",
+        "فلافل",
+        "حمص",
+        "كباب",
+        "كفتة",
+        "مناقيش",
+        "مشويات"
+      ]
+    },
+    {
+      "name": "Egyptian food",
+      "name_ar": "أكل مصري",
+      "words": [
+        "egyptian",
+        "koshari",
+        "koshary",
+        "ful",
+        "foul",
+        "taameya",
+        "molokhia",
+        "feteer",
+        "مصري",
+        "كشري",
+        "فول",
+        "طعمية",
+        "ملوخية",
+        "فطير"
+      ]
+    },
+    {
+      "name": "Mexican",
+      "name_ar": "مكسيكي",
+      "words": [
+        "mexican",
+        "taco",
+        "tacos",
+        "burrito",
+        "quesadilla",
+        "nachos",
+        "tex mex",
+        "مكسيكي",
+        "تاكو",
+        "بوريتو"
+      ]
+    },
+    {
+      "name": "Pizza & Italian",
+      "name_ar": "بيتزا وإيطالي",
+      "words": [
+        "pizza",
+        "italian",
+        "pasta",
+        "lasagna",
+        "بيتزا",
+        "إيطالي",
+        "باستا",
+        "مكرونة",
+        "معكرونة"
+      ]
+    },
+    {
+      "name": "Burgers & grill",
+      "name_ar": "برجر ومشويات",
+      "words": [
+        "burger",
+        "burgers",
+        "grill",
+        "bbq",
+        "barbecue",
+        "wings",
+        "steak",
+        "fries",
+        "برجر",
+        "برغر",
+        "شواء",
+        "مشويات",
+        "باربكيو",
+        "أجنحة",
+        "ستيك",
+        "بطاطس"
+      ]
+    },
+    {
+      "name": "Asian",
+      "name_ar": "آسيوي",
+      "words": [
+        "asian",
+        "chinese",
+        "japanese",
+        "sushi",
+        "ramen",
+        "thai",
+        "vietnamese",
+        "pho",
+        "korean",
+        "indian",
+        "curry",
+        "pakistani",
+        "biryani",
+        "آسيوي",
+        "صيني",
+        "ياباني",
+        "سوشي",
+        "تايلندي",
+        "كوري",
+        "هندي",
+        "كاري",
+        "باكستاني",
+        "برياني"
+      ]
+    },
+    {
+      "name": "Bakery & sweets",
+      "name_ar": "مخبز وحلويات",
+      "words": [
+        "bakery",
+        "bread",
+        "pastry",
+        "cake",
+        "cupcake",
+        "donut",
+        "baklava",
+        "kunafa",
+        "knafeh",
+        "مخبز",
+        "خبز",
+        "معجنات",
+        "كيك",
+        "بقلاوة",
+        "كنافة",
+        "حلويات"
+      ]
+    },
+    {
+      "name": "Coffee",
+      "name_ar": "قهوة",
+      "words": [
+        "coffee",
+        "espresso",
+        "cappuccino",
+        "latte",
+        "cafe",
+        "turkish coffee",
+        "arabic coffee",
+        "قهوة",
+        "إسبريسو",
+        "كابتشينو",
+        "لاتيه",
+        "قهوة تركي",
+        "قهوة عربي"
+      ]
+    },
+    {
+      "name": "Healthy",
+      "name_ar": "صحي",
+      "words": [
+        "healthy",
+        "salad",
+        "bowl",
+        "smoothie",
+        "juice",
+        "organic",
+        "gluten free",
+        "صحي",
+        "سلطة",
+        "عصير",
+        "عضوي",
+        "خالي من الجلوتين"
+      ]
+    },
+    {
+      "name": "Cheap eats",
+      "name_ar": "أكل رخيص",
+      "words": [
+        "cheap",
+        "affordable",
+        "budget",
+        "inexpensive",
+        "deal",
+        "deals",
+        "discount",
+        "رخيص",
+        "اقتصادي",
+        "سعر مناسب",
+        "عرض",
+        "عروض",
+        "خصم"
+      ]
+    }
+  ]
+}
