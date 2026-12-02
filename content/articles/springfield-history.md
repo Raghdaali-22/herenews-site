@@ -44,6 +44,8 @@ Lipsey approaches that history the way she approaches all of it: through the arc
 
 **A second date for Fairfax history seekers**
 
+![](/assets/uploads/aviation-20261202-115838.png)
+
 Readers who want more of Lipsey — and a very different Fairfax County story — have another date on the calendar. On Dec. 19, she speaks at the Historical Society of Fairfax County's meeting on Dr. William Whitney Christmas, the physician who built and tested an aircraft in Fairfax Station around 1908 with wings that flapped like a bird's. The county library bills him as "one of America's early aviation pioneers and the first American to fly after the Wright Brothers," a claim Lipsey examined in her 2013 biography, "A Christmas Flight: Aviation Pioneer, Dr. William Christmas."
 
 That story comes with a caveat she does not soften. A Library of Virginia archivist found "no evidence beyond his own claims" that Christmas built any aircraft before 1909. His later Christmas Bullet lost its wings on its first flight in 1919, killing pilot Cuthbert Mills; a second Bullet crashed the same year, killing Lt. Allington Jolly. One aviation historian called him "the greatest charlatan to ever see his name associated with an airplane."
@@ -59,7 +61,5 @@ Both programs are built for audience give-and-take. At Byrd Library, ask how war
 **Women at War — The Hidden Army** When: Monday, Dec. 8, 7 to 8 p.m. Where: Richard Byrd Library, Meeting Rooms 1 and 2, 7250 Commerce St., Springfield Presenter: Mary Lipsey, Burke Historical Society
 
 **A Christmas Flight: Aviation Pioneer Dr. William Christmas** When: Saturday, Dec. 19, noon to 1:30 p.m. Where: City of Fairfax Regional Library, Meeting Rooms 101A and 101B Presenter: Mary Lipsey, for the Historical Society of Fairfax County; co-sponsored by the Friends of the Virginia Room. Books on Christmas and other local history titles available for a donation benefiting the society
-
-
 
 ![](/assets/uploads/aviation-20261202-115838.png)
