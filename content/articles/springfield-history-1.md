@@ -5,7 +5,7 @@ subtitle: "A doctor, a bird-winged airplane and a century of argument: Mary
   Lipsey on Fairfax County's most disputed aviator, Dec. 19 in Fairfax City."
 slug: springfield-history
 date: 2026-12-02T18:25:00.000-05:00
-language: bilingual
+language: en
 description: >-
   The women who ran the lathes, drove the streetcars and kept the government's
   paper moving while American soldiers fought in France never got a parade. Mary
@@ -23,7 +23,7 @@ featured: false
 pinned: false
 author: Ali Gamal
 image: /assets/uploads/richard-byrd-library-20261201-132614-20261202-183041.jpg
-image_size: medium
+image_size: full
 ads: true
 ---
 **SPRINGFIELD, Va. —** When the United States entered World War I, the men who ran the country's factories, railroads and offices faced a problem: the men who did the work were leaving for the trenches. The people who filled the gap changed what an American workplace looked like.
