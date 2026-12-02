@@ -22,7 +22,7 @@ description: >-
 featured: false
 pinned: false
 author: Ali Gamal
-image: /assets/uploads/photo-20261202-120731.jpg
+image: /assets/uploads/byrd-20261201-132614-20261202-122037.jpg
 image_size: full
 ads: true
 ---
