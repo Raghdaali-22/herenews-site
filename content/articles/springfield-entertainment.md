@@ -4,14 +4,14 @@ subtitle: A 96-minute Oscar winner about a Macy's Santa who insists he's the
   real thing — plus coffee, at 10:30 a.m.
 slug: springfield-entertainment
 date: 2026-12-04T04:49:00.000-05:00
-language: bilingual
+language: en
 description: Richard Byrd Library screens "Miracle on 34th Street" Friday at
   10:30 a.m., with coffee provided by the Friends of the library.
 featured: false
 pinned: false
 author: Ali Gamal
 image: /assets/uploads/photo-20261204-045430.jpg
-image_size: medium
+image_size: full
 ads: true
 ---
 **Springfield, Va.** — The Richard Byrd Library is trading the quiet of the stacks for a darkened meeting room Friday morning, pairing coffee with a holiday standard: the 1947 film “Miracle on 34th Street.”
