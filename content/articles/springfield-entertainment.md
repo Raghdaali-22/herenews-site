@@ -1,7 +1,7 @@
 ---
-title: "Santa Takes the Stand: Library Screens 'Miracle on 34th Street'"
-subtitle: A 96-minute Oscar winner about a Macy's Santa who insists he's the
-  real thing — plus coffee, at 10:30 a.m.
+title: Library Pairs Coffee With a Holiday Classic Friday Morning
+subtitle: Richard Byrd screens the 1947 favorite 'Miracle on 34th Street' for
+  adults, with coffee poured by the Friends of the library
 slug: springfield-entertainment
 date: 2026-12-04T04:49:00.000-05:00
 language: en
@@ -14,11 +14,19 @@ image: /assets/uploads/photo-20261204-045430.jpg
 image_size: full
 ads: true
 ---
-**Springfield, Va.** — The Richard Byrd Library is trading the quiet of the stacks for a darkened meeting room Friday morning, pairing coffee with a holiday standard: the 1947 film “Miracle on 34th Street.”
+
+
+**SPRINGFIELD, Va.** — The Richard Byrd Library is trading the quiet of the stacks for a darkened meeting room Friday morning, pairing coffee with a holiday standard: the 1947 film “Miracle on 34th Street.”
 
 The screening, part of the branch’s “Coffee & a Classic” series, runs from 10:30 a.m. to 12:30 p.m. in Meeting Rooms 1 and 2. The movie and the coffee are provided by the Friends of the Richard Byrd Library, the volunteer group that supports branch programming.
 
 The program is designed for adults and older adults, according to the library’s event listing. Patrons with questions about content or accommodations can call the branch at 703-451-8055, option 4.
+
+**A gray, mild morning for the drive in**
+
+Forecasters expect the kind of weather that makes a movie theater seat look good. The National Weather Service calls for mostly cloudy skies in Springfield, with the temperature near 48 degrees at 10 a.m. and about 56 by noon, and a southeast wind of 2 to 5 mph. Rain is not expected before 3 p.m., when the chance of showers reaches 30%, so the walk from the lot to Meeting Room 1 should stay dry. Friday’s high is forecast near 62 degrees.
+
+The evening is a different story. Showers and thunderstorms are expected after 7 p.m., with a 100% chance of precipitation, gusts as high as 18 mph and between a half-inch and three-quarters of an inch of rain. Anyone planning to linger over errands after the credits roll should keep an umbrella within reach.
 
 **A holiday staple since 1947**
 
@@ -38,10 +46,13 @@ Critics have been kind to it for nearly eight decades. The film holds a 96% appr
    Friday, Dec. 4, 10:30 a.m. to 12:30 p.m.
 * **Where:**
 
-   Richard Byrd Library, Meeting Rooms 1 and 2
+   Richard Byrd Library, Meeting Rooms 1 and 2, Springfield
 * **Who:**
 
    Adults and older adults
+* **Weather:**
+
+   Mostly cloudy, near 48 degrees at the start, low 50s by noon; rain holds off until after 3 p.m.
 * **More information:**
 
    703-451-8055, option 4; event listing at librarycalendar.fairfaxcounty.gov/event/15704193
