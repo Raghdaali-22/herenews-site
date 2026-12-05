@@ -15,7 +15,7 @@ description: Springfield Town Center's Santa set in Grand Court is open 10 a.m.
 featured: false
 pinned: false
 author: Ali Gamal
-image: /assets/uploads/photo-20261205-040440.jpg
+image: /assets/uploads/santa-20261128-133650-20261205-041051.jpg
 image_size: full
 ads: true
 ---
