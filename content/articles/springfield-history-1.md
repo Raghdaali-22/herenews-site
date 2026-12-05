@@ -19,6 +19,7 @@ description: >-
 
 
   Two dates, one county, and a historian still finding what the textbooks left out.
+location: Springfield
 featured: false
 pinned: false
 author: Ali Gamal
