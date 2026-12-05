@@ -1,15 +1,15 @@
 {#- One publication card. Expects: item -#}
 {%- set itemUrl = item | pubUrl %}
 {%- set itemLang = item.data | pubLang %}
-<article class="card publication-card" data-url="{{ itemUrl }}" data-date="{{ item.data.date | isoDate }}" data-location="{{ item.data.location | default('') | escape }}"{% if item.data.pinned %} data-pinned="true"{% endif %}{% if itemLang == 'ar' %} lang="ar" dir="rtl"{% endif %}>
+<article class="card publication-card" data-url="{{ itemUrl }}" data-summary="{{ item.data.description | default('') | escape }}" data-date="{{ item.data.date | isoDate }}" data-location="{{ item.data.location | default('') | escape }}"{% if item.data.pinned %} data-pinned="true"{% endif %}{% if itemLang == 'ar' %} lang="ar" dir="rtl"{% endif %}>
 {% if item.data.image %}<a href="{{ itemUrl }}"><img src="{{ item.data.image | escape }}" alt="" loading="lazy"></a>{% endif %}
 <p dir="{% if itemLang == 'ar' %}rtl{% else %}auto{% endif %}" class="small publication-meta">
   {%- if item.data.category %}<a class="category-link" href="/publications/category/{{ item.data.category | taxonomySlug }}/">{{ item.data.category | escape }}</a> · {% endif -%}
   {{ item | kindLabel(itemLang) }} · {{ item.data.date | shortDate(itemLang) }}
 </p>
 <h2><a href="{{ itemUrl }}">{{ item.data.title | escape }}</a></h2>
-{% if item.data.subtitle %}<p class="publication-card-subtitle">{{ item.data.subtitle | escape }}</p>{% endif %}
-{% for para in item.data.description | default('') | paragraphs %}<p>{{ para | escape }}</p>{% endfor %}
+{#- Short card: title and preheader only (the summary is still used by search). -#}
+{%- set preheader = item.data.subtitle or ((item.data.description | default('') | paragraphs) | first) %}
+{% if preheader %}<p class="publication-card-subtitle">{{ preheader | escape }}</p>{% endif %}
 <p class="small">{{ 'by' | label(itemLang) }} {% set authorName = item.data.author | default('Here News') %}{% if authorName | authorUrl %}<a class="byline-link" href="{{ authorName | authorUrl }}" rel="author">{{ authorName | escape }}</a>{% else %}{{ authorName | escape }}{% endif %}</p>
-<a class="publication-read" href="{{ itemUrl }}">{{ 'read' | label(itemLang) }}</a>
 </article>

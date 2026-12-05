@@ -89,7 +89,7 @@
 
     function cardText(card) {
       // Fallback before the index loads (or if it fails): what the card shows.
-      return ' ' + normalize(card.textContent) + ' ';
+      return ' ' + normalize(card.textContent + ' ' + (card.getAttribute('data-summary') || '')) + ' ';
     }
 
     function apply() {
