@@ -16,6 +16,10 @@ author: Ali Gamal
 image: /assets/uploads/sydenstricker-man-in-color-1930s-20261206-143629.jpg
 image_alt: Shown at the old schoolhouse door, Brian Slosky has closed it behind
   him — and carries with him glad tidings for the generations yet to come.
+image_caption: Shown at the old schoolhouse door, Brian Slosky has closed it
+  behind him — and carries with him glad tidings for the generations yet to
+  come.
+image_credit: Ali Gamal
 image_size: full
 ads: true
 ---
