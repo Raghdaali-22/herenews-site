@@ -35,4 +35,6 @@ Nor has the building been only a school. It has been the meeting place of the di
 
 Although this news seems sad, it contains wonderful news that the school building will remain a center for community service and a repository of memories for the residents of Springfield. It was among the first structures raised in Springfield — a site that would eventually grow into a city, bustling with people from diverse cultural backgrounds.
 
+![](/assets/uploads/brian-slawski-event-20261206-160108.png)
+
 In celebration of this, we invite you to an [event](https://sydenstrickerschoolhouse.org/smmm/) — taking place ninety-eight years later — that promises plenty of joy and fun, while also fostering a sense of belonging among the new, younger generations.
