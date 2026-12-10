@@ -1,6 +1,6 @@
 ---
-title: "وثائقي إذاعي: مدرسة تروي قصصا مثيرة عن سكان سبرينغفيلد بولاية فيرجينيا
-  على مدار مئة عام"
+title: "وثائقي إذاعي: مبنى تاريخي يروي قصصا مثيرة عن سكان سبرينغفيلد بولاية
+  فيرجينيا على مدار مئة عام"
 slug: historic-sydenstricker-schoolhouse-arabic-audio
 author: Ali Gamal
 language: ar
