@@ -15,7 +15,7 @@ location: Springfield
 featured: false
 pinned: false
 author: Ali Gamal
-image: /assets/uploads/photo-level-2x-20261206-120202.jpg
+image: /assets/uploads/photo-level-2x-20261210-144709.jpg
 image_size: full
 ads: true
 ---
