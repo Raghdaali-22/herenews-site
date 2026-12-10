@@ -17,9 +17,11 @@ pinned: false
 author: Ali Gamal
 image: /assets/uploads/photo-level-2x-20261210-144709.jpg
 image_size: full
+blocks: []
 ads: true
 ---
- SPRINGFIELD, Va. — The bell rang at a quarter to nine, the way it had for a century, and the old woman came.
+[Listen to the full audio documentary  ](https://herenews.net/publications/audio/sydenstricker-schoolhouse-audio-english/)\
+SPRINGFIELD, Va. — The bell rang at a quarter to nine, the way it had for a century, and the old woman came.
 
 She was small and frail and living with dementia in her daughter's house down the hill. She had heard the school bell — 15 or 20 strokes, the old signal that called farm children in from the fields — and she walked to the door of the Sydenstricker Schoolhouse, where a class of fourth graders was about to begin its day.
 
