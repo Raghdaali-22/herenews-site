@@ -18,14 +18,34 @@ eleventyComputed:
 ---
 {%- set d = post.data %}
 {%- set lang = d | pubLang %}
+{%- set seriesItem = collections.series | findSeries(d.series) %}
+{%- set seriesItems = collections.publications | inSeries(d.series) %}
 <article class="publication-article lang-{{ lang }}"{% if lang == 'ar' %} lang="ar" dir="rtl"{% elif lang == 'en' %} lang="en"{% endif %}>
   {% include "item-header.njk" %}
-  {% if d.video_url %}{% set embed = d.video_url | videoEmbed %}
-    {% if embed %}<div class="video-frame"><iframe src="{{ embed }}" title="{{ d.title | escape }}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
-    {% elif d.image %}<img class="publication-cover" src="{{ d.image | escape }}" alt="">{% endif %}
-  {% elif d.image %}<img class="publication-cover" src="{{ d.image | escape }}" alt="">{% endif %}
+  {%- set embed = d.video_url | videoEmbed %}
+  {%- if embed %}
+  <figure class="media-figure">
+    <div class="video-frame"><iframe src="{{ embed }}" title="{{ d.title | escape }}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+    {%- if d.video_caption or d.video_credit %}
+    <figcaption class="publication-image-caption">{{ d.video_caption | default('') | escape }}{% if d.video_credit %} <span class="publication-image-credit">{{ d.video_credit | escape }}</span>{% endif %}</figcaption>
+    {%- endif %}
+  </figure>
+  {%- else %}
+  {%- set coverDefault = 'large' %}{% include "item-cover.njk" %}
+  {%- endif %}
   {% for para in d.description | default('') | paragraphs %}<p class="lede">{{ para | escape }}</p>{% endfor %}
-  {% if d.video_url %}<p><a class="btn" href="{{ d.video_url | escape }}" target="_blank" rel="noopener noreferrer">Watch video ↗</a></p>{% endif %}
-  <div class="publication-body">{{ post.templateContent | safe }}</div>
+  {% if d.video_url %}<p><a class="btn" href="{{ d.video_url | escape }}" target="_blank" rel="noopener noreferrer">{{ 'watchVideo' | label(lang) }}</a></p>{% endif %}
+
+  {%- set adContext = { category: d.category, topics: d.topics, language: lang, location: d.location, ads: d.ads, sponsor: d.sponsor } %}
+  <div class="publication-body">{{ post.templateContent | safe }}{% set blocks = d.blocks %}{% include "article-blocks.njk" %}</div>
+  {% include "item-credits.njk" %}
   {% include "item-tags.njk" %}
+  {% include "series-box.njk" %}
+
+  <aside class="support-note" aria-label="Support Here News" data-donate-block hidden>
+    <p><strong>Independent local reporting.</strong> Here News is reader-supported. If this story was useful, help keep it going.</p>
+    <button type="button" class="btn primary" data-donate="Video: end">Support Here News</button>
+  </aside>
+
+  {% set adSlot = 'bottom' %}{% set adLang = lang %}{% set adList = collections.advertisements | adsFor(adContext, 'bottom', 3) %}{% include "ad-slot.njk" %}
 </article>

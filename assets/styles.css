@@ -875,3 +875,5 @@ button.pill{ font: inherit; font-size: 14px; cursor: pointer; }
 .publication-card .publication-card-subtitle{display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .publication-card img{height:200px}
 @media (max-width: 700px){ .publication-card img{height:auto} }
+.series-kind{ font-size: 14px; color: var(--muted); }
+.publication-article > .series-box{ margin-top: 28px; }

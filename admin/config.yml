@@ -218,7 +218,8 @@ collections:
             summary: "Video — {{fields.url}}"
             fields:
               - { label: "Video link (YouTube or Vimeo)", name: "url", widget: "string", pattern: ["^https?://", "Paste the full link, starting with https://"] }
-              - { label: "Caption", name: "caption", widget: "string", required: false }
+              - { label: "Caption", name: "caption", widget: "text", required: false }
+              - { label: "Credit", name: "credit", widget: "string", required: false, hint: "e.g. Video: Jane Doe" }
           - label: "Audio"
             name: "audio"
             widget: "object"
@@ -226,11 +227,12 @@ collections:
             fields:
               - { label: "Title", name: "title", widget: "string", required: false }
               - { label: "Audio file (MP3)", name: "file", widget: "file", required: false, media_folder: "/assets/uploads/audio", public_folder: "/assets/uploads/audio" }
-              - { label: "…or external MP3 link", name: "url", widget: "string", required: false }
-              - { label: "Caption", name: "caption", widget: "string", required: false }
+              - { label: "…or external MP3 link", name: "url", widget: "string", required: false, pattern: ["^(https?://|/)", "Paste the full link, starting with https://"] }
+              - { label: "Caption", name: "caption", widget: "text", required: false }
+              - { label: "Credit", name: "credit", widget: "string", required: false, hint: "e.g. Recorded by Jane Doe" }
 
       # ---- Advertising ----
-      - { label: "Show advertisements on this article", name: "ads", widget: "boolean", default: true, required: false, hint: "Turn off for an ad-free article." }
+      - { label: "Show advertisements on this story", name: "ads", widget: "boolean", default: true, required: false, hint: "Turn off for an ad-free story." }
       - label: "Sponsor (manual selection)"
         name: "sponsor"
         widget: "relation"
@@ -543,13 +545,156 @@ collections:
       - { label: "Feature on homepage", name: "featured", widget: "boolean", required: false, default: false }
       - { label: "Pin to top", name: "pinned", widget: "boolean", required: false, default: false, hint: "Pinned stories stay at the top of every list, above newer ones." }
       - { label: "Pin position", name: "pin_order", widget: "number", value_type: "int", min: 1, required: false, hint: "When several stories are pinned: 1 shows first, 2 second, and so on." }
-      - { label: "Source / originally published by", name: "source_name", widget: "string", required: false }
-      - { label: "Source link", name: "source_url", widget: "string", required: false }
+      - label: "Series / Collection"
+        name: "series"
+        widget: "relation"
+        collection: "series"
+        value_field: "slug"
+        search_fields: ["title"]
+        display_fields: ["title"]
+        required: false
+        hint: "Create the series first under “Series & Collections” (and publish it)."
+      - { label: "Part number in series", name: "series_order", widget: "number", value_type: "int", min: 1, required: false }
       - { label: "Date", name: "date", widget: "datetime" }
-      - { label: "Description", name: "description", widget: "text" }
-      - { label: "Thumbnail", name: "image", widget: "image", required: false }
-      - { label: "Video URL", name: "video_url", widget: "string" }
-      - { label: "Additional Notes", name: "body", widget: "markdown", required: false }
+      - { label: "Summary", name: "description", widget: "text", required: false, hint: "Shown on listings and under the video. Leave a blank line between English and Arabic." }
+      # ---- Video ----
+      - { label: "Video link (YouTube or Vimeo)", name: "video_url", widget: "string", pattern: ["^https?://", "Paste the full link, starting with https://"], hint: "Paste the link from the browser or the Share button, e.g. https://youtu.be/…" }
+      - { label: "Video caption", name: "video_caption", widget: "text", required: false, hint: "Shown under the video." }
+      - { label: "Video credit", name: "video_credit", widget: "string", required: false, hint: "e.g. Filmed and edited by Jane Doe" }
+      # ---- Cover image ----
+      - { label: "Thumbnail / cover image", name: "image", widget: "image", required: false, hint: "Shown on listings and when the story is shared on social media. Shown on the page only if the video link can't play here." }
+      - { label: "Cover Image Description (for screen readers)", name: "image_alt", widget: "string", required: false }
+      - { label: "Cover Image Caption", name: "image_caption", widget: "text", required: false }
+      - { label: "Cover Image Credit", name: "image_credit", widget: "string", required: false, hint: "e.g. Photo: Jane Doe / Pexels" }
+      - label: "Cover Image Size"
+        name: "image_size"
+        widget: "select"
+        required: false
+        default: "medium"
+        options:
+          - { label: "Small", value: "small" }
+          - { label: "Medium", value: "medium" }
+          - { label: "Large", value: "large" }
+          - { label: "Full Width", value: "full" }
+      # ---- Credits ----
+      - { label: "Source / originally published by", name: "source_name", widget: "string", required: false, hint: "e.g. Al-Ahram, Reuters. Leave empty for original Here News reporting." }
+      - { label: "Source link", name: "source_url", widget: "string", required: false, pattern: ["^https?://", "Start with http:// or https://"] }
+      - label: "Additional credits"
+        name: "credits"
+        widget: "list"
+        required: false
+        summary: "{{fields.role}}: {{fields.name}}"
+        hint: "e.g. Translation, Research, Editing, Photography."
+        fields:
+          - { label: "Role", name: "role", widget: "string" }
+          - { label: "Name", name: "name", widget: "string" }
+      - { label: "Additional Notes", name: "body", widget: "markdown", required: false, hint: "Text under the video. For photos, quotes or more media, use Content Blocks below." }
+      - label: "Content Blocks"
+        name: "blocks"
+        widget: "list"
+        required: false
+        hint: "Build the story from blocks. Drag blocks to reorder them; they appear on the site in this order."
+        types:
+          - label: "Text"
+            name: "text"
+            widget: "object"
+            summary: "{{fields.body | truncate(60)}}"
+            fields:
+              - { label: "Text", name: "body", widget: "markdown" }
+          - label: "Section heading"
+            name: "heading"
+            widget: "object"
+            summary: "{{fields.text}}"
+            fields:
+              - { label: "Heading", name: "text", widget: "string" }
+              - { label: "Level", name: "level", widget: "select", default: "h2", options: [{ label: "Section heading", value: "h2" }, { label: "Sub-heading", value: "h3" }] }
+          - label: "Image"
+            name: "image"
+            widget: "object"
+            summary: "{{fields.caption}}"
+            fields:
+              - { label: "Image", name: "image", widget: "image" }
+              - { label: "Description (for screen readers)", name: "alt", widget: "string", required: false }
+              - { label: "Caption", name: "caption", widget: "text", required: false }
+              - { label: "Photo credit", name: "credit", widget: "string", required: false }
+              - label: "Size"
+                name: "size"
+                widget: "select"
+                default: "large"
+                options:
+                  - { label: "Small", value: "small" }
+                  - { label: "Medium", value: "medium" }
+                  - { label: "Large", value: "large" }
+                  - { label: "Full Width", value: "full" }
+              - label: "Alignment"
+                name: "align"
+                widget: "select"
+                default: "center"
+                hint: "Left/Right wrap the text around Small and Medium images on wide screens."
+                options:
+                  - { label: "Left", value: "left" }
+                  - { label: "Center", value: "center" }
+                  - { label: "Right", value: "right" }
+          - label: "Gallery (2–4 images)"
+            name: "gallery"
+            widget: "object"
+            summary: "Gallery — {{fields.caption}}"
+            fields:
+              - label: "Images"
+                name: "images"
+                widget: "list"
+                min: 2
+                max: 4
+                hint: "2 images = side by side, 3 = one large + two, 4 = 2 × 2 grid."
+                fields:
+                  - { label: "Image", name: "image", widget: "image" }
+                  - { label: "Description (for screen readers)", name: "alt", widget: "string", required: false }
+                  - { label: "Caption", name: "caption", widget: "string", required: false }
+                  - { label: "Photo credit", name: "credit", widget: "string", required: false }
+              - { label: "Gallery caption", name: "caption", widget: "text", required: false }
+              - { label: "Gallery credit", name: "credit", widget: "string", required: false }
+          - label: "Pull quote"
+            name: "quote"
+            widget: "object"
+            summary: "“{{fields.text | truncate(50)}}”"
+            fields:
+              - { label: "Quote", name: "text", widget: "text" }
+              - { label: "Attribution", name: "attribution", widget: "string", required: false }
+          - label: "Divider"
+            name: "divider"
+            widget: "object"
+            fields:
+              - { label: "Style", name: "style", widget: "select", default: "line", options: [{ label: "Thin line", value: "line" }, { label: "Ornament ◆ ◆ ◆", value: "ornament" }] }
+          - label: "Video"
+            name: "video"
+            widget: "object"
+            summary: "Video — {{fields.url}}"
+            fields:
+              - { label: "Video link (YouTube or Vimeo)", name: "url", widget: "string", pattern: ["^https?://", "Paste the full link, starting with https://"] }
+              - { label: "Caption", name: "caption", widget: "text", required: false }
+              - { label: "Credit", name: "credit", widget: "string", required: false, hint: "e.g. Video: Jane Doe" }
+          - label: "Audio"
+            name: "audio"
+            widget: "object"
+            summary: "Audio — {{fields.title}}"
+            fields:
+              - { label: "Title", name: "title", widget: "string", required: false }
+              - { label: "Audio file (MP3)", name: "file", widget: "file", required: false, media_folder: "/assets/uploads/audio", public_folder: "/assets/uploads/audio" }
+              - { label: "…or external MP3 link", name: "url", widget: "string", required: false, pattern: ["^(https?://|/)", "Paste the full link, starting with https://"] }
+              - { label: "Caption", name: "caption", widget: "text", required: false }
+              - { label: "Credit", name: "credit", widget: "string", required: false, hint: "e.g. Recorded by Jane Doe" }
+
+      # ---- Advertising ----
+      - { label: "Show advertisements on this story", name: "ads", widget: "boolean", default: true, required: false, hint: "Turn off for an ad-free story." }
+      - label: "Sponsor (manual selection)"
+        name: "sponsor"
+        widget: "relation"
+        collection: "advertisements"
+        value_field: "slug"
+        search_fields: ["title", "advertiser"]
+        display_fields: ["advertiser", "title"]
+        required: false
+        hint: "Optional. Shows only this campaign on the article, overriding automatic matching."
 
   - name: "audio"
     label: "Audio Projects"
@@ -604,29 +749,167 @@ collections:
       - { label: "Feature on homepage", name: "featured", widget: "boolean", required: false, default: false }
       - { label: "Pin to top", name: "pinned", widget: "boolean", required: false, default: false, hint: "Pinned stories stay at the top of every list, above newer ones." }
       - { label: "Pin position", name: "pin_order", widget: "number", value_type: "int", min: 1, required: false, hint: "When several stories are pinned: 1 shows first, 2 second, and so on." }
-      - { label: "Source / originally published by", name: "source_name", widget: "string", required: false }
-      - { label: "Source link", name: "source_url", widget: "string", required: false }
+      - label: "Series / Collection"
+        name: "series"
+        widget: "relation"
+        collection: "series"
+        value_field: "slug"
+        search_fields: ["title"]
+        display_fields: ["title"]
+        required: false
+        hint: "Create the series first under “Series & Collections” (and publish it)."
+      - { label: "Part number in series", name: "series_order", widget: "number", value_type: "int", min: 1, required: false }
       - { label: "Date", name: "date", widget: "datetime" }
-      - { label: "Description", name: "description", widget: "text" }
-      - { label: "Cover Image", name: "image", widget: "image", required: false }
-      
+      - { label: "Summary", name: "description", widget: "text", required: false, hint: "Shown on listings and above the player. Leave a blank line between English and Arabic." }
+      # ---- Audio ----
       - label: "Audio File (MP3)"
         name: "audio_url"
         widget: "file"
         required: false
+        hint: "Keep files under about 10 MB (around 10 minutes). For longer recordings, host the file elsewhere and use the link below."
         media_folder: "/assets/uploads/audio"
         public_folder: "/assets/uploads/audio"
         media_library:
           config:
             multiple: false
-
-      - label: "External MP3 URL"
-        name: "external_audio_url"
-        widget: "string"
+      - { label: "…or external MP3 link", name: "external_audio_url", widget: "string", required: false, pattern: ["^https?://", "Start with http:// or https://"], hint: "A direct link to an MP3 hosted elsewhere." }
+      - { label: "Length", name: "duration", widget: "string", required: false, hint: "e.g. 12 min. Shown next to the player." }
+      - { label: "Audio caption", name: "audio_caption", widget: "text", required: false, hint: "Shown under the player." }
+      - { label: "Audio credit", name: "audio_credit", widget: "string", required: false, hint: "e.g. Produced by Jane Doe · Music: Artist name" }
+      # ---- Cover image ----
+      - { label: "Cover Image", name: "image", widget: "image", required: false, hint: "Shown above the player, on listings and when the story is shared on social media." }
+      - { label: "Cover Image Description (for screen readers)", name: "image_alt", widget: "string", required: false }
+      - { label: "Cover Image Caption", name: "image_caption", widget: "text", required: false }
+      - { label: "Cover Image Credit", name: "image_credit", widget: "string", required: false, hint: "e.g. Photo: Jane Doe / Pexels" }
+      - label: "Cover Image Size"
+        name: "image_size"
+        widget: "select"
         required: false
-        hint: "Optional: use a direct MP3 link if the file is hosted elsewhere."
-
+        default: "medium"
+        options:
+          - { label: "Small", value: "small" }
+          - { label: "Medium", value: "medium" }
+          - { label: "Large", value: "large" }
+          - { label: "Full Width", value: "full" }
+      # ---- Credits ----
+      - { label: "Source / originally published by", name: "source_name", widget: "string", required: false, hint: "e.g. Al-Ahram, Reuters. Leave empty for original Here News reporting." }
+      - { label: "Source link", name: "source_url", widget: "string", required: false, pattern: ["^https?://", "Start with http:// or https://"] }
+      - label: "Additional credits"
+        name: "credits"
+        widget: "list"
+        required: false
+        summary: "{{fields.role}}: {{fields.name}}"
+        hint: "e.g. Translation, Research, Editing, Photography."
+        fields:
+          - { label: "Role", name: "role", widget: "string" }
+          - { label: "Name", name: "name", widget: "string" }
       - { label: "Transcript or Notes", name: "body", widget: "markdown", required: false }
+      - label: "Content Blocks"
+        name: "blocks"
+        widget: "list"
+        required: false
+        hint: "Build the story from blocks. Drag blocks to reorder them; they appear on the site in this order."
+        types:
+          - label: "Text"
+            name: "text"
+            widget: "object"
+            summary: "{{fields.body | truncate(60)}}"
+            fields:
+              - { label: "Text", name: "body", widget: "markdown" }
+          - label: "Section heading"
+            name: "heading"
+            widget: "object"
+            summary: "{{fields.text}}"
+            fields:
+              - { label: "Heading", name: "text", widget: "string" }
+              - { label: "Level", name: "level", widget: "select", default: "h2", options: [{ label: "Section heading", value: "h2" }, { label: "Sub-heading", value: "h3" }] }
+          - label: "Image"
+            name: "image"
+            widget: "object"
+            summary: "{{fields.caption}}"
+            fields:
+              - { label: "Image", name: "image", widget: "image" }
+              - { label: "Description (for screen readers)", name: "alt", widget: "string", required: false }
+              - { label: "Caption", name: "caption", widget: "text", required: false }
+              - { label: "Photo credit", name: "credit", widget: "string", required: false }
+              - label: "Size"
+                name: "size"
+                widget: "select"
+                default: "large"
+                options:
+                  - { label: "Small", value: "small" }
+                  - { label: "Medium", value: "medium" }
+                  - { label: "Large", value: "large" }
+                  - { label: "Full Width", value: "full" }
+              - label: "Alignment"
+                name: "align"
+                widget: "select"
+                default: "center"
+                hint: "Left/Right wrap the text around Small and Medium images on wide screens."
+                options:
+                  - { label: "Left", value: "left" }
+                  - { label: "Center", value: "center" }
+                  - { label: "Right", value: "right" }
+          - label: "Gallery (2–4 images)"
+            name: "gallery"
+            widget: "object"
+            summary: "Gallery — {{fields.caption}}"
+            fields:
+              - label: "Images"
+                name: "images"
+                widget: "list"
+                min: 2
+                max: 4
+                hint: "2 images = side by side, 3 = one large + two, 4 = 2 × 2 grid."
+                fields:
+                  - { label: "Image", name: "image", widget: "image" }
+                  - { label: "Description (for screen readers)", name: "alt", widget: "string", required: false }
+                  - { label: "Caption", name: "caption", widget: "string", required: false }
+                  - { label: "Photo credit", name: "credit", widget: "string", required: false }
+              - { label: "Gallery caption", name: "caption", widget: "text", required: false }
+              - { label: "Gallery credit", name: "credit", widget: "string", required: false }
+          - label: "Pull quote"
+            name: "quote"
+            widget: "object"
+            summary: "“{{fields.text | truncate(50)}}”"
+            fields:
+              - { label: "Quote", name: "text", widget: "text" }
+              - { label: "Attribution", name: "attribution", widget: "string", required: false }
+          - label: "Divider"
+            name: "divider"
+            widget: "object"
+            fields:
+              - { label: "Style", name: "style", widget: "select", default: "line", options: [{ label: "Thin line", value: "line" }, { label: "Ornament ◆ ◆ ◆", value: "ornament" }] }
+          - label: "Video"
+            name: "video"
+            widget: "object"
+            summary: "Video — {{fields.url}}"
+            fields:
+              - { label: "Video link (YouTube or Vimeo)", name: "url", widget: "string", pattern: ["^https?://", "Paste the full link, starting with https://"] }
+              - { label: "Caption", name: "caption", widget: "text", required: false }
+              - { label: "Credit", name: "credit", widget: "string", required: false, hint: "e.g. Video: Jane Doe" }
+          - label: "Audio"
+            name: "audio"
+            widget: "object"
+            summary: "Audio — {{fields.title}}"
+            fields:
+              - { label: "Title", name: "title", widget: "string", required: false }
+              - { label: "Audio file (MP3)", name: "file", widget: "file", required: false, media_folder: "/assets/uploads/audio", public_folder: "/assets/uploads/audio" }
+              - { label: "…or external MP3 link", name: "url", widget: "string", required: false, pattern: ["^(https?://|/)", "Paste the full link, starting with https://"] }
+              - { label: "Caption", name: "caption", widget: "text", required: false }
+              - { label: "Credit", name: "credit", widget: "string", required: false, hint: "e.g. Recorded by Jane Doe" }
+
+      # ---- Advertising ----
+      - { label: "Show advertisements on this story", name: "ads", widget: "boolean", default: true, required: false, hint: "Turn off for an ad-free story." }
+      - label: "Sponsor (manual selection)"
+        name: "sponsor"
+        widget: "relation"
+        collection: "advertisements"
+        value_field: "slug"
+        search_fields: ["title", "advertiser"]
+        display_fields: ["advertiser", "title"]
+        required: false
+        hint: "Optional. Shows only this campaign on the article, overriding automatic matching."
 
   - name: "settings"
     label: "Site Settings"

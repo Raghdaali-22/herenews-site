@@ -1,0 +1,12 @@
+{#- Cover photo with size, description, caption and credit. Expects: d, coverDefault (optional) -#}
+{%- if d.image %}
+<figure class="publication-cover-wrapper cover-{{ d.image_size | default(coverDefault or 'medium') }}">
+  <img class="publication-cover" src="{{ d.image | escape }}" alt="{{ d.image_alt | default(d.title) | escape }}">
+  {%- if d.image_caption or d.image_credit %}
+  <figcaption class="publication-image-caption">
+    {{ d.image_caption | default('') | escape }}
+    {% if d.image_credit %}<span class="publication-image-credit">{{ d.image_credit | escape }}</span>{% endif %}
+  </figcaption>
+  {%- endif %}
+</figure>
+{%- endif %}

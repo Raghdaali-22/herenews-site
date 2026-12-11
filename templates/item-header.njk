@@ -1,9 +1,12 @@
-{#- Shared header for documentary and audio pages. Expects: post, d, lang -#}
+{#- Shared header for documentary and audio pages. Expects: post, d, lang, seriesItem (optional) -#}
   <p dir="{% if lang == 'ar' %}rtl{% else %}auto{% endif %}" class="article-back"><a href="/">{% if lang == 'ar' %}→{% else %}←{% endif %} {{ 'all' | label(lang) }}</a></p>
   <p dir="{% if lang == 'ar' %}rtl{% else %}auto{% endif %}" class="small article-meta">
     {%- if d.category %}<a class="category-link" href="/publications/category/{{ d.category | taxonomySlug }}/">{{ d.category | escape }}</a> · {% endif -%}
     {{ post | kindLabel(lang) }} · <time datetime="{{ d.date | isoDate }}">{{ d.date | shortDate(lang) }}</time>
   </p>
+  {%- if seriesItem %}
+  <p dir="{% if lang == 'ar' %}rtl{% else %}auto{% endif %}" class="article-series">{{ 'series' | label(lang) }}: <a href="/publications/series/{{ seriesItem | pageSlug }}/">{{ seriesItem.data.title | escape }}</a>{% if d.series_order %} · {{ 'part' | label(lang) }} {{ d.series_order }}{% endif %}</p>
+  {%- endif %}
   <h1>{{ d.title | escape }}</h1>
   {%- if d.subtitle %}
   <p class="article-subtitle">{{ d.subtitle | escape }}</p>

@@ -46,13 +46,13 @@
   {%- else %}
   <p><a class="btn" href="{{ block.url | escape }}" target="_blank" rel="noopener noreferrer">Watch video ↗</a></p>
   {%- endif %}
-  {%- if block.caption %}<figcaption>{{ block.caption | escape }}</figcaption>{% endif %}
+  {%- if block.caption or block.credit %}<figcaption>{{ block.caption | default('') | escape }}{% if block.credit %} <span class="credit">{{ block.credit | escape }}</span>{% endif %}</figcaption>{% endif %}
 </figure>
 {%- elif block.type == 'audio' and (block.file or block.url) %}
 <figure class="block-audio">
   {%- if block.title %}<p class="block-audio-title">{{ block.title | escape }}</p>{% endif %}
   <audio controls preload="metadata" src="{{ (block.file or block.url) | escape }}"></audio>
-  {%- if block.caption %}<figcaption>{{ block.caption | escape }}</figcaption>{% endif %}
+  {%- if block.caption or block.credit %}<figcaption>{{ block.caption | default('') | escape }}{% if block.credit %} <span class="credit">{{ block.credit | escape }}</span>{% endif %}</figcaption>{% endif %}
 </figure>
 {%- endif %}
 {%- endfor %}

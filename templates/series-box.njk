@@ -1,0 +1,12 @@
+{#- "More in this series" list. Expects: seriesItem, seriesItems, post, lang -#}
+  {%- if seriesItem and seriesItems.length > 1 %}
+  <section class="card series-box">
+    <p class="small">{{ 'moreInSeries' | label(lang) }}</p>
+    <h2><a href="/publications/series/{{ seriesItem | pageSlug }}/">{{ seriesItem.data.title | escape }}</a></h2>
+    <ol>
+      {%- for item in seriesItems %}
+      <li>{% if (item | pubUrl) == (post | pubUrl) %}<strong>{{ item.data.title | escape }}</strong>{% else %}<a href="{{ item | pubUrl }}">{{ item.data.title | escape }}</a>{% endif %}{% if (item | pubKind) != 'articles' %} <span class="series-kind">· {{ item | kindLabel(lang) }}</span>{% endif %}</li>
+      {%- endfor %}
+    </ol>
+  </section>
+  {%- endif %}

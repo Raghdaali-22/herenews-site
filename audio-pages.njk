@@ -18,31 +18,42 @@ eleventyComputed:
 ---
 {%- set d = post.data %}
 {%- set lang = d | pubLang %}
+{%- set seriesItem = collections.series | findSeries(d.series) %}
+{%- set seriesItems = collections.publications | inSeries(d.series) %}
 {%- set audioSrc = d.audio_url or d.external_audio_url %}
 <article class="publication-article lang-{{ lang }}"{% if lang == 'ar' %} lang="ar" dir="rtl"{% elif lang == 'en' %} lang="en"{% endif %}>
   {% include "item-header.njk" %}
 
-  {% if d.image %}
-    <div class="publication-cover-wrapper cover-medium">
-      <img class="publication-cover" src="{{ d.image | escape }}" alt="{{ d.title | escape }}">
-    </div>
-  {% endif %}
+  {% include "item-cover.njk" %}
 
   {% for para in d.description | default('') | paragraphs %}<p class="lede">{{ para | escape }}</p>{% endfor %}
 
   {% if audioSrc %}
-    <section class="audio-player-section">
-      <h2>Listen to this recording</h2>
+  <section class="audio-player-section">
+    <h2>{{ 'listen' | label(lang) }}</h2>
+    <figure class="media-figure">
       <audio controls preload="metadata">
         <source src="{{ audioSrc | escape }}" type="audio/mpeg">
         Your browser does not support HTML audio.
       </audio>
-      <p class="small">
-        <a href="{{ audioSrc | escape }}" target="_blank" rel="noopener noreferrer">Open audio file ↗</a>
-      </p>
-    </section>
+      {%- if d.audio_caption or d.audio_credit or d.duration %}
+      <figcaption class="publication-image-caption">{{ d.audio_caption | default('') | escape }}{% if d.duration %} ({{ d.duration | escape }}){% endif %}{% if d.audio_credit %} <span class="publication-image-credit">{{ d.audio_credit | escape }}</span>{% endif %}</figcaption>
+      {%- endif %}
+    </figure>
+    <p class="small"><a href="{{ audioSrc | escape }}" target="_blank" rel="noopener noreferrer">{{ 'openAudio' | label(lang) }}</a></p>
+  </section>
   {% endif %}
 
-  <div class="publication-body">{{ post.templateContent | safe }}</div>
+  {%- set adContext = { category: d.category, topics: d.topics, language: lang, location: d.location, ads: d.ads, sponsor: d.sponsor } %}
+  <div class="publication-body">{{ post.templateContent | safe }}{% set blocks = d.blocks %}{% include "article-blocks.njk" %}</div>
+  {% include "item-credits.njk" %}
   {% include "item-tags.njk" %}
+  {% include "series-box.njk" %}
+
+  <aside class="support-note" aria-label="Support Here News" data-donate-block hidden>
+    <p><strong>Independent local reporting.</strong> Here News is reader-supported. If this story was useful, help keep it going.</p>
+    <button type="button" class="btn primary" data-donate="Audio: end">Support Here News</button>
+  </aside>
+
+  {% set adSlot = 'bottom' %}{% set adLang = lang %}{% set adList = collections.advertisements | adsFor(adContext, 'bottom', 3) %}{% include "ad-slot.njk" %}
 </article>
