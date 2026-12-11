@@ -20,7 +20,7 @@ eleventyComputed:
 {%- set lang = d | pubLang %}
 {%- set adContext = { category: d.category, topics: d.topics, language: lang, location: d.location, ads: d.ads, sponsor: d.sponsor } %}
 {%- set seriesItem = collections.series | findSeries(d.series) %}
-{%- set seriesItems = collections.articles | inSeries(d.series) %}
+{%- set seriesItems = collections.publications | inSeries(d.series) %}
 {%- set sidebarAds = collections.advertisements | adsFor(adContext, 'sidebar') %}
 {%- set hasAside = sidebarAds.length or (seriesItem and seriesItems.length > 1) %}
 
@@ -74,17 +74,7 @@ eleventyComputed:
 {%- if hasAside %}
 <aside class="article-aside">
   {% set adSlot = 'sidebar' %}{% set adLang = lang %}{% set adList = sidebarAds %}{% include "ad-slot.njk" %}
-  {%- if seriesItem and seriesItems.length > 1 %}
-  <section class="card series-box">
-    <p class="small">{{ 'moreInSeries' | label(lang) }}</p>
-    <h2><a href="/publications/series/{{ seriesItem | pageSlug }}/">{{ seriesItem.data.title | escape }}</a></h2>
-    <ol>
-      {%- for item in seriesItems %}
-      <li>{% if (item | pubUrl) == (post | pubUrl) %}<strong>{{ item.data.title | escape }}</strong>{% else %}<a href="{{ item | pubUrl }}">{{ item.data.title | escape }}</a>{% endif %}</li>
-      {%- endfor %}
-    </ol>
-  </section>
-  {%- endif %}
+  {% include "series-box.njk" %}
 </aside>
 {%- endif %}
 </div>

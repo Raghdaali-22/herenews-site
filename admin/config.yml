@@ -545,6 +545,16 @@ collections:
       - { label: "Feature on homepage", name: "featured", widget: "boolean", required: false, default: false }
       - { label: "Pin to top", name: "pinned", widget: "boolean", required: false, default: false, hint: "Pinned stories stay at the top of every list, above newer ones." }
       - { label: "Pin position", name: "pin_order", widget: "number", value_type: "int", min: 1, required: false, hint: "When several stories are pinned: 1 shows first, 2 second, and so on." }
+      - label: "Series / Collection"
+        name: "series"
+        widget: "relation"
+        collection: "series"
+        value_field: "slug"
+        search_fields: ["title"]
+        display_fields: ["title"]
+        required: false
+        hint: "Create the series first under “Series & Collections” (and publish it)."
+      - { label: "Part number in series", name: "series_order", widget: "number", value_type: "int", min: 1, required: false }
       - { label: "Date", name: "date", widget: "datetime" }
       - { label: "Summary", name: "description", widget: "text", required: false, hint: "Shown on listings and under the video. Leave a blank line between English and Arabic." }
       # ---- Video ----
@@ -739,6 +749,16 @@ collections:
       - { label: "Feature on homepage", name: "featured", widget: "boolean", required: false, default: false }
       - { label: "Pin to top", name: "pinned", widget: "boolean", required: false, default: false, hint: "Pinned stories stay at the top of every list, above newer ones." }
       - { label: "Pin position", name: "pin_order", widget: "number", value_type: "int", min: 1, required: false, hint: "When several stories are pinned: 1 shows first, 2 second, and so on." }
+      - label: "Series / Collection"
+        name: "series"
+        widget: "relation"
+        collection: "series"
+        value_field: "slug"
+        search_fields: ["title"]
+        display_fields: ["title"]
+        required: false
+        hint: "Create the series first under “Series & Collections” (and publish it)."
+      - { label: "Part number in series", name: "series_order", widget: "number", value_type: "int", min: 1, required: false }
       - { label: "Date", name: "date", widget: "datetime" }
       - { label: "Summary", name: "description", widget: "text", required: false, hint: "Shown on listings and above the player. Leave a blank line between English and Arabic." }
       # ---- Audio ----

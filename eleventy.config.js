@@ -529,6 +529,7 @@ module.exports = function(eleventyConfig) {
     if (!kind) return "";
     return lang === "ar" ? kind.labelAr : kind.label;
   });
+  eleventyConfig.addFilter("pubKind", item => kindOf(item));
   eleventyConfig.addFilter("pubLang", data => langOf(data));
   eleventyConfig.addFilter("label", (key, lang) => (LABELS[lang === "ar" ? "ar" : "en"][key] || LABELS.en[key] || key));
   eleventyConfig.addFilter("inSeries", (items, seriesSlug) =>

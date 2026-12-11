@@ -18,6 +18,8 @@ eleventyComputed:
 ---
 {%- set d = post.data %}
 {%- set lang = d | pubLang %}
+{%- set seriesItem = collections.series | findSeries(d.series) %}
+{%- set seriesItems = collections.publications | inSeries(d.series) %}
 <article class="publication-article lang-{{ lang }}"{% if lang == 'ar' %} lang="ar" dir="rtl"{% elif lang == 'en' %} lang="en"{% endif %}>
   {% include "item-header.njk" %}
   {%- set embed = d.video_url | videoEmbed %}
@@ -38,6 +40,7 @@ eleventyComputed:
   <div class="publication-body">{{ post.templateContent | safe }}{% set blocks = d.blocks %}{% include "article-blocks.njk" %}</div>
   {% include "item-credits.njk" %}
   {% include "item-tags.njk" %}
+  {% include "series-box.njk" %}
 
   <aside class="support-note" aria-label="Support Here News" data-donate-block hidden>
     <p><strong>Independent local reporting.</strong> Here News is reader-supported. If this story was useful, help keep it going.</p>
