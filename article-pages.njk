@@ -46,17 +46,7 @@ eleventyComputed:
 
   {% include "byline.njk" %}
 
-  {% if d.image %}
-    <figure class="publication-cover-wrapper cover-{{ d.image_size | default('medium') }}">
-      <img class="publication-cover" src="{{ d.image | escape }}" alt="{{ d.image_alt | default(d.title) | escape }}">
-      {% if d.image_caption or d.image_credit %}
-        <figcaption class="publication-image-caption">
-          {{ d.image_caption | default('') | escape }}
-          {% if d.image_credit %}<span class="publication-image-credit">{{ d.image_credit | escape }}</span>{% endif %}
-        </figcaption>
-      {% endif %}
-    </figure>
-  {% endif %}
+  {% include "item-cover.njk" %}
 
   {% for para in d.description | default('') | paragraphs %}
     <p class="lede">{{ para | escape }}</p>
@@ -68,19 +58,7 @@ eleventyComputed:
     {{ articleHtml | injectAfterParagraph(3, inArticleAd) | safe }}
   </div>
 
-  {%- set credits = d.credits | asList %}
-  {%- if credits.length or d.source_name %}
-  <dl class="article-credits">
-    {%- if d.source_name %}
-    <dt>{{ 'source' | label(lang) }}</dt>
-    <dd>{% if d.source_url %}<a href="{{ d.source_url | escape }}" target="_blank" rel="noopener noreferrer">{{ d.source_name | escape }}</a>{% else %}{{ d.source_name | escape }}{% endif %}</dd>
-    {%- endif %}
-    {%- for credit in credits %}{% if credit.name %}
-    <dt>{{ credit.role | default('credits' | label(lang)) | escape }}</dt>
-    <dd>{{ credit.name | escape }}</dd>
-    {%- endif %}{% endfor %}
-  </dl>
-  {%- endif %}
+  {% include "item-credits.njk" %}
 
   {% include "item-tags.njk" %}
 

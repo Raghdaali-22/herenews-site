@@ -16,12 +16,14 @@ const LABELS = {
   en: {
     all: "All publications", by: "By", source: "Source", credits: "Credits", tags: "Tags",
     category: "Category", series: "Part of the series", moreInSeries: "More in this series",
-    part: "Part", advertisement: "Advertisement", sponsoredBy: "Sponsored by", read: "Read / View →"
+    part: "Part", advertisement: "Advertisement", sponsoredBy: "Sponsored by", read: "Read / View →",
+    listen: "Listen to this recording", openAudio: "Open audio file ↗", watchVideo: "Watch video ↗"
   },
   ar: {
     all: "كل المنشورات", by: "بقلم", source: "المصدر", credits: "إسهامات", tags: "الوسوم",
     category: "التصنيف", series: "جزء من سلسلة", moreInSeries: "المزيد من هذه السلسلة",
-    part: "الجزء", advertisement: "إعلان", sponsoredBy: "برعاية", read: "اقرأ / شاهد ←"
+    part: "الجزء", advertisement: "إعلان", sponsoredBy: "برعاية", read: "اقرأ / شاهد ←",
+    listen: "استمع إلى التسجيل", openAudio: "افتح الملف الصوتي ↗", watchVideo: "شاهد الفيديو ↗"
   }
 };
 

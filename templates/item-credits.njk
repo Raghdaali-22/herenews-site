@@ -1,0 +1,14 @@
+{#- Source and additional credits. Expects: d, lang -#}
+  {%- set credits = d.credits | asList %}
+  {%- if credits.length or d.source_name %}
+  <dl class="article-credits">
+    {%- if d.source_name %}
+    <dt>{{ 'source' | label(lang) }}</dt>
+    <dd>{% if d.source_url %}<a href="{{ d.source_url | escape }}" target="_blank" rel="noopener noreferrer">{{ d.source_name | escape }}</a>{% else %}{{ d.source_name | escape }}{% endif %}</dd>
+    {%- endif %}
+    {%- for credit in credits %}{% if credit.name %}
+    <dt>{{ credit.role | default('credits' | label(lang)) | escape }}</dt>
+    <dd>{{ credit.name | escape }}</dd>
+    {%- endif %}{% endfor %}
+  </dl>
+  {%- endif %}
