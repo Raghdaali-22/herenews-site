@@ -3,7 +3,7 @@ title: "A Season of Lights, Markets and Stories: Family Fun Abounds in
   Springfield This December"
 slug: springfield-holidays
 date: 2026-12-12T11:14:00.000-05:00
-language: bilingual
+language: en
 featured: false
 pinned: false
 author: Ali Gamal
