@@ -6,7 +6,7 @@ language: bilingual
 featured: false
 pinned: false
 author: Ali Gamal
-image: /assets/uploads/target-20261213-134305-20261213-144718.jpg
+image: /assets/uploads/target-20261213-134305-20261213-144935.jpg
 image_size: full
 ads: true
 ---
