@@ -50,5 +50,3 @@ Target also is running a one-day-only Deal of the Day through Dec. 24, with a pr
 Guests who would rather not browse can order ahead through Order Pickup, Drive Up or Same-Day Delivery, all available through Christmas Eve, according to the company. The Target app centralizes those options along with the weekly ad and current promotions.
 
 Holiday purchases made between Nov. 1 and Dec. 24 get extended return windows that begin Dec. 26: most electronics and entertainment items can be returned through Jan. 24, 2027, while Apple, Beats and mobile phone purchases must be returned by Jan. 8, 2027.
-
-Hours vary by location. Target advises guests to confirm their local store's schedule through its store locator at Target.com.
