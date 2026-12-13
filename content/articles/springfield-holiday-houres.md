@@ -1,7 +1,7 @@
 ---
 title: Target's Springfield Store Extends Holiday Hours, Rolls Out Week of Deals
 slug: springfield-holiday-houres
-date: 2026-12-13T14:42:00.000-05:00
+date: 2026-12-13T14:51:00.000-05:00
 language: bilingual
 featured: false
 pinned: false
