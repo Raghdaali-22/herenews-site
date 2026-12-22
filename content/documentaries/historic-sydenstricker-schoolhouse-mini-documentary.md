@@ -7,15 +7,15 @@ language: en
 featured: false
 pinned: false
 date: 2026-12-21T20:58:00.000-05:00
-description: >
+description: >-
   A one-room schoolhouse was slated to be bulldozed for a new road. The
   neighbors said no — and won.
 
 
-  When the Upper Pohick Association learned that a planned road through Springfield, Virginia would take the community's beloved old schoolhouse with it, local residents pushed back on the authorities and got the route moved. The building — a place stacked with generations of memories — survived.
+  When the Upper Pohick Association learned that a planned road through Springfield, Virginia would take the community's beloved old schoolhouse with it, local residents pushed back on the authorities and got the route moved. The building, a place stacked with generations of memories, survived.
 
 
-  Today that historic schoolhouse near Washington, D.C. is both a landmark and a museum. It's also a working classroom: students step back in time and take lessons exactly as they were taught over a century ago — no electricity, no computers, no individual textbooks. Just a chalkboard, a stick of chalk, and the sound of a lesson that hasn't changed in a hundred years.
+  Today that historic schoolhouse near Washington, D.C. is both a landmark and a museum. It's also a working classroom: students step back in time and take lessons exactly as they were taught over a century ago, no electricity, no computers, no individual textbooks. Just a chalkboard, a stick of chalk, and the sound of a lesson that hasn't changed in a hundred years.
 
 
   In this video:
@@ -32,11 +32,7 @@ description: >
   If you love historic preservation, local history, and the disappearing one-room schoolhouse, this is the story of a community that refused to let its past be paved over.
 
 
-  📍 Springfield, Virginia — just outside Washington, D.C.
-
-  🔔 Subscribe for more local history and preservation stories.
-
-  💬 Know a landmark worth saving? Tell us in the comments.
+  Springfield, Virginia, just outside Washington, D.C.
 
 
   #HistoricPreservation #SpringfieldVirginia #OneRoomSchoolhouse #LocalHistory #NorthernVirginia #LivingHistory #WashingtonDC
