@@ -1,5 +1,5 @@
 ---
-title: They Rerouted the Road to Save This One-Room Schoolhouse
+title: "Mini Documentary: They Rerouted the Road to Save This One-Room Schoolhouse"
 slug: historic-sydenstricker-schoolhouse-mini-documentary
 author: Ali Gamal
 subtitle: "Chalkboard Only: A 1900s School Day in Springfield, Virginia"
