@@ -36,7 +36,7 @@ description: >-
 
 
   #HistoricPreservation #SpringfieldVirginia #OneRoomSchoolhouse #LocalHistory #NorthernVirginia #LivingHistory #WashingtonDC
-video_url: https://youtu.be/ym-DmAVuaN0
+video_url: https://www.youtube.com/watch?v=FAwRtY1tEJI
 video_credit: Ali Gamal
 image: /assets/uploads/sydenstricker-schoolhouse-20261205-143411-20261221-210043.jpg
 image_size: full
