@@ -40,7 +40,8 @@ eleventyComputed:
     {%- if bd.address %}<a class="btn" href="{{ bd.title | mapsUrl(bd.address) }}" target="_blank" rel="noopener" data-track-kind="directions">Directions</a>{% endif %}
     {%- if bd.website %}<a class="btn" href="{{ bd.website | escape }}" target="_blank" rel="noopener" data-track-kind="website">Website</a>{% endif %}
     {%- set menuSecs = bd.menu | asList %}{% set menuFiles = bd.menu_files | asList %}
-    {%- if menuSecs.length or menuFiles.length %}<a class="btn" href="#menu" data-track-kind="menu">Menu</a>
+    {%- set isFood = bd.business_type | isFoodBusiness %}{% set menuWord = "Menu" if isFood else "Offers & coupons" %}{% set fileWord = "menu" if isFood else "flyer" %}
+    {%- if menuSecs.length or menuFiles.length %}<a class="btn" href="#menu" data-track-kind="menu">{{ "Menu" if isFood else "Offers" }}</a>
     {%- elif bd.menu_url %}<a class="btn" href="{{ bd.menu_url | escape }}" target="_blank" rel="noopener" data-track-kind="menu">Menu</a>{% endif %}
     {%- if bd.booking_url %}<a class="btn" href="{{ bd.booking_url | escape }}" target="_blank" rel="noopener" data-track-kind="booking">Book / Order</a>{% endif %}
   </div>
@@ -73,8 +74,8 @@ eleventyComputed:
   {% endif %}
 
   {% if menuSecs.length or menuFiles.length %}
-  <section class="business-menu" id="menu" aria-label="Menu">
-    <h2 class="small-heading">Menu</h2>
+  <section class="business-menu" id="menu" aria-label="{{ menuWord }}">
+    <h2 class="small-heading">{{ menuWord }}</h2>
     {%- for sec in menuSecs %}
     <div class="menu-section">
       {% if sec.section %}<h3>{{ sec.section | escape }}</h3>{% endif %}
@@ -89,9 +90,9 @@ eleventyComputed:
     <div class="menu-files">
       {%- for f in menuFiles %}
       {%- if f | lower | replace(".pdf", "") != f | lower %}
-      <a class="btn" href="{{ f | escape }}" target="_blank" rel="noopener" data-track-kind="menu">View menu (PDF){% if menuFiles.length > 1 %} {{ loop.index }}{% endif %}</a>
+      <a class="btn" href="{{ f | escape }}" target="_blank" rel="noopener" data-track-kind="menu">View {{ fileWord }} (PDF){% if menuFiles.length > 1 %} {{ loop.index }}{% endif %}</a>
       {%- else %}
-      <a class="menu-file-thumb" href="{{ f | escape }}" target="_blank" rel="noopener" data-track-kind="menu"><img src="{{ f | escape }}" alt="Menu page {{ loop.index }}" loading="lazy"></a>
+      <a class="menu-file-thumb" href="{{ f | escape }}" target="_blank" rel="noopener" data-track-kind="menu"><img src="{{ f | escape }}" alt="{{ "Menu" if isFood else "Flyer" }} page {{ loop.index }}" loading="lazy"></a>
       {%- endif %}
       {%- endfor %}
     </div>

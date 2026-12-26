@@ -414,13 +414,13 @@ collections:
           - { label: "Closes", name: "close", widget: "datetime", date_format: false, time_format: "HH:mm", format: "HH:mm", picker_utc: false }
       - { label: "Hours note (optional)", name: "hours", widget: "text", required: false, hint: "Anything the hours above can't say, e.g. “Closed on holidays” or “Kitchen closes 30 minutes early”." }
 
-      # ---- Menu & photos (businesses can also edit these in the business portal) ----
-      - label: "Menu"
+      # ---- Menu or offers, and photos (businesses can also edit these in the business portal) ----
+      - label: "Menu, or offers & coupons"
         name: "menu"
         widget: "list"
         required: false
         summary: "{{fields.section}}"
-        hint: "Typed menu, shown on the business page and found by the search (in English and Arabic)."
+        hint: "Restaurants & cafés: the typed menu. Every other business: current offers (e.g. offer, price or discount, details). Shown on the business page and found by the search, in English and Arabic."
         fields:
           - { label: "Section", name: "section", widget: "string", required: false, hint: "e.g. Starters, Mains, Drinks. Can be empty." }
           - label: "Items"
@@ -431,12 +431,12 @@ collections:
               - { label: "Name", name: "name", widget: "string" }
               - { label: "Price", name: "price", widget: "string", required: false, hint: "e.g. $12.99" }
               - { label: "Description", name: "description", widget: "string", required: false }
-      - label: "Menu photos or PDFs"
+      - label: "Menu, flyer or coupon files"
         name: "menu_files"
         widget: "list"
         required: false
         field: { label: "File", name: "file", widget: "file" }
-        hint: "Scans or photos of the printed menu. When a business uploads one in the business portal, its text is read automatically for search."
+        hint: "Photos or PDFs of the printed menu (restaurants & cafés), or of a weekly ad, flyer or coupon book (other businesses). When a business uploads one in the business portal, its text is read automatically for search."
       - label: "Photo gallery"
         name: "gallery"
         widget: "list"

@@ -5,7 +5,7 @@ import { json, HttpError, normEmail, sha256, randomToken, randomCode, safeEqual,
 import { readFile, writeText, writeB64 } from "./github.js";
 import {
   SLUG_RE, fileFor, uploadsDir, parseListing, serializeListing, portalAllowed,
-  editableView, cleanChanges, applyChanges, menuPlainText,
+  editableView, cleanChanges, applyChanges, menuPlainText, isFood,
 } from "./business.js";
 import { readMenu, translateLines } from "./menu-ai.js";
 
@@ -274,12 +274,12 @@ function sniff(b, type) {
 
 // Reads the text of a menu photo or PDF the owner has just uploaded.
 async function readMenuFile(request, env, user, slug) {
-  await authorize(env, user, slug);
+  const { data } = await authorize(env, user, slug);
   const { file } = await readJson(request);
   const prefix = `/${uploadsDir(slug)}/`;
   if (typeof file !== "string" || !file.startsWith(prefix) || file.includes("..")) throw new HttpError(400, "Unknown menu file.");
   const day = new Date().toISOString().slice(0, 10);
-  if ((await bump(env, `rl:ai:${slug}:${day}`, 86400)) > AI_SCANS_PER_DAY) throw new HttpError(429, "That's a lot of menus for one day. Please try again tomorrow.");
+  if ((await bump(env, `rl:ai:${slug}:${day}`, 86400)) > AI_SCANS_PER_DAY) throw new HttpError(429, "That's a lot of files to read for one day. Please try again tomorrow.");
 
   // Read the file back from the repository (it was saved by /upload).
   const res = await fetch(`${(env.GITHUB_API || "https://api.github.com").replace(/\/$/, "")}/repos/${env.REPO}/contents/${file.slice(1)}?ref=${encodeURIComponent(env.BRANCH || "main")}`, {
@@ -289,7 +289,7 @@ async function readMenuFile(request, env, user, slug) {
   const bytes = new Uint8Array(await res.arrayBuffer());
   const ext = file.split(".").pop();
   const type = ext === "pdf" ? "application/pdf" : ext === "png" ? "image/png" : ext === "webp" ? "image/webp" : "image/jpeg";
-  const result = await readMenu(env, b64FromBytes(bytes), type);
+  const result = await readMenu(env, b64FromBytes(bytes), type, isFood(data));
   return json({ ok: true, file, ...result });
 }
 

@@ -26,6 +26,8 @@ English and Arabic. The owner can also turn the text that was read into their
 typed menu with one click. A typed menu is translated into Arabic for search
 too.
 
+The menu section is only for restaurants and cafés (business type "Restaurants & Cafés"). Every other business gets the same section as **Flyers, weekly ads & coupons**, for weekly ads, coupon books and mailers. Their offers are read for search in the same way, and the business page shows them under "Offers & coupons".
+
 ## Setting it up (once)
 
 Everything goes into **GitHub → this repository → Settings → Secrets and
