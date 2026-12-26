@@ -30,6 +30,8 @@ jobs:
     steps:
       - name: Check that Cloudflare is set up
         id: check
+        # Runs before the checkout, so not inside portal-worker/.
+        working-directory: .
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
             echo "::notice::Business portal not deployed: add the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets first (see portal-worker/README.md)."
