@@ -17,5 +17,10 @@ phone: "(703) 550-7177"
 website: "https://www.trugreen.com"
 opening_hours: [{"days":["Mon","Tue","Wed","Thu","Fri"],"open":"08:00","close":"18:00"}]
 hours: "Branch hours from trugreen.com. This ad's quote line is 1-877-333-5296; TruGreen also lists (800) 458-4186."
+logo: "/assets/uploads/logos/trugreen-lawn-care.png"
+instagram: "https://www.instagram.com/trugreen"
+facebook: "https://www.facebook.com/trugreen/"
+tiktok: "https://www.tiktok.com/@trugreen_lawn"
+x: "https://x.com/trugreen"
 ---
 TruGreen's Lorton branch serves Northern Virginia homeowners with customised lawn care plans: fertilization, pre-emergent and seasonal weed control, plus the free TruGreen Lawn Assessment that checks soil condition, grass type and how the yard is used. Certified specialists adjust the plan through the season and return between scheduled visits if needed under the TruGreen Guarantee. Call 1-877-333-5296 or visit TruGreen.com/lawn-promo for a free custom quote.

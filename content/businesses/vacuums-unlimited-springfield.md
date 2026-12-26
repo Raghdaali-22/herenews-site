@@ -17,5 +17,9 @@ website: "https://www.vacuumsunlimited.com"
 facebook: "https://www.facebook.com/springfieldvacuums/"
 opening_hours: [{"days":["Mon","Tue","Wed","Thu","Fri","Sat"],"open":"10:00","close":"19:00"},{"days":["Sun"],"open":"10:00","close":"17:00"}]
 hours: "The Valpak coupon for Springfield lists 703-665-1352; the store's own phone is 703-569-3322."
+logo: "/assets/uploads/logos/vacuums-unlimited-springfield.png"
+instagram: "https://www.instagram.com/VACUUMSUNLIMITED"
+tiktok: "https://www.tiktok.com/@vacuumsunlimited"
+youtube: "https://www.youtube.com/@Vacuumsunlimited"
 ---
 For more than 30 years Vacuums Unlimited has sold, serviced and repaired vacuum cleaners in Northern Virginia. The Springfield store at 7004 Commerce Street is an authorized dealer for Miele, SEBO, Riccar, Lindhaus, Numatic and Simplicity, and repairs most major brands (Dyson, Shark, Hoover, Kirby and more) with free repair estimates. The shop is open seven days a week: Monday–Saturday 10 AM–7 PM and Sunday 10 AM–5 PM. Sister stores are in Herndon (474 Elden St, 703-962-7752) and Woodbridge (14218 Smoketown Rd, 703-636-9774).

@@ -14,5 +14,6 @@ service_area: "National brand (licences for VA, MD & WV)"
 phone: "(800) 281-4170"
 website: "https://www.arshomesolutions.com"
 hours: "Call for an appointment: (800) 281-4170"
+logo: "/assets/uploads/logos/ars-rescue-rooter.png"
 ---
 ARS / Rescue Rooter provides seasonal heating and cooling tune-ups, HVAC and plumbing repairs and system replacements. Valpak offers: $49 seasonal tune-up (one working gas or heat-pump system; excludes oil-fired systems; expires 10/31/2026), up to $2,000 off a new HVAC system through the Trade-In Allowance program, and $50 off any service repair. Backed by the Exceptional Service Guarantee, any covered issue within one year is made right on the spot or 100% refunded. Call (800) 281-4170 or visit arshomesolutions.com.

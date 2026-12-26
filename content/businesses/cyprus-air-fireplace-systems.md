@@ -18,5 +18,9 @@ website: "https://gasfireplaces.com"
 booking_url: "https://gasfireplaces.com/contact-us/"
 opening_hours: [{"days":["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],"open":"10:00","close":"18:00"}]
 hours: "Toll-free 1-888-740-8440. Serving VA, MD and DC since 1967."
+logo: "/assets/uploads/logos/cyprus-air-fireplace-systems.png"
+facebook: "https://www.facebook.com/Cyprus-Air-Heating-Cooling-Fireplaces-917842704929617/"
+youtube: "https://www.youtube.com/channel/UCFTgvvq0fouDK8h1bOV1B4A"
+x: "https://twitter.com/CyprusAir_HVAC"
 ---
 Cyprus Air Fireplace Systems has sold, installed and serviced gas fireplaces across Virginia, Maryland and DC since 1967. The Alexandria showroom carries direct-vent and linear fireplaces, vented and vent-free gas logs, stone fireplaces, mantels, gas stoves and inserts, and the team handles design, installation, inspection and permits. The company also inspects, cleans and tunes up existing gas fireplaces and offers free in-home estimates. Open every day 10 AM–6 PM, call 703-705-2666 or 1-888-740-8440.

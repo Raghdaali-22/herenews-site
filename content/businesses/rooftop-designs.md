@@ -15,5 +15,7 @@ service_area: "Northern Virginia (serves VA, MD & DC)"
 phone: "(866) 462-6508"
 website: "https://rooftopdesigns.net"
 hours: "Call or scan for a free estimate"
+logo: "/assets/uploads/logos/rooftop-designs.png"
+facebook: "https://www.facebook.com/rooftpdes/"
 ---
 RooftopDesigns installs and replaces roofs, windows, siding and doors, backed by a 100% satisfaction guarantee and a 50-year labor and materials manufacturer's warranty. A 5-star CertainTeed SELECT ShingleMaster (held by about 1% of U.S. roofers), ProVia certified installer and BBB A+ accredited. Valpak offers: extra $1,000 off plus free gutters with a new roof (code VALPAK, initial visit only), new roofs from $69/month, 5-year no-interest financing, and 10 double-hung windows installed for $5,995. Call (866) 462-6508 or visit RooftopDesigns.net.

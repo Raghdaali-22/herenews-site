@@ -15,5 +15,6 @@ service_area: "Northern Virginia (national brand, locally operated)"
 phone: "855-785-2122"
 website: "https://www.bath-fitter.com"
 hours: "Call for a free consultation: 855-785-2122\nNo showroom hours in the ad; each location is operated locally."
+logo: "/assets/uploads/logos/bath-fitter.png"
 ---
 Bath Fitter has been remodeling bathrooms for 40 years and has served more than 2 million customers. The company offers tub-to-shower conversions, tub liners, tub and shower replacements and seamless acrylic walls, easy to clean, installed in as little as one day (tub-to-shower conversions and fibreglass replacements typically take two) and backed by a lifetime warranty for as long as you own the home. Free in-home consultation, call 855-785-2122 or visit bath-fitter.com.

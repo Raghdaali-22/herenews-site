@@ -18,5 +18,9 @@ phone: "(703) 344-0590"
 website: "https://elitepediatricdentistrynova.com/lorton-location/"
 opening_hours: [{"days":["Mon","Tue","Wed","Thu","Fri"],"open":"09:00","close":"17:00"}]
 hours: "Other Elite Pediatric Dentistry offices: Fairfax, Falls Church and Bealeton (540-251-4045)."
+logo: "/assets/uploads/logos/elite-pediatric-dentistry-lorton.png"
+instagram: "https://www.instagram.com/elitepediatricdentistry"
+facebook: "https://www.facebook.com/elitepediatricdentistrynova"
+youtube: "https://www.youtube.com/@ElitePediatricDentistry"
 ---
 Elite Pediatric Dentistry & Orthodontics opened its Lorton office at 8998 Lorton Station Blvd., Suite E, putting children's dentistry and orthodontic care under one roof. The team, led by board-certified pediatric dentist Dr. April Toyer, DDS, FAAPD, offers checkups, cleanings, fillings, sealants, tooth extractions, tongue-tie treatment, sedation dentistry and special-needs dentistry, alongside braces (metal, clear and lingual), clear aligners and retainers for children and teens. The practice is accepting new patients and is open Monday–Friday, 9:00 AM–5:00 PM. Call (703) 344-0590.
