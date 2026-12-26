@@ -38,11 +38,8 @@ eleventyExcludeFromCollections: true
   </form>
 
   <div class="dir-quick" aria-label="Quick filters">
-    {%- for t in f.types %}{% if t.name == "Restaurants & Cafés" %}<button type="button" class="pill" data-quick="type" data-value="{{ t.name | escape }}">Hungry?</button>{% endif %}{% endfor %}
+    {%- for t in f.types %}{% if t.name == "Restaurants & Cafés" %}<button type="button" class="pill pill-hungry" data-quick="type" data-value="{{ t.name | escape }}">Hungry?</button>{% endif %}{% endfor %}
     {%- if f.hasHours %}<button type="button" class="pill" data-quick="open" data-value="now">Open now</button>{% endif %}
-    {%- if f.hasOffers %}<button type="button" class="pill" data-quick="offers" data-value="1">Reader offers</button>{% endif %}
-    {%- for v in f.vibes | head(4) %}<button type="button" class="pill" data-quick="vibe" data-value="{{ v.name | escape }}">{{ v.name | escape }}</button>{% endfor %}
-    {%- for v in f.amenities | head(3) %}<button type="button" class="pill" data-quick="amen" data-value="{{ v.name | escape }}">{{ v.name | escape }}</button>{% endfor %}
   </div>
 
   <div class="dir-panel card" data-dir-panel hidden>

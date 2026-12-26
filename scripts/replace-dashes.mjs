@@ -14,7 +14,7 @@ const dry = process.argv.includes("--dry-run");
 // Business names get a separator ("Carpetland | Springfield"); links and ids are left alone.
 const NAMES = new Set(["title", "name_ar"]);
 const SKIP = new Set(["slug", "date", "image", "logo", "file", "url", "video_url", "audio_url", "external_audio_url",
-  "website", "menu_url", "booking_url", "instagram", "facebook", "source_url", "series", "sponsor", "layout", "permalink"]);
+  "website", "menu_url", "booking_url", "instagram", "facebook", "tiktok", "youtube", "x", "linkedin", "yelp", "source_url", "series", "sponsor", "layout", "permalink"]);
 
 function walk(value, key, isBusiness, top = true) {
   if (typeof value === "string") {

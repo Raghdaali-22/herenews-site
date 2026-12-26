@@ -207,6 +207,11 @@ const COLUMNS = {
   booking_url: ["booking ordering link", "booking link", "ordering link", "booking"],
   instagram: ["instagram"],
   facebook: ["facebook"],
+  tiktok: ["tiktok", "tik tok"],
+  youtube: ["youtube"],
+  x: ["x", "twitter", "x twitter"],
+  linkedin: ["linkedin"],
+  yelp: ["yelp"],
   opening_hours: ["opening hours", "hours"],
   hours: ["hours note", "hours note optional"],
   offer: ["here news reader offer", "reader offer", "offer"],
@@ -369,6 +374,8 @@ function link(value, kind) {
   if (blank(v)) return { url: "" };
   if (/^https?:\/\//i.test(v) && !/\s/.test(v)) return { url: v };
   if (kind === "instagram" && /^@?[\w.]+$/.test(v)) return { url: "https://www.instagram.com/" + v.replace(/^@/, "") + "/" };
+  if (kind === "tiktok" && /^@?[\w.]+$/.test(v)) return { url: "https://www.tiktok.com/@" + v.replace(/^@/, "") };
+  if (kind === "x" && /^@?\w+$/.test(v)) return { url: "https://x.com/" + v.replace(/^@/, "") };
   if (/^(www\.)?[\w-]+(\.[\w-]+)+(\/\S*)?$/i.test(v)) return { url: "https://" + v };
   return { url: "", text: v };
 }
@@ -468,7 +475,8 @@ function convertRow(cells, map, vocab, opts) {
 
   if (!blank(phone)) d.phone = phone;
   const overrides = { website };
-  [["website", "Website"], ["menu_url", "Menu"], ["booking_url", "Booking / ordering"], ["instagram", "Instagram"], ["facebook", "Facebook"]].forEach(([f, label]) => {
+  [["website", "Website"], ["menu_url", "Menu"], ["booking_url", "Booking / ordering"], ["instagram", "Instagram"], ["facebook", "Facebook"],
+    ["tiktok", "TikTok"], ["youtube", "YouTube"], ["x", "X"], ["linkedin", "LinkedIn"], ["yelp", "Yelp"]].forEach(([f, label]) => {
     const l = link(f in overrides ? overrides[f] : get(f), f);
     if (l.url) d[f] = l.url;
     else if (l.text) extra.push(`**${label}:** ${l.text}`);
@@ -509,10 +517,11 @@ function convertRow(cells, map, vocab, opts) {
 const ORDER = ["title", "slug", "tier", "billing", "active", "business_type", "description", "name_ar", "description_ar",
   "logo", "image", "vibes", "activities", "amenities", "highlights", "price_level", "languages", "tags", "address",
   "location", "service_area", "phone", "website", "menu_url", "booking_url", "instagram", "facebook",
+  "tiktok", "youtube", "x", "linkedin", "yelp",
   "opening_hours", "hours", "offer", "partner_since"];
 
 // The site doesn't use em dashes: names get " | ", text gets commas/colons.
-const NO_DASH = new Set(["slug", "logo", "image", "website", "menu_url", "booking_url", "instagram", "facebook"]);
+const NO_DASH = new Set(["slug", "logo", "image", "website", "menu_url", "booking_url", "instagram", "facebook", "tiktok", "youtube", "x", "linkedin", "yelp"]);
 function undash(value, key, top) {
   if (typeof value === "string") return NO_DASH.has(key) ? value : replaceDashes(value, top && (key === "title" || key === "name_ar") ? "name" : "prose");
   if (Array.isArray(value)) return value.map(v => undash(v, key, false));
