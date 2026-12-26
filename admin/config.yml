@@ -293,6 +293,15 @@ collections:
           - { label: "Local Listing", value: "listing" }
           - { label: "Free listing (not paying)", value: "free" }
         hint: "Featured Partners and Sponsors get a “Partner” badge and are listed first."
+      - label: "Billing"
+        name: "billing"
+        widget: "select"
+        required: false
+        default: "paying"
+        options:
+          - { label: "Paying", value: "paying" }
+          - { label: "Complimentary (not charged)", value: "complimentary" }
+        hint: "For your records only; readers don't see it."
       - { label: "Show on the site", name: "active", widget: "boolean", default: true, required: false, hint: "Switch off to hide the business (e.g. when a sponsorship ends) without deleting it." }
       - label: "Type of business"
         name: "business_type"
@@ -343,6 +352,11 @@ collections:
         multiple: true
         required: false
         hint: "e.g. Halal, Free Wi-Fi, Outdoor seating, Wheelchair accessible."
+      - label: "What they offer"
+        name: "highlights"
+        widget: "list"
+        required: false
+        hint: "Services, products or features in a few words each, e.g. Roof repair, Walk-in tubs, Free delivery over $35. Shown on the business page and found by the search."
       - label: "Price"
         name: "price_level"
         widget: "select"
@@ -365,7 +379,8 @@ collections:
         hint: "Anything people might search for that isn't above, in English or Arabic, separated by commas: dishes, products, services, e.g. shawarma, knafeh, catering, شاورما."
 
       # ---- Contact & location ----
-      - { label: "Street address", name: "address", widget: "string", required: false, hint: "e.g. 6500 Springfield Mall, Springfield, VA 22150" }
+      - { label: "Street address", name: "address", widget: "string", required: false, hint: "e.g. 6500 Springfield Mall, Springfield, VA 22150. Leave empty for businesses that come to you or work online." }
+      - { label: "Area served", name: "service_area", widget: "string", required: false, hint: "e.g. Northern Virginia, Maryland & DC. Shown on the business page and found by the search." }
       - label: "Area"
         name: "location"
         widget: "relation"
@@ -409,9 +424,9 @@ collections:
 
       # ---- Partnership (internal, not shown on the site) ----
       - { label: "Partner since", name: "partner_since", widget: "datetime", required: false }
-      - { label: "Contact person", name: "contact_name", widget: "string", required: false, hint: "Internal only." }
-      - { label: "Contact email", name: "contact_email", widget: "string", required: false, hint: "Internal only." }
-      - { label: "Internal notes", name: "notes", widget: "text", required: false, hint: "Internal only: agreed price, commission, reporting day, etc." }
+      - { label: "Contact person", name: "contact_name", widget: "string", required: false, hint: "Not shown on the site, but the site's files are public on GitHub: anyone can read this there." }
+      - { label: "Contact email", name: "contact_email", widget: "string", required: false, hint: "Not shown on the site, but public on GitHub: use the business's public email, not a personal one." }
+      - { label: "Internal notes", name: "notes", widget: "text", required: false, hint: "Not shown on the site, but public on GitHub: keep private details (prices agreed, personal contacts) elsewhere." }
 
   - name: "advertisements"
     label: "Advertisements"
@@ -965,6 +980,38 @@ collections:
               - { label: "Name (English)", name: "name", widget: "string" }
               - { label: "Name (Arabic)", name: "name_ar", widget: "string", required: false }
               - { label: "Related words (English or Arabic)", name: "words", widget: "list", required: false, hint: "Words people might search for, separated by commas. The search finds this when any of them is typed." }
+      - name: "business-import"
+        label: "Import businesses (spreadsheet)"
+        file: "content/settings/business-import.json"
+        description: "Add or update many businesses at once from an Excel (.xlsx) or CSV file. Upload the sheet here and publish: a minute or two later the businesses are on the site and the result appears under “Last import”. Use the editor's labels as column headings (Business name, URL name, Package, Type of business, Opening hours, …)."
+        fields:
+          - label: "Spreadsheet (.xlsx or .csv)"
+            name: "file"
+            widget: "file"
+            required: false
+            media_folder: "/imports"
+            public_folder: "/imports"
+            hint: "Heads-up: the uploaded file is kept in the site's public history on GitHub. Take out columns with private details (personal emails or phone numbers, agreed prices) before uploading; contact and notes columns are never copied onto the site."
+            media_library:
+              config:
+                multiple: false
+          - label: "Businesses already on the site"
+            name: "existing"
+            widget: "select"
+            default: "update"
+            options:
+              - { label: "Update them with the sheet's values", value: "update" }
+              - { label: "Leave them as they are", value: "skip" }
+            hint: "Matched by URL name (or the business name when the sheet has no URL name)."
+          - label: "Billing"
+            name: "billing"
+            widget: "select"
+            default: "sheet"
+            options:
+              - { label: "As in the sheet's Billing column (Paying if empty)", value: "sheet" }
+              - { label: "All complimentary (not charged)", value: "complimentary" }
+              - { label: "All paying", value: "paying" }
+          - { label: "Last import", name: "last_result", widget: "text", required: false, hint: "Filled in automatically after each import: what was added, updated or skipped, and anything to check." }
       - name: "advertise"
         label: "Advertise page & packages"
         file: "content/settings/advertise.json"

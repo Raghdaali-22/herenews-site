@@ -63,8 +63,17 @@ eleventyComputed:
   <figure class="publication-cover-wrapper cover-large"><img class="publication-cover" src="{{ bd.image | escape }}" alt="{{ bd.title | escape }}"></figure>
   {% endif %}
 
+  {% set offers = bd.highlights | asList %}
+  {% if offers.length %}
+  <section class="business-highlights" aria-label="What they offer">
+    <h2 class="small-heading">What they offer</h2>
+    <ul>{% for h in offers %}<li>{{ h | escape }}</li>{% endfor %}</ul>
+  </section>
+  {% endif %}
+
   <div class="business-details">
     {% if bd.address %}<div><h2 class="small-heading">Address</h2><p>{{ bd.address | escape }}</p></div>{% endif %}
+    {% if bd.service_area %}<div><h2 class="small-heading">Area served</h2><p>{{ bd.service_area | escape }}</p></div>{% endif %}
     {% set rows = bd.opening_hours | asList %}
     {% set note = bd.hours | lines %}
     {% if rows.length or note.length %}<div><h2 class="small-heading">Hours</h2>
@@ -72,7 +81,7 @@ eleventyComputed:
       <table class="hours-table" data-hours>
         {%- for day in ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'] %}
         <tr data-day="{{ day }}"><th scope="row">{{ day }}</th><td>
-          {%- set n = 0 %}{% for r in rows %}{% if day in (r.days | asList) %}{% if n %}, {% endif %}{{ r.open }}–{{ r.close }}{% set n = n + 1 %}{% endif %}{% endfor %}{% if not n %}Closed{% endif -%}
+          {%- set n = 0 %}{% for r in rows %}{% if day in (r.days | asList) %}{% if n %}, {% endif %}{{ r.open | time12 }}–{{ r.close | time12 }}{% set n = n + 1 %}{% endif %}{% endfor %}{% if not n %}Closed{% endif -%}
         </td></tr>
         {%- endfor %}
       </table>

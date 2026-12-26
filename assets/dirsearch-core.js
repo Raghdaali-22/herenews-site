@@ -323,7 +323,12 @@
     if (!n) return scored;
     var all = scored.filter(function (r) { return r.matched === n; });
     var list = all.length ? all : scored.filter(function (r) { return r.matched >= Math.max(1, Math.ceil(n / 2)); });
-    return list.sort(function (a, b) { return b.matched - a.matched || b.score - a.score; });
+    list.sort(function (a, b) { return b.matched - a.matched || b.score - a.score; });
+    // Drop the long tail of weak matches (a word in passing in a long
+    // description) once there are clearly better ones.
+    var top = list.length ? list[0].score : 0;
+    if (top > 0) list = list.filter(function (r) { return r.matched < list[0].matched || r.score >= top * 0.4; });
+    return list;
   }
 
   // ---------- opening hours (America/New_York) ----------

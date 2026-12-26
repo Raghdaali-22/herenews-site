@@ -15,7 +15,7 @@
     </div>
   </div>
   {% if bd.description %}<p>{{ bd.description | escape }}</p>{% endif %}
-  {%- set chips = (bd.vibes | asList) | concat(bd.amenities | asList) | head(4) %}
+  {%- set chips = (bd.vibes | asList) | concat(bd.amenities | asList) | concat(bd.highlights | asList) | head(4) %}
   <p class="business-chips"><span class="chip-sm open-badge" data-open-badge hidden></span>{% if bd.price_level %}<span class="chip-sm">{{ bd.price_level | priceLabel }}</span>{% endif %}{% for c in chips %}<span class="chip-sm">{{ c | escape }}</span>{% endfor %}</p>
   <p class="small match-reason" data-match-reason hidden></p>
   {% if bd.offer | offerActive %}<p class="business-offer-teaser"><strong>Reader offer:</strong> {{ bd.offer.title | escape }}</p>{% endif %}
