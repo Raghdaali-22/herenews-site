@@ -464,8 +464,8 @@ module.exports = function(eleventyConfig) {
       type: d.business_type || "",
       tier: tierOf(d).rank,
       location: d.location || "",
-      address: d.address || "",
-      description: d.description || "",
+      address: [d.address, d.service_area].filter(Boolean).join(" · "),
+      description: [d.description].concat(asList(d.highlights)).filter(Boolean).join(". "),
       description_ar: d.description_ar || "",
       vibes: asList(d.vibes),
       activities: asList(d.activities),
@@ -509,6 +509,14 @@ module.exports = function(eleventyConfig) {
     };
   });
   eleventyConfig.addFilter("concat", (a, b) => asList(a).concat(asList(b)));
+  // "14:30" → "2:30 PM", "09:00" → "9 AM" (US style for the hours table).
+  eleventyConfig.addFilter("time12", value => {
+    const m = /^(\d{1,2}):(\d{2})/.exec(String(value || ""));
+    if (!m) return value || "";
+    const h = Number(m[1]) % 24, min = m[2];
+    const label = h === 0 ? 12 : h > 12 ? h - 12 : h;
+    return `${label}${min === "00" ? "" : ":" + min}\u00a0${h < 12 ? "AM" : "PM"}`;
+  });
   eleventyConfig.addFilter("priceLabel", v => v ? "$".repeat(Number(v) || 0) : "");
   eleventyConfig.addFilter("newestFirst", items =>
     asList(items).slice().sort((a, b) => new Date(b.data.date || 0) - new Date(a.data.date || 0)));

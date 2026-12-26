@@ -5,9 +5,12 @@
       "name_ar": "مطاعم ومقاهي",
       "words": [
         "restaurant",
+        "restaurants",
         "cafe",
+        "café",
         "coffee shop",
         "food",
+        "food and drink",
         "eat",
         "eating",
         "dine",
@@ -17,7 +20,6 @@
         "breakfast",
         "brunch",
         "takeout",
-        "delivery",
         "مطعم",
         "مطاعم",
         "مقهى",
@@ -30,125 +32,109 @@
       ]
     },
     {
-      "name": "Shopping",
-      "name_ar": "تسوق",
+      "name": "Shopping & Retail",
+      "name_ar": "تسوق ومتاجر",
       "words": [
         "shop",
         "shops",
+        "shopping",
         "store",
         "stores",
-        "boutique",
         "retail",
+        "retailer",
+        "boutique",
         "buy",
         "mall",
         "market",
-        "gifts",
-        "clothes",
-        "clothing",
         "متجر",
+        "متاجر",
         "محل",
         "محلات",
         "سوق",
         "مول",
-        "شراء",
-        "ملابس",
-        "هدايا"
+        "تسوق",
+        "شراء"
       ]
     },
     {
-      "name": "Health & Beauty",
-      "name_ar": "صحة وجمال",
+      "name": "Health & Wellness",
+      "name_ar": "صحة وعافية",
       "words": [
-        "salon",
-        "barber",
-        "hair",
-        "nails",
-        "spa",
-        "beauty",
-        "skincare",
+        "health",
+        "wellness",
+        "healthcare",
+        "medical",
         "clinic",
         "doctor",
-        "dentist",
-        "pharmacy",
-        "health",
-        "massage",
-        "صالون",
-        "حلاق",
-        "شعر",
-        "أظافر",
-        "سبا",
-        "تجميل",
+        "صحة",
+        "عافية",
+        "طبي",
         "عيادة",
         "طبيب",
-        "دكتور",
-        "أسنان",
-        "صيدلية",
-        "صحة",
-        "مساج"
+        "دكتور"
       ]
     },
     {
-      "name": "Services",
-      "name_ar": "خدمات",
+      "name": "Home Services",
+      "name_ar": "خدمات منزلية",
       "words": [
-        "service",
-        "services",
-        "repair",
-        "cleaning",
-        "dry cleaning",
-        "laundry",
-        "tailor",
-        "accountant",
-        "tax",
-        "lawyer",
-        "insurance",
-        "real estate",
-        "printing",
-        "shipping",
-        "خدمة",
-        "خدمات",
-        "تصليح",
-        "إصلاح",
-        "تنظيف",
-        "مغسلة",
-        "خياط",
-        "محاسب",
-        "ضرائب",
-        "محامي",
-        "تأمين",
-        "عقارات",
-        "طباعة",
-        "شحن"
+        "home services",
+        "home service",
+        "home improvement",
+        "home repair",
+        "contractor",
+        "contractors",
+        "handyman",
+        "خدمات منزلية",
+        "صيانة منزلية",
+        "مقاول",
+        "مقاولات",
+        "تحسين المنزل"
       ]
     },
     {
-      "name": "Home & Auto",
-      "name_ar": "المنزل والسيارات",
+      "name": "Automotive",
+      "name_ar": "سيارات",
       "words": [
-        "home",
-        "house",
-        "furniture",
-        "garden",
-        "hardware",
-        "plumber",
-        "electrician",
-        "car",
+        "automotive",
         "auto",
+        "car",
+        "cars",
+        "vehicle",
+        "car repair",
+        "auto repair",
         "mechanic",
-        "tires",
-        "oil change",
-        "car wash",
-        "منزل",
-        "بيت",
-        "أثاث",
-        "حديقة",
-        "سباك",
-        "كهربائي",
         "سيارة",
         "سيارات",
+        "مركبات",
         "ميكانيكي",
-        "إطارات",
-        "غسيل سيارات"
+        "صيانة السيارات"
+      ]
+    },
+    {
+      "name": "Financial Services",
+      "name_ar": "خدمات مالية",
+      "words": [
+        "financial services",
+        "financial",
+        "finance",
+        "money",
+        "بنك",
+        "مالية",
+        "خدمات مالية",
+        "مال"
+      ]
+    },
+    {
+      "name": "Legal & Professional Services",
+      "name_ar": "خدمات قانونية ومهنية",
+      "words": [
+        "legal services",
+        "professional services",
+        "business services",
+        "خدمات قانونية",
+        "خدمات مهنية",
+        "خدمات الأعمال"
       ]
     },
     {
@@ -569,7 +555,6 @@
       "words": [
         "outdoor",
         "outdoors",
-        "park",
         "trail",
         "hiking",
         "nature",
@@ -578,7 +563,10 @@
         "حديقة",
         "منتزه",
         "مشي",
-        "طبيعة"
+        "طبيعة",
+        "public park",
+        "city park",
+        "playground"
       ]
     },
     {
@@ -780,6 +768,83 @@
         "apple pay",
         "بطاقة",
         "فيزا"
+      ]
+    },
+    {
+      "name": "Free estimates",
+      "name_ar": "تقدير مجاني",
+      "words": [
+        "free estimate",
+        "free estimates",
+        "free quote",
+        "free quotes",
+        "free inspection",
+        "free consultation",
+        "free assessment",
+        "تقدير مجاني",
+        "استشارة مجانية",
+        "معاينة مجانية"
+      ]
+    },
+    {
+      "name": "Financing available",
+      "name_ar": "تقسيط متاح",
+      "words": [
+        "financing",
+        "financing available",
+        "0% financing",
+        "payment plans",
+        "تقسيط",
+        "تمويل"
+      ]
+    },
+    {
+      "name": "Licensed & insured",
+      "name_ar": "مرخّص ومؤمَّن",
+      "words": [
+        "licensed and insured",
+        "licensed & insured",
+        "fully insured",
+        "licensed bonded and insured",
+        "مرخص",
+        "مؤمن"
+      ]
+    },
+    {
+      "name": "Same-day service",
+      "name_ar": "خدمة في نفس اليوم",
+      "words": [
+        "same-day service",
+        "same day service",
+        "same day",
+        "في نفس اليوم"
+      ]
+    },
+    {
+      "name": "24/7 emergency service",
+      "name_ar": "طوارئ على مدار الساعة",
+      "words": [
+        "24/7",
+        "24 hour",
+        "24-hour",
+        "emergency service",
+        "storm damage",
+        "طوارئ",
+        "على مدار الساعة"
+      ]
+    },
+    {
+      "name": "Military & senior discounts",
+      "name_ar": "خصومات للعسكريين وكبار السن",
+      "words": [
+        "military discount",
+        "senior discount",
+        "veteran discount",
+        "veteran discounts",
+        "military and senior discounts",
+        "senior and military discount",
+        "خصم للعسكريين",
+        "خصم لكبار السن"
       ]
     }
   ],
@@ -999,6 +1064,425 @@
         "عرض",
         "عروض",
         "خصم"
+      ]
+    },
+    {
+      "name": "Roofing",
+      "name_ar": "أسطح",
+      "words": [
+        "roof",
+        "roofs",
+        "roofing",
+        "roofer",
+        "shingles",
+        "سقف",
+        "أسقف",
+        "سطح",
+        "أسطح"
+      ]
+    },
+    {
+      "name": "Windows & doors",
+      "name_ar": "نوافذ وأبواب",
+      "words": [
+        "window",
+        "windows",
+        "door",
+        "doors",
+        "siding",
+        "blinds",
+        "shades",
+        "نافذة",
+        "نوافذ",
+        "شبابيك",
+        "باب",
+        "أبواب",
+        "ستائر"
+      ]
+    },
+    {
+      "name": "Gutters",
+      "name_ar": "مزاريب",
+      "words": [
+        "gutter",
+        "gutters",
+        "gutter guard",
+        "مزراب",
+        "مزاريب",
+        "مجاري المطر"
+      ]
+    },
+    {
+      "name": "Heating & cooling",
+      "name_ar": "تدفئة وتكييف",
+      "words": [
+        "hvac",
+        "heating",
+        "cooling",
+        "air conditioning",
+        "ac",
+        "furnace",
+        "heat pump",
+        "air duct",
+        "duct cleaning",
+        "water heater",
+        "تكييف",
+        "تدفئة",
+        "مكيف",
+        "دفاية",
+        "سخان"
+      ]
+    },
+    {
+      "name": "Plumbing",
+      "name_ar": "سباكة",
+      "words": [
+        "plumber",
+        "plumbing",
+        "drain",
+        "drains",
+        "sewer",
+        "pipes",
+        "leak",
+        "سباك",
+        "سباكة",
+        "تسريب",
+        "مجاري"
+      ]
+    },
+    {
+      "name": "Electrical",
+      "name_ar": "كهرباء",
+      "words": [
+        "electrician",
+        "electrical",
+        "wiring",
+        "كهربائي",
+        "كهرباء"
+      ]
+    },
+    {
+      "name": "Trees & landscaping",
+      "name_ar": "أشجار وحدائق",
+      "words": [
+        "tree",
+        "trees",
+        "tree service",
+        "tree removal",
+        "tree trimming",
+        "stump",
+        "landscaping",
+        "landscape",
+        "lawn",
+        "lawn care",
+        "hardscape",
+        "mulch",
+        "أشجار",
+        "شجرة",
+        "تقليم",
+        "حديقة",
+        "حدائق",
+        "تنسيق حدائق",
+        "عشب"
+      ]
+    },
+    {
+      "name": "Cleaning",
+      "name_ar": "تنظيف",
+      "words": [
+        "cleaning",
+        "cleaner",
+        "power washing",
+        "pressure washing",
+        "carpet cleaning",
+        "chimney cleaning",
+        "mold",
+        "تنظيف",
+        "غسيل",
+        "عفن"
+      ]
+    },
+    {
+      "name": "Remodeling",
+      "name_ar": "تجديد وترميم",
+      "words": [
+        "remodeling",
+        "remodel",
+        "renovation",
+        "bathroom",
+        "kitchen",
+        "basement",
+        "walk-in tub",
+        "shower",
+        "deck",
+        "decks",
+        "closets",
+        "garage",
+        "تجديد",
+        "ترميم",
+        "حمام",
+        "مطبخ",
+        "قبو"
+      ]
+    },
+    {
+      "name": "Flooring & carpet",
+      "name_ar": "أرضيات وسجاد",
+      "words": [
+        "flooring",
+        "floors",
+        "carpet",
+        "rugs",
+        "hardwood",
+        "tile",
+        "أرضيات",
+        "سجاد",
+        "موكيت",
+        "بلاط"
+      ]
+    },
+    {
+      "name": "Fireplaces & chimneys",
+      "name_ar": "مدافئ ومداخن",
+      "words": [
+        "fireplace",
+        "fireplaces",
+        "chimney",
+        "gas logs",
+        "مدفأة",
+        "مدافئ",
+        "مدخنة"
+      ]
+    },
+    {
+      "name": "Foundations & waterproofing",
+      "name_ar": "أساسات وعزل",
+      "words": [
+        "foundation",
+        "foundations",
+        "waterproofing",
+        "crawl space",
+        "insulation",
+        "أساسات",
+        "عزل",
+        "عزل مائي"
+      ]
+    },
+    {
+      "name": "Home security",
+      "name_ar": "أمن المنزل",
+      "words": [
+        "security",
+        "alarm",
+        "cameras",
+        "monitoring",
+        "أمن",
+        "إنذار",
+        "كاميرات",
+        "مراقبة"
+      ]
+    },
+    {
+      "name": "Auto repair & tires",
+      "name_ar": "تصليح سيارات وإطارات",
+      "words": [
+        "auto repair",
+        "car repair",
+        "brakes",
+        "tires",
+        "tire",
+        "oil change",
+        "inspection",
+        "emissions",
+        "alignment",
+        "towing",
+        "إطارات",
+        "فرامل",
+        "تغيير زيت",
+        "فحص سيارة",
+        "سطحة"
+      ]
+    },
+    {
+      "name": "Lawyers & legal",
+      "name_ar": "محاماة وقانون",
+      "words": [
+        "lawyer",
+        "lawyers",
+        "attorney",
+        "attorneys",
+        "law firm",
+        "wills",
+        "trusts",
+        "estate planning",
+        "power of attorney",
+        "محامي",
+        "محامية",
+        "محاماة",
+        "قانون",
+        "وصية",
+        "تركة"
+      ]
+    },
+    {
+      "name": "Banking & loans",
+      "name_ar": "بنوك وقروض",
+      "words": [
+        "bank",
+        "banking",
+        "checking",
+        "loan",
+        "loans",
+        "mortgage",
+        "home equity",
+        "heloc",
+        "credit",
+        "debt",
+        "debt relief",
+        "بنك",
+        "حساب بنكي",
+        "قرض",
+        "قروض",
+        "رهن عقاري",
+        "ديون"
+      ]
+    },
+    {
+      "name": "Insurance",
+      "name_ar": "تأمين",
+      "words": [
+        "insurance",
+        "life insurance",
+        "تأمين",
+        "تأمين على الحياة"
+      ]
+    },
+    {
+      "name": "Office space & business",
+      "name_ar": "مكاتب وخدمات أعمال",
+      "words": [
+        "office",
+        "office space",
+        "coworking",
+        "virtual office",
+        "meeting room",
+        "notary",
+        "printing",
+        "shipping",
+        "mailbox",
+        "مكتب",
+        "مكاتب",
+        "مساحة عمل",
+        "قاعة اجتماعات",
+        "كاتب عدل",
+        "طباعة",
+        "شحن"
+      ]
+    },
+    {
+      "name": "Dentist",
+      "name_ar": "طبيب أسنان",
+      "words": [
+        "dentist",
+        "dentists",
+        "dental",
+        "orthodontist",
+        "braces",
+        "teeth",
+        "طبيب أسنان",
+        "أسنان",
+        "تقويم"
+      ]
+    },
+    {
+      "name": "Home care",
+      "name_ar": "رعاية منزلية",
+      "words": [
+        "home care",
+        "caregiver",
+        "senior care",
+        "elder care",
+        "in-home care",
+        "رعاية منزلية",
+        "رعاية المسنين",
+        "مقدم رعاية"
+      ]
+    },
+    {
+      "name": "Beauty & salons",
+      "name_ar": "تجميل وصالونات",
+      "words": [
+        "salon",
+        "barber",
+        "hair",
+        "nails",
+        "spa",
+        "beauty",
+        "skincare",
+        "massage",
+        "صالون",
+        "حلاق",
+        "شعر",
+        "أظافر",
+        "سبا",
+        "تجميل",
+        "مساج"
+      ]
+    },
+    {
+      "name": "Pharmacy",
+      "name_ar": "صيدلية",
+      "words": [
+        "pharmacy",
+        "drugstore",
+        "صيدلية"
+      ]
+    },
+    {
+      "name": "Ice cream & frozen treats",
+      "name_ar": "آيس كريم",
+      "words": [
+        "ice cream",
+        "italian ice",
+        "gelato",
+        "gelati",
+        "frozen custard",
+        "frozen yogurt",
+        "آيس كريم",
+        "بوظة",
+        "جيلاتي",
+        "مثلجات"
+      ]
+    },
+    {
+      "name": "Furniture & home decor",
+      "name_ar": "أثاث وديكور",
+      "words": [
+        "furniture",
+        "decor",
+        "home decor",
+        "sofa",
+        "أثاث",
+        "ديكور",
+        "مفروشات"
+      ]
+    },
+    {
+      "name": "Phone & internet",
+      "name_ar": "هاتف وإنترنت",
+      "words": [
+        "phone plan",
+        "cell phone",
+        "mobile",
+        "wireless",
+        "unlimited data",
+        "hotspot",
+        "internet",
+        "هاتف",
+        "جوال",
+        "موبايل",
+        "باقة",
+        "إنترنت"
       ]
     }
   ]

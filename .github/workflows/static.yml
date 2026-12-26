@@ -8,7 +8,8 @@ on:
   schedule:
     - cron: "17 4 * * *"
 permissions:
-  contents: read
+  # write: to save businesses imported from an uploaded spreadsheet.
+  contents: write
   pages: write
   id-token: write
 concurrency:
@@ -35,6 +36,21 @@ jobs:
         # Exact versions from package-lock.json, so a new release of a build
         # tool can't break deploys without a change here.
         run: npm ci
+      # Site Settings → Import businesses: turn an uploaded spreadsheet into
+      # business pages, then save them (and the result) back to the repository.
+      - name: Import businesses from an uploaded spreadsheet
+        if: github.event_name != 'schedule'
+        run: |
+          node scripts/import-businesses.mjs
+          if [ -n "$(git status --porcelain content imports)" ]; then
+            git config user.name "Here News importer"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A content
+            git add -A imports 2>/dev/null || true
+            git commit -m "Import businesses from spreadsheet"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
       - name: Build site
         run: npm run build
       - name: Setup Pages
