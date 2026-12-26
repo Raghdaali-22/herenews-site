@@ -90,7 +90,6 @@
     if (act === 'restart') { show('email'); }
     else if (act === 'logout') { e.preventDefault(); if (dirty && !confirm('You have unsaved changes. Sign out anyway?')) return; call('POST', '/auth/logout').catch(function () {}); signOutLocal(); dirty = false; show('email'); }
     else if (act === 'back') { e.preventDefault(); if (dirty && !confirm('You have unsaved changes. Leave anyway?')) return; dirty = false; home(); }
-    else if (act === 'staff-edit') { openBusiness($('[data-staff-edit]').value); }
     else if (act === 'add-hours') { addHoursRow({ days: [], open: '09:00', close: '17:00' }); markDirty(); }
     else if (act === 'add-section') { addSection({ section: '', items: [{}] }); markDirty(); }
   });
@@ -118,7 +117,12 @@
   function loadAllBusinesses() {
     if (allBusinesses) return Promise.resolve(allBusinesses);
     return fetch('/data/businesses.json').then(function (r) { return r.json(); }).then(function (list) {
-      allBusinesses = list.map(function (b) { return { slug: b.id, title: b.name }; }).sort(function (a, b) { return a.title.localeCompare(b.title); });
+      allBusinesses = list.map(function (b) {
+        return {
+          slug: b.id, title: b.name, type: b.type || '', location: b.location || '',
+          hay: norm([b.name, b.name_ar, b.type, b.location, b.address, (b.tags || []).join(' ')].join(' '))
+        };
+      }).sort(function (a, b) { return a.title.localeCompare(b.title); });
       return allBusinesses;
     });
   }
@@ -126,14 +130,54 @@
     var b = (allBusinesses || []).filter(function (x) { return x.slug === slug; })[0];
     return b ? b.title : slug;
   }
+  function norm(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+
+  // A search box that lists matching businesses as you type.
+  function picker(el, list, onPick) {
+    var input = $('input[type=search]', el), ul = $('ul', el), hidden = $('input[type=hidden]', el);
+    var shown = [], active = -1;
+    ul.hidden = true;
+    function highlight() { $$('li', ul).forEach(function (li, i) { li.classList.toggle('is-active', i === active); }); }
+    function choose(i) { var b = shown[i]; if (!b) return; ul.hidden = true; onPick(b); }
+    function render() {
+      if (hidden) hidden.value = '';
+      var q = norm(input.value).trim();
+      ul.textContent = ''; active = -1;
+      if (!q) { shown = []; ul.hidden = true; return; }
+      var words = q.split(/\s+/);
+      shown = list.filter(function (b) { return words.every(function (w) { return b.hay.indexOf(w) >= 0; }); }).slice(0, 8);
+      if (!shown.length) ul.appendChild(h('li', { class: 'small portal-picker-none', text: 'No business matches “' + input.value.trim() + '”.' }));
+      shown.forEach(function (b, i) {
+        ul.appendChild(h('li', { role: 'option', class: 'portal-picker-item', on: {
+          mousedown: function (e) { e.preventDefault(); },
+          click: function () { choose(i); }
+        } }, [h('strong', { text: b.title }), h('span', { class: 'small', text: [b.type, b.location].filter(Boolean).join(' · ') })]));
+      });
+      if (shown.length) { active = 0; highlight(); }
+      ul.hidden = false;
+    }
+    input.addEventListener('input', render);
+    input.addEventListener('focus', function () { if (input.value && !(hidden && hidden.value)) render(); });
+    input.addEventListener('blur', function () { setTimeout(function () { ul.hidden = true; }, 150); });
+    input.addEventListener('keydown', function (e) {
+      if (ul.hidden || !shown.length) { if (e.key === 'Enter' && !(hidden && hidden.value)) e.preventDefault(); return; }
+      if (e.key === 'ArrowDown') { e.preventDefault(); active = Math.min(shown.length - 1, active + 1); highlight(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); active = Math.max(0, active - 1); highlight(); }
+      else if (e.key === 'Enter') { e.preventDefault(); choose(active); }
+      else if (e.key === 'Escape') { ul.hidden = true; }
+    });
+    return {
+      set: function (b) { input.value = b ? b.title : ''; if (hidden) hidden.value = b ? b.slug : ''; ul.hidden = true; }
+    };
+  }
+  var editPicker = null, ownerPicker = null;
   function staffHome() {
     show('staff');
     loadAllBusinesses().then(function (list) {
-      [$('[data-staff-edit]'), $('[data-owner-business]')].forEach(function (sel) {
-        sel.textContent = '';
-        sel.appendChild(h('option', { value: '', text: 'Choose a business…' }));
-        list.forEach(function (b) { sel.appendChild(h('option', { value: b.slug, text: b.title })); });
-      });
+      if (!editPicker) {
+        editPicker = picker($('[data-picker="edit"]'), list, function (b) { editPicker.set(null); openBusiness(b.slug); });
+        ownerPicker = picker($('[data-picker="owner"]'), list, function (b) { ownerPicker.set(b); });
+      }
       loadOwners();
     });
   }
@@ -159,8 +203,9 @@
   $('[data-owner-form]').addEventListener('submit', function (e) {
     e.preventDefault();
     var f = this;
+    if (!f.slug.value) { error('Search for the business and choose it from the list.'); return; }
     call('POST', '/admin/owners', { email: f.email.value.trim(), slug: f.slug.value }).then(function () {
-      f.email.value = ''; loadOwners();
+      f.email.value = ''; ownerPicker.set(null); error(''); loadOwners();
     }, function (err) { error(err.message); });
   });
 
@@ -176,7 +221,43 @@
     }, function (err) { show(me && me.admin ? 'staff' : 'none'); error(err.message); });
   }
 
+  // Restaurants and cafés get a menu; other businesses use the same section
+  // for flyers, weekly ads and coupon books.
+  var LABELS = {
+    food: {
+      legend: 'Menu',
+      intro: 'Type your menu, upload photos or PDFs of your printed menu, or both. Text in uploaded menus is read automatically so people can find your dishes when they search, in English or Arabic.',
+      filesHeading: 'Menu photos or PDFs', upload: 'Upload menu', typedHeading: 'Typed menu', addSection: 'Add a menu section',
+      sectionPh: 'Section name, e.g. Mains (optional)', namePh: 'Dish or product', pricePh: 'Price', descPh: 'Description (optional)',
+      reading: 'Reading the menu… this can take a minute.',
+      notFound: "We couldn't find menu text in this file. It will still be shown on your page.",
+      cantRead: "We couldn't read this menu's text",
+      addItems: function (n) { return 'Add these ' + n + ' items to my typed menu'; },
+      added: 'Added. Check the typed menu below, then save.',
+      pdf: 'PDF menu', page: 'Menu page', uploading: 'Uploading menu…',
+      tooMany: 'You already have 10 menu files. Remove one to add another.',
+      wait: 'Please wait until we finish reading your menu.'
+    },
+    offers: {
+      legend: 'Flyers, weekly ads & coupons',
+      intro: 'Upload your weekly ad, flyer, coupon book or the mailer you send out, as photos or PDFs. You can also type your current offers, or do both. Offers in uploaded files are read automatically so people can find them when they search, in English or Arabic. Replace them when they expire.',
+      filesHeading: 'Flyers, weekly ads or coupon books (photos or PDFs)', upload: 'Upload a flyer or coupons', typedHeading: 'Typed offers', addSection: 'Add a group of offers',
+      sectionPh: "Group name, e.g. This week's deals (optional)", namePh: 'Offer, e.g. Free estimate', pricePh: 'Price or discount', descPh: 'Details, e.g. valid until Jan 31 (optional)',
+      reading: 'Reading the offers… this can take a minute.',
+      notFound: "We couldn't find any offers in this file. It will still be shown on your page.",
+      cantRead: "We couldn't read the offers in this file",
+      addItems: function (n) { return 'Add these ' + n + ' offers to my typed offers'; },
+      added: 'Added. Check the typed offers below, then save.',
+      pdf: 'PDF flyer', page: 'Flyer page', uploading: 'Uploading…',
+      tooMany: 'You already have 10 files here. Remove one to add another.',
+      wait: 'Please wait until we finish reading your flyer.'
+    }
+  };
+  var L = LABELS.food;
+
   function fill() {
+    L = biz.food === false ? LABELS.offers : LABELS.food;
+    $$('[data-l]').forEach(function (el) { el.textContent = L[el.getAttribute('data-l')]; });
     $('[data-biz-title]').textContent = biz.title;
     $('[data-biz-link]').href = '/businesses/' + biz.slug + '/';
     TEXT.forEach(function (k) { form.elements[k].value = biz[k] || ''; });
@@ -220,7 +301,7 @@
     var items = h('div', { class: 'portal-menu-items' });
     var box = h('div', { class: 'portal-menu-section' }, [
       h('div', { class: 'portal-row' }, [
-        h('input', { 'data-section': true, placeholder: 'Section name, e.g. Mains (optional)', value: sec.section || '', maxlength: '80' }),
+        h('input', { 'data-section': true, placeholder: L.sectionPh, value: sec.section || '', maxlength: '80' }),
         h('button', { type: 'button', class: 'btn', text: 'Remove section', on: { click: function () { if (confirm('Remove this whole section?')) { box.remove(); markDirty(); } } } })
       ]),
       items,
@@ -231,9 +312,9 @@
   }
   function addItem(wrap, it) {
     var row = h('div', { class: 'portal-menu-item' }, [
-      h('input', { 'data-name': true, placeholder: 'Dish or product', value: it.name || '', maxlength: '120', 'aria-label': 'Name' }),
-      h('input', { 'data-price': true, placeholder: 'Price', value: it.price || '', maxlength: '30', 'aria-label': 'Price' }),
-      h('input', { 'data-desc': true, placeholder: 'Description (optional)', value: it.description || '', maxlength: '300', 'aria-label': 'Description' }),
+      h('input', { 'data-name': true, placeholder: L.namePh, value: it.name || '', maxlength: '120', 'aria-label': 'Name' }),
+      h('input', { 'data-price': true, placeholder: L.pricePh, value: it.price || '', maxlength: '30', 'aria-label': 'Price' }),
+      h('input', { 'data-desc': true, placeholder: L.descPh, value: it.description || '', maxlength: '300', 'aria-label': 'Description' }),
       h('button', { type: 'button', class: 'btn', text: '✕', title: 'Remove item', 'aria-label': 'Remove item', on: { click: function () { row.remove(); markDirty(); } } })
     ]);
     wrap.appendChild(row);
@@ -344,15 +425,15 @@
     (biz.menu_files || []).forEach(function (p, i) {
       var scan = scanFor(p);
       var info = h('div', { class: 'portal-menu-file-info' });
-      if (scan && scan.reading) info.appendChild(h('p', { class: 'small', text: 'Reading the menu… this can take a minute.' }));
+      if (scan && scan.reading) info.appendChild(h('p', { class: 'small', text: L.reading }));
       else if (scan && scan.failed) info.appendChild(h('p', { class: 'small', text: scan.failed }));
       else if (scan && scan.text) {
         var count = scan.items || (scan.text.split('\n').filter(Boolean).length);
         info.appendChild(h('p', { class: 'small', text: 'Text read for search ✓' }));
         if (scan.sections && scan.sections.length) {
-          info.appendChild(h('button', { type: 'button', class: 'btn', text: 'Add these ' + count + ' items to my typed menu', on: { click: function () {
+          info.appendChild(h('button', { type: 'button', class: 'btn', text: L.addItems(count), on: { click: function () {
             scan.sections.forEach(function (s) { addSection({ section: s.section, items: s.items }); });
-            markDirty(); status('Added. Check the typed menu below, then save.');
+            markDirty(); status(L.added);
             $('[data-menu]').lastElementChild && $('[data-menu]').lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'center' });
           } } }));
         }
@@ -360,7 +441,7 @@
         info.appendChild(details);
       }
       w.appendChild(h('div', { class: 'portal-menu-file' }, [
-        isPdf(p) ? h('a', { class: 'portal-pdf', href: srcFor(p), target: '_blank', rel: 'noopener', text: 'PDF menu' }) : thumb(p, 'Menu page'),
+        isPdf(p) ? h('a', { class: 'portal-pdf', href: srcFor(p), target: '_blank', rel: 'noopener', text: L.pdf }) : thumb(p, L.page),
         info,
         h('button', { type: 'button', class: 'btn', text: 'Remove', on: { click: function () {
           biz.menu_files.splice(i, 1);
@@ -374,8 +455,8 @@
     var files = Array.prototype.slice.call(this.files), input = this;
     biz.menu_files = biz.menu_files || []; biz.menu_scans = biz.menu_scans || [];
     files = files.slice(0, Math.max(0, 10 - biz.menu_files.length));
-    if (!files.length) { error('You already have 10 menu files. Remove one to add another.'); input.value = ''; return; }
-    status('Uploading menu…');
+    if (!files.length) { error(L.tooMany); input.value = ''; return; }
+    status(L.uploading);
     files.reduce(function (p, file) {
       return p.then(function () {
         return uploadFile(file, 'menu').then(function (res) {
@@ -392,14 +473,14 @@
   function readMenuText(scan) {
     call('POST', '/business/' + encodeURIComponent(biz.slug) + '/read-menu', { file: scan.file }).then(function (res) {
       delete scan.reading;
-      if (!res.is_menu) { scan.failed = "We couldn't find menu text in this file. It will still be shown on your page."; }
+      if (!res.is_menu) { scan.failed = L.notFound; }
       else {
         scan.text = res.text; scan.text_ar = res.text_ar; scan.sections = res.sections;
         scan.items = res.sections.reduce(function (n, s) { return n + s.items.length; }, 0);
       }
       renderMenuFiles(); markDirty();
     }, function (err) {
-      delete scan.reading; scan.failed = "We couldn't read this menu's text (" + err.message + ') It will still be shown on your page.';
+      delete scan.reading; scan.failed = L.cantRead + ' (' + err.message + ') It will still be shown on your page.';
       renderMenuFiles();
     });
   }
@@ -407,7 +488,7 @@
   // ---------- save ----------
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    if ((biz.menu_scans || []).some(function (s) { return s.reading; })) { error('Please wait until we finish reading your menu.'); return; }
+    if ((biz.menu_scans || []).some(function (s) { return s.reading; })) { error(L.wait); return; }
     var changes = {};
     TEXT.forEach(function (k) { changes[k] = form.elements[k].value; });
     changes.highlights = form.elements.highlights.value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);

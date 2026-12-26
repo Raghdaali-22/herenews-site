@@ -1015,7 +1015,7 @@ button.pill{ font: inherit; font-size: 14px; cursor: pointer; }
 .portal-menu-file pre{ white-space:pre-wrap; font-size:.85rem; max-height:220px; overflow:auto; background:#f6f6f6; padding:8px; border-radius:8px; }
 .portal-menu-file-info p{ margin:0 0 4px; }
 .portal-menu-section{ border:1px dashed rgba(0,0,0,.2); border-radius:12px; padding:10px 12px; margin:10px 0; }
-.portal-menu-item{ display:grid; grid-template-columns:2fr 1fr 3fr auto; gap:6px; margin:6px 0; align-items:center; }
+.portal-menu-item{ display:grid; grid-template-columns:2fr minmax(150px,1fr) 3fr auto; gap:6px; margin:6px 0; align-items:center; }
 .portal-menu-item input{ margin-top:0 !important; }
 .portal-menu-item .btn{ margin:0; }
 .portal-savebar{ position:sticky; bottom:0; display:flex; justify-content:flex-end; align-items:center; gap:12px; padding:12px 0; background:var(--bg); border-top:1px solid rgba(0,0,0,.1); }
@@ -1026,7 +1026,7 @@ button.pill{ font: inherit; font-size: 14px; cursor: pointer; }
 .portal-pick{ list-style:none; padding:0; }
 @media (max-width:640px){
   .portal-grid, .portal-uploads{ grid-template-columns:1fr; }
-  .portal-menu-item{ grid-template-columns:1fr 90px auto; }
+  .portal-menu-item{ grid-template-columns:1fr 130px auto; }
   .portal-menu-item [data-desc]{ grid-column:1 / -2; }
   .portal-menu-file{ grid-template-columns:80px 1fr; }
   .portal-menu-file img, .portal-pdf{ width:80px; height:104px; }
@@ -1035,3 +1035,11 @@ button.pill{ font: inherit; font-size: 14px; cursor: pointer; }
 .portal-pending{ display:flex; align-items:center; min-height:60px; max-width:180px; padding:8px; border:1px dashed rgba(0,0,0,.25); border-radius:8px; }
 .gallery-grid > a, .menu-file-thumb{ display:block; line-height:0; }
 .gallery-grid img, .menu-file-thumb img{ margin:0; }
+
+/* Business portal: search box for choosing a business */
+.portal-picker{ position:relative; flex:1 1 260px; }
+.portal-picker input[type=search]{ width:100%; margin-top:0 !important; }
+.portal-picker-results{ position:absolute; z-index:20; left:0; right:0; top:calc(100% + 4px); margin:0; padding:4px; list-style:none; background:#fff; border:1px solid rgba(0,0,0,.15); border-radius:10px; box-shadow:0 8px 24px rgba(0,0,0,.12); max-height:340px; overflow-y:auto; }
+.portal-picker-item{ display:flex; flex-direction:column; gap:2px; padding:8px 10px; border-radius:8px; cursor:pointer; }
+.portal-picker-item.is-active, .portal-picker-item:hover{ background:var(--bg); }
+.portal-picker-none{ padding:8px 10px; }

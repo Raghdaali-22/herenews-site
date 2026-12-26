@@ -55,6 +55,15 @@ Transcribe every dish or product exactly as printed, grouped by the menu's own s
 - description: as printed, or "".
 Give section and section_ar the same way, or "" if the menu has no sections. Don't invent items, prices or descriptions that aren't printed. If the image isn't a menu or price list, set is_menu to false and return no sections.`;
 
+const OFFERS_PROMPT = `This is a flyer, weekly ad, coupon book or offer sheet uploaded by the business that owns it, for its listing on a local news site.
+
+Transcribe every offer exactly as printed, grouped by the flyer's own sections or pages, in reading order. For each offer give:
+- name: the product or deal as printed, in English. If it is printed only in another language, give an English translation.
+- name_ar: the same name in Arabic, so Arabic speakers can find it in search.
+- price: the sale price or discount exactly as printed (e.g. "$2.99/lb", "2 for $5", "Buy 1 get 1 free", "20% off"), or "" if none is printed.
+- description: size, conditions, coupon code and dates the offer is valid, as printed, or "".
+Give section and section_ar the same way (e.g. "Produce", "This week's deals"), or "" if there are no sections. Don't invent offers, prices or dates that aren't printed. If the image has no offers or prices, set is_menu to false and return no sections.`;
+
 async function ask(env, content, schema) {
   const res = await client(env).beta.messages.create({
     model: MODEL,
@@ -72,11 +81,11 @@ async function ask(env, content, schema) {
 }
 
 // bytesB64: the file as base64; mediaType: image/jpeg, image/png, image/webp or application/pdf.
-export async function readMenu(env, bytesB64, mediaType) {
+export async function readMenu(env, bytesB64, mediaType, food = true) {
   const block = mediaType === "application/pdf"
     ? { type: "document", source: { type: "base64", media_type: "application/pdf", data: bytesB64 } }
     : { type: "image", source: { type: "base64", media_type: mediaType, data: bytesB64 } };
-  const out = await ask(env, [block, { type: "text", text: READ_PROMPT }], MENU_SCHEMA);
+  const out = await ask(env, [block, { type: "text", text: food ? READ_PROMPT : OFFERS_PROMPT }], MENU_SCHEMA);
   const sections = (out.sections || []).map((s) => ({
     section: s.section || "",
     section_ar: s.section_ar || "",

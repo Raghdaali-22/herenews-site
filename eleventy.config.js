@@ -440,6 +440,8 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addFilter("tierLabel", data => tierOf(data).label);
   eleventyConfig.addFilter("tierRank", data => tierOf(data).rank);
   eleventyConfig.addFilter("isPartner", data => tierOf(data).partner);
+  // Restaurants and cafés show a menu; other businesses show offers and coupons.
+  eleventyConfig.addFilter("isFoodBusiness", type => type === "Restaurants & Cafés");
   eleventyConfig.addFilter("mapsUrl", (name, address) =>
     `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([name, address].filter(Boolean).join(", "))}`);
   eleventyConfig.addFilter("telHref", phone => {

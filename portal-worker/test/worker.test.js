@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import worker from "../src/index.js";
 
 const ORIGIN = "https://herenews.net";
-let repo, emails, kvStore, aiCalls, env;
+let repo, emails, kvStore, aiCalls, aiPrompts, env;
 
 class MemoryKV {
   constructor() { this.m = new Map(); }
@@ -21,10 +21,12 @@ beforeEach(() => {
   repo = new Map([
     ["content/businesses/alpha-cafe.md", { text: listing("Alpha Café"), sha: "a1" }],
     ["content/businesses/beta-grill.md", { text: listing("Beta Grill"), sha: "b1" }],
+    ["content/businesses/gamma-blinds.md", { text: listing("Gamma Blinds").replace("Restaurants & Cafés", "Home Services"), sha: "g1" }],
     ["content/businesses/free-shop.md", { text: listing("Free Shop").replace('tier: "listing"', 'tier: "free"'), sha: "f1" }],
   ]);
   emails = [];
   aiCalls = 0;
+  aiPrompts = [];
   kvStore = new MemoryKV();
   env = {
     PORTAL: kvStore, REPO: "o/r", BRANCH: "main", ALLOWED_ORIGINS: ORIGIN,
@@ -65,6 +67,7 @@ async function fakeFetch(input, init = {}) {
   if (url.hostname === "api.anthropic.com") {
     aiCalls++;
     const body = JSON.parse(init.body);
+    aiPrompts.push(body.messages[0].content.filter((b) => b.type === "text").map((b) => b.text).join("\n"));
     const isTranslate = body.messages[0].content.some((b) => b.type === "text" && b.text.startsWith("Translate"));
     const out = isTranslate
       ? { lines: ["مقبلات", "حمص مع الخبز", "شاورما دجاج"] }
@@ -234,4 +237,20 @@ test("a stale save is refused instead of overwriting", async () => {
 test("requests without a valid sign-in are refused", async () => {
   assert.equal((await req("GET", "/business/alpha-cafe")).status, 401);
   assert.equal((await req("GET", "/business/alpha-cafe", { token: "f".repeat(64) })).status, 401);
+});
+
+test("restaurants get a menu; other businesses get flyers and coupons", async () => {
+  await giveAccess("owner@alpha.com", "alpha-cafe");
+  await giveAccess("owner@gamma.com", "gamma-blinds");
+  const a = await signIn("owner@alpha.com");
+  const g = await signIn("owner@gamma.com");
+  assert.equal((await (await req("GET", "/business/alpha-cafe", { token: a })).json()).business.food, true);
+  assert.equal((await (await req("GET", "/business/gamma-blinds", { token: g })).json()).business.food, false);
+
+  for (const [t, slug, word] of [[a, "alpha-cafe", /restaurant or shop menu/], [g, "gamma-blinds", /flyer, weekly ad, coupon book/]]) {
+    const up = await (await req("POST", `/business/${slug}/upload?kind=menu`, { token: t, raw: new TextEncoder().encode("%PDF-1.4 x"), type: "application/pdf" })).json();
+    aiPrompts = [];
+    assert.equal((await req("POST", `/business/${slug}/read-menu`, { token: t, body: { file: up.path } })).status, 200);
+    assert.match(aiPrompts[0], word);
+  }
 });

@@ -43,8 +43,17 @@ export function portalAllowed(data) {
 }
 
 // What the portal shows the owner.
+// Restaurants and cafés get a menu; every other business gets the same
+// section for flyers, weekly ads and coupon books.
+export const FOOD_TYPES = ["Restaurants & Cafés"];
+export function isFood(data) {
+  return FOOD_TYPES.includes(String((data && data.business_type) || ""));
+}
+
 export function editableView(slug, data, body) {
   const out = { slug, title: data.title || slug, tier: data.tier || "listing", body: body || "" };
+  out.business_type = data.business_type || "";
+  out.food = isFood(data);
   for (const k of Object.keys(TEXT_FIELDS)) out[k] = data[k] || "";
   for (const k of URL_FIELDS) out[k] = data[k] || "";
   out.highlights = list(data.highlights).map(String);
