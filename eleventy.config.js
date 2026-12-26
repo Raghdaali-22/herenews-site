@@ -308,6 +308,8 @@ function videoEmbed(value) {
 }
 
 module.exports = function(eleventyConfig) {
+  // The business portal's server lives in its own folder and isn't part of the site.
+  eleventyConfig.ignores.add("portal-worker/**");
   eleventyConfig.addPassthroughCopy("admin");
   eleventyConfig.addPassthroughCopy("assets");
   eleventyConfig.addPassthroughCopy("favicon.png");
@@ -453,6 +455,10 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addFilter("businessTypes", items => [...new Set(asList(items).map(i => i.data.business_type).filter(Boolean))].sort());
   // Local business search: everything the browser needs to search and
   // filter the directory (assets/directory.js), published as /data/businesses.json.
+  const menuSearchText = d => asList(d.menu)
+    .map(sec => [sec && sec.section].concat(asList(sec && sec.items).map(i => i && [i.name, i.description].filter(Boolean).join(" "))).filter(Boolean).join("\n"))
+    .concat(asList(d.menu_scans).map(m => m && m.text))
+    .filter(Boolean).join("\n");
   eleventyConfig.addFilter("businessesData", items => asList(items).map(item => {
     const d = item.data;
     const offerActive = !!(d.offer && d.offer.title) && (toTime(d.offer.valid_until) === null || toTime(d.offer.valid_until) > Date.now());
@@ -476,6 +482,10 @@ module.exports = function(eleventyConfig) {
       hours: asList(d.opening_hours).filter(h => h && h.open && h.close && asList(h.days).length)
         .map(h => ({ days: asList(h.days), open: String(h.open), close: String(h.close) })),
       offer: offerActive ? { title: d.offer.title } : null,
+      // Menu words (typed menu + text read from uploaded menus), English and
+      // Arabic. Searched, never shown in the directory.
+      menu: menuSearchText(d).slice(0, 6000),
+      menu_ar: [d.menu_ar].concat(asList(d.menu_scans).map(m => m && m.text_ar)).filter(Boolean).join("\n").slice(0, 6000),
       text: plainText(bodyOf(item)).slice(0, 3000)
     };
   }));
