@@ -16,7 +16,7 @@ ads: true
 ---
 
 
-**SPRINGFIELD, Va.** — The Richard Byrd Library is trading the quiet of the stacks for a darkened meeting room Friday morning, pairing coffee with a holiday standard: the 1947 film “Miracle on 34th Street.”
+**SPRINGFIELD, Va.**: The Richard Byrd Library is trading the quiet of the stacks for a darkened meeting room Friday morning, pairing coffee with a holiday standard: the 1947 film “Miracle on 34th Street.”
 
 The screening, part of the branch’s “Coffee & a Classic” series, runs from 10:30 a.m. to 12:30 p.m. in Meeting Rooms 1 and 2. The movie and the coffee are provided by the Friends of the Richard Byrd Library, the volunteer group that supports branch programming.
 

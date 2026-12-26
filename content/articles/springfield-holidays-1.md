@@ -11,9 +11,9 @@ image: /assets/uploads/photo-20261225-055033.jpg
 image_size: medium
 ads: true
 ---
-**Both Regal locations serving the area are running showtimes all day Friday, even though the mall around the Springfield theater is closed — and a short, checkable list of coffee shops and restaurants has posted holiday hours.**
+**Both Regal locations serving the area are running showtimes all day Friday, even though the mall around the Springfield theater is closed, and a short, checkable list of coffee shops and restaurants has posted holiday hours.**
 
-**SPRINGFIELD, Va.** — The projectors are on. Regal Springfield Town Center, at 6859 Springfield Mall, and Regal Kingstowne & RPX, at 5910 Kingstowne Towne Center in Alexandria, both have showtimes listed throughout Christmas Day, with screenings starting around 10 a.m. and running past 11 p.m., according to [CinemaClock listings](https://www.cinemaclock.com/movie-theaters/regal-springfield-town-center) for Friday, Dec. 25. At Kingstowne, [showtimes.com](https://www.showtimes.com/movie-theaters/regal-kingstowne-stadium-16-rpx-7183/zero-ad-the-birth-of-christ-188715/) lists "Zero A.D.: The Birth of Christ" at 9:55 a.m. and 12:40 p.m.
+**SPRINGFIELD, Va.**: The projectors are on. Regal Springfield Town Center, at 6859 Springfield Mall, and Regal Kingstowne & RPX, at 5910 Kingstowne Towne Center in Alexandria, both have showtimes listed throughout Christmas Day, with screenings starting around 10 a.m. and running past 11 p.m., according to [CinemaClock listings](https://www.cinemaclock.com/movie-theaters/regal-springfield-town-center) for Friday, Dec. 25. At Kingstowne, [showtimes.com](https://www.showtimes.com/movie-theaters/regal-kingstowne-stadium-16-rpx-7183/zero-ad-the-birth-of-christ-188715/) lists "Zero A.D.: The Birth of Christ" at 9:55 a.m. and 12:40 p.m.
 
 That makes the movies the one reliably open destination in a suburb where almost everything else is shut. [Springfield Town Center](https://www.springfieldtowncenter.com/hours) lists Friday as closed, and the [Walmart on Kingstowne Boulevard](https://www.walmart.com/store/2194-alexandria-va) in Alexandria is closed, reopening at 6 a.m. Saturday. Nationally, most retailers closed early Christmas Eve and shut entirely Friday, with a handful cutting hours instead of closing, according to an [Associated Press roundup](https://apnews.com/article/christmas-store-closings-retailers-holiday-76570c0bb03e54737b1150714e5f95d5).
 
@@ -29,22 +29,22 @@ Seven of those 7-Eleven locations list round-the-clock hours, and the AP reports
 
 * **LuckyFolds Dumpling House**
 
-  , 6432 Brandon Ave., Springfield — 11 a.m.–4 p.m.
+, 6432 Brandon Ave., Springfield: 11 a.m.–4 p.m.
 * **Harika Japanese Dining**
 
-  , 6430 Brandon Ave., Springfield — 11 a.m.–4 p.m.
+, 6430 Brandon Ave., Springfield: 11 a.m.–4 p.m.
 * **Sampan Cafe**
 
-  , 6116 Franconia Rd., Alexandria — 11 a.m.–10 p.m.
+, 6116 Franconia Rd., Alexandria: 11 a.m.–10 p.m.
 * **Osaka Japanese Steakhouse & Seafood House**
 
-  , 5860 Kingstowne Towne Ctr., Alexandria — 4–10 p.m.
+, 5860 Kingstowne Towne Ctr., Alexandria: 4–10 p.m.
 * **Founding Farmers Alexandria**
 
-  , 461 Swann Ave., Alexandria — 8 a.m.–8 p.m.
+, 461 Swann Ave., Alexandria: 8 a.m.–8 p.m.
 * **Maru Ramen & Korean Cuisine**
 
-  , 3075 Nutley St., Fairfax — 11:30 a.m.–8 p.m.
+, 3075 Nutley St., Fairfax: 11:30 a.m.–8 p.m.
 
 A few worth a longer drive have posted Christmas menus: P.F. Chang's at Fairfax Corner, open 2–9 p.m. in what the chain says is its first Christmas Day ever; Mama Chang in Fairfax City, 11 a.m.–9 p.m.; Texas de Brazil at Fair Oaks Mall, 11 a.m.–10 p.m.; Fogo de Chão in Tysons and Reston, 11 a.m.–8:30 p.m.; and the [Crystal City Sports Pub](https://thelocalgirl.com/fairfax/restaurants-open-christmas-day-northern-virginia-2026/) in Arlington, open 8 a.m. to 2 a.m.
 

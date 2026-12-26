@@ -10,7 +10,7 @@ author: Ali Gamal
 image_size: medium
 ads: true
 ---
-SPRINGFIELD, Va. (Nov. 8) — Most Springfield residents will be represented by Rep. James Walkinshaw in the next Congress, but a portion of the community sits in Virginia's 8th Congressional District, where Rep. Don Beyer won a seventh term in the Nov. 3 midterm elections.
+SPRINGFIELD, Va. (Nov. 8): Most Springfield residents will be represented by Rep. James Walkinshaw in the next Congress, but a portion of the community sits in Virginia's 8th Congressional District, where Rep. Don Beyer won a seventh term in the Nov. 3 midterm elections.
 
 
 

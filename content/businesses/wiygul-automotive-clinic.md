@@ -5,8 +5,8 @@ tier: "listing"
 billing: "complimentary"
 active: true
 business_type: "Automotive"
-description: "Auto repair and tire chain with nine stores across Northern Virginia and Maryland — oil changes, brakes, alignments, tires, Virginia safety and emissions inspections."
-name_ar: "ويجل — مركز صيانة السيارات"
+description: "Auto repair and tire chain with nine stores across Northern Virginia and Maryland: oil changes, brakes, alignments, tires, Virginia safety and emissions inspections."
+name_ar: "ويجل | مركز صيانة السيارات"
 highlights: ["Nine locations","Tire price-match guarantee","Oil changes","Brake repair","Wheel alignment","VA safety & emissions inspections","6-month no-interest tire financing"]
 price_level: "2"
 tags: ["auto repair","oil change","brake repair","wheel alignment","tires","tire shop","state inspection","emissions inspection","car maintenance","Alexandria","Burke","Reston","Herndon","Warrenton","تصليح سيارات","إطارات","تغيير الزيت"]

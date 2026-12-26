@@ -9,7 +9,7 @@ pinned: false
 date: 2026-12-21T20:58:00.000-05:00
 description: >-
   A one-room schoolhouse was slated to be bulldozed for a new road. The
-  neighbors said no — and won.
+  neighbors said no, and won.
 
 
   When the Upper Pohick Association learned that a planned road through Springfield, Virginia would take the community's beloved old schoolhouse with it, local residents pushed back on the authorities and got the route moved. The building, a place stacked with generations of memories, survived.

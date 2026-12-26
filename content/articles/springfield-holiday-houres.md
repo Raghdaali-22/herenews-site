@@ -10,9 +10,9 @@ image: /assets/uploads/target-20261213-134305-20261213-144935.jpg
 image_size: full
 ads: true
 ---
-**SPRINGFIELD, Va.** — Holiday shoppers running short on time have more of it this season: the Target store at Springfield Mall is keeping its doors open from 7 a.m. to 11 p.m. daily through the final stretch before Christmas.
+**SPRINGFIELD, Va.**: Holiday shoppers running short on time have more of it this season: the Target store at Springfield Mall is keeping its doors open from 7 a.m. to 11 p.m. daily through the final stretch before Christmas.
 
-A holiday sign posted at the store's entrance — topped with a red gift-tag banner reading "HOLIDAY" — lists the extended schedule for every day of the week: 7 a.m. to 11 p.m. The store's online listing confirms the same hours for the week of Dec. 13-19, a departure from the chain's standard schedule as the retailer races to accommodate last-minute gift buyers.
+A holiday sign posted at the store's entrance, topped with a red gift-tag banner reading "HOLIDAY", lists the extended schedule for every day of the week: 7 a.m. to 11 p.m. The store's online listing confirms the same hours for the week of Dec. 13-19, a departure from the chain's standard schedule as the retailer races to accommodate last-minute gift buyers.
 
 The extended hours are part of a companywide policy. From Nov. 29 through Dec. 23, Target stores nationwide are operating temporarily extended hours that vary by location, according to the company's holiday information page. Stores close by 8 p.m. on Christmas Eve, Dec. 24, and all locations are closed Christmas Day.
 
@@ -39,11 +39,11 @@ The final two weeks before Christmas carry some of the season's steepest markdow
 
    Buy one, get one 50% off beauty gift sets from BYOMA, Hero Cosmetics and TONYMOLY.
 
-Promotions advertised on the Springfield store's page lean into stocking-stuffer territory. Holiday candy is being pushed with a buy-two-for-$6 offer on Favorite Day candy canes, and Alani Nu energy drinks — including a Winter Wonderland holiday flavor — are on a buy-five-for-$12 deal. Gingerbread house kits from Favorite Day are priced at $12, and novelty candy canes filled with Hershey's Kisses, Reese's miniatures and M&M's run about $3.
+Promotions advertised on the Springfield store's page lean into stocking-stuffer territory. Holiday candy is being pushed with a buy-two-for-$6 offer on Favorite Day candy canes, and Alani Nu energy drinks, including a Winter Wonderland holiday flavor, are on a buy-five-for-$12 deal. Gingerbread house kits from Favorite Day are priced at $12, and novelty candy canes filled with Hershey's Kisses, Reese's miniatures and M&M's run about $3.
 
 Collectors have options, too: a Pokémon Trading Card Game "Unova Heavy Hitters" premium collection is listed at $79.99, and a Fujifilm Instax Mini 12 gift set is marked down to $79.99 from $89.99.
 
-Target also is running a one-day-only Deal of the Day through Dec. 24, with a preview of the next day's deal available in advance — new this year.
+Target also is running a one-day-only Deal of the Day through Dec. 24, with a preview of the next day's deal available in advance, new this year.
 
 ## Ways to skip the line
 

@@ -1,29 +1,23 @@
 ---
-title: THE LAST BELL RINGS AT SYDENSTRICKER — BUT THE SCHOOLHOUSE IS NOT DONE
-  GATHERING
-subtitle: One-room school closes for good after eleven years; patrons vow the
-  building will go on serving Springfield
+title: 'THE LAST BELL RINGS AT SYDENSTRICKER: BUT THE SCHOOLHOUSE IS NOT DONE GATHERING'
+subtitle: One-room school closes for good after eleven years; patrons vow the building will go on serving Springfield
 slug: springfield-history
 date: 1939-06-01T14:41:00.000-04:00
 language: en
-description: >+
-  Fourth annual Santa's Merry Makers Market Saturday, Dec. 12 · noon–5 p.m. The
-  Historic Sydenstricker Schoolhouse
+description: |+
+  Fourth annual Santa's Merry Makers Market Saturday, Dec. 12 · noon–5 p.m. The Historic Sydenstricker Schoolhouse
 
 featured: false
 pinned: false
 author: Ali Gamal
 image: /assets/uploads/sydenstricker-man-in-color-1930s-20261206-143629.jpg
-image_alt: Shown at the old schoolhouse door, Brian Slosky has closed it behind
-  him — and carries with him glad tidings for the generations yet to come.
-image_caption: Shown at the old schoolhouse door, Brian Slosky has closed it
-  behind him — and carries with him glad tidings for the generations yet to
-  come.
+image_alt: Shown at the old schoolhouse door, Brian Slosky has closed it behind him, and carries with him glad tidings for the generations yet to come.
+image_caption: Shown at the old schoolhouse door, Brian Slosky has closed it behind him, and carries with him glad tidings for the generations yet to come.
 image_credit: Ali Gamal
 image_size: full
 ads: true
 ---
-*SPRINGFIELD, Va., June 1939* — The bell that has called the children of this district to their lessons since November of 1928 rang for the last time this month, and the Sydenstricker School has closed its doors.
+*SPRINGFIELD, Va., June 1939*: The bell that has called the children of this district to their lessons since November of 1928 rang for the last time this month, and the Sydenstricker School has closed its doors.
 
 The closing leaves Fairfax County without one of its last little schools of the old pattern. When the building was raised it was already the last one-room schoolhouse the county would build before the great work of consolidation began, and now it is among the last to fall silent.
 
@@ -35,10 +29,10 @@ The end has come in stages. In 1934 the school was closed and the children carri
 
 Within its single room the county's method was on full display: the older scholars set to teach the younger their letters, a lesson in rocks and soils drawn from a tray of specimens gathered in the fields, the whole of eight grades at work beneath one ceiling and one stove. It asks no apparatus beyond a teacher's patience and the willingness of children to learn from one another.
 
-Nor has the building been only a school. It has been the meeting place of the district — for weddings, for receptions, for the gatherings of the Sydenstricker School and Community League, which the patrons organized after the manner of a parent-teachers association and which has looked after the needs of this neighborhood as faithfully as any body of citizens could.
+Nor has the building been only a school. It has been the meeting place of the district: for weddings, for receptions, for the gatherings of the Sydenstricker School and Community League, which the patrons organized after the manner of a parent-teachers association and which has looked after the needs of this neighborhood as faithfully as any body of citizens could.
 
-Although this news seems sad, it contains wonderful news that the school building will remain a center for community service and a repository of memories for the residents of Springfield. It was among the first structures raised in Springfield — a site that would eventually grow into a city, bustling with people from diverse cultural backgrounds.
+Although this news seems sad, it contains wonderful news that the school building will remain a center for community service and a repository of memories for the residents of Springfield. It was among the first structures raised in Springfield, a site that would eventually grow into a city, bustling with people from diverse cultural backgrounds.
 
 ![sydenstricker Schoolhouse 2026 Santa's merry makers market vendors](/assets/uploads/brian-slawski-event-20261206-160108.png "Sydenstricker Schoolhouse 2026 Santa's merry makers market vendors")
 
-In celebration of this, we invite you to an [event](https://sydenstrickerschoolhouse.org/smmm/) — taking place ninety-eight years later — that promises plenty of joy and fun, while also fostering a sense of belonging among the new, younger generations.
+In celebration of this, we invite you to an [event](https://sydenstrickerschoolhouse.org/smmm/), taking place ninety-eight years later, that promises plenty of joy and fun, while also fostering a sense of belonging among the new, younger generations.

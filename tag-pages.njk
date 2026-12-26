@@ -7,7 +7,7 @@ pagination:
   addAllPagesToCollections: false
 permalink: "publications/tag/{{ group.slug }}/index.html"
 eleventyComputed:
-  title: "{{ group.name }}"
+  title: "{{ group.name | safe }}"
   description: "Here News publications tagged {{ group.name }}."
 ---
 <section class="publication-heading"><span class="kicker"><span class="dot"></span> Tag</span><h1>{{ group.name | escape }}</h1></section>

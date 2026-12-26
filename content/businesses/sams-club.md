@@ -5,8 +5,8 @@ tier: "listing"
 billing: "complimentary"
 active: true
 business_type: "Shopping & Retail"
-description: "Membership warehouse club — spring offer: $25 off a Club or $50 off a Plus membership, with early shopping, 2% Sam's Cash and pharmacy perks on Plus."
-name_ar: "سامز كلوب — نادي العضوية"
+description: "Membership warehouse club: spring offer: $25 off a Club or $50 off a Plus membership, with early shopping, 2% Sam's Cash and pharmacy perks on Plus."
+name_ar: "سامز كلوب | نادي العضوية"
 activities: ["Shopping"]
 highlights: ["Warehouse club","2% Sam's Cash (Plus)","Pharmacy","Fuel","Early shopping from 8 AM (Plus)","Curbside pickup","Café","Membership: $25 Club / $60 Plus (this offer)"]
 tags: ["wholesale club","warehouse store","membership","bulk groceries","Sam's Cash","pharmacy","fuel","curbside pickup","Springfield","نادي العضوية","تسوق بالجملة","عضويات"]

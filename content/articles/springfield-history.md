@@ -1,16 +1,10 @@
 ---
-title: No screens. No power. One room. How kids learned geology a century ago —
-  with a wood stove, a blackboard and a tray of 30 rocks.
-subtitle: "Nearly a century after it closed, a 1928 schoolhouse in Springfield
-  survives as a museum, a community center — and a lesson in what newcomers owe
-  a place. "
+title: No screens. No power. One room. How kids learned geology a century ago, with a wood stove, a blackboard and a tray of 30 rocks.
+subtitle: 'Nearly a century after it closed, a 1928 schoolhouse in Springfield survives as a museum, a community center, and a lesson in what newcomers owe a place. '
 slug: springfield-history
 date: 2026-12-05T20:11:00.000-05:00
 language: en
-description: The Sydenstricker Schoolhouse closed in 1939 and was bought by the
-  families it served. Today volunteers run monthly open houses and a recreated
-  1920s classroom there, fight to keep its archaeology in the ground and argue
-  that a building can give transient families a history of their own.
+description: The Sydenstricker Schoolhouse closed in 1939 and was bought by the families it served. Today volunteers run monthly open houses and a recreated 1920s classroom there, fight to keep its archaeology in the ground and argue that a building can give transient families a history of their own.
 location: Springfield
 featured: false
 pinned: false
@@ -21,9 +15,9 @@ blocks: []
 ads: true
 ---
 [Listen to the full audio documentary  ](https://herenews.net/publications/audio/sydenstricker-schoolhouse-audio-english/)\
-SPRINGFIELD, Va. — The bell rang at a quarter to nine, the way it had for a century, and the old woman came.
+SPRINGFIELD, Va.: The bell rang at a quarter to nine, the way it had for a century, and the old woman came.
 
-She was small and frail and living with dementia in her daughter's house down the hill. She had heard the school bell — 15 or 20 strokes, the old signal that called farm children in from the fields — and she walked to the door of the Sydenstricker Schoolhouse, where a class of fourth graders was about to begin its day.
+She was small and frail and living with dementia in her daughter's house down the hill. She had heard the school bell (15 or 20 strokes, the old signal that called farm children in from the fields) and she walked to the door of the Sydenstricker Schoolhouse, where a class of fourth graders was about to begin its day.
 
 "She said, 'I heard bell. I heard the bell and I came,'" said Kathleen Pablo, a board member of the Upper Pohick Community League, who was teaching that morning in period clothing.
 
@@ -33,7 +27,7 @@ Her husband carried the woman across the street to the church and someone called
 
 The schoolhouse, built in 1928 on a rural road in southern Fairfax County, is the last remaining example of an early 20th century one-room school in the county that is still on its original site and in nearly original condition, according to the league that owns it. It closed in 1939, among the last one-room schools operating in Fairfax, and has been owned and maintained since 1954 by the league, which bought it from the school district.
 
-Across the eastern United States, volunteers have spent decades turning such buildings into museums, arguing that the one-room school is the most democratic institution the country ever built — a single room where a teenager taught a 6-year-old her letters while a farmer's son copied scripture on the blackboard. Few of those buildings survive unaltered. Fewer still remain in daily use.
+Across the eastern United States, volunteers have spent decades turning such buildings into museums, arguing that the one-room school is the most democratic institution the country ever built, a single room where a teenager taught a 6-year-old her letters while a farmer's son copied scripture on the blackboard. Few of those buildings survive unaltered. Fewer still remain in daily use.
 
 That distinction is the point, said Brian Slosky, the league's president.
 
@@ -51,7 +45,7 @@ The husbands lobbied lawmakers, she said. The families went to meetings for year
 
 There was no money for any of it. The league was young couples with babies, Pablo said. "We would do bake sales and put on performances or whatever we could do to raise money to keep this building going."
 
-Preservation here has meant more than shoring up a roof. When the outhouse began sinking on one side, volunteers moved it a few feet. A year later a board member found the old privy hole marked out and gridded, as if by someone who knew what they were doing — because privies, where generations threw everything they could not keep, are where historical archaeologists look first.
+Preservation here has meant more than shoring up a roof. When the outhouse began sinking on one side, volunteers moved it a few feet. A year later a board member found the old privy hole marked out and gridded, as if by someone who knew what they were doing: because privies, where generations threw everything they could not keep, are where historical archaeologists look first.
 
 "We had a cover made and a sign posting, 'No excavating here,'" Pablo said. "But people know that there's a lot of history on this spot."
 

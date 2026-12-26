@@ -89,7 +89,7 @@ collections:
         required: false
         allow_add: true
         field: { label: "Tag", name: "tag", widget: "string" }
-        hint: "Specific topics, e.g. Egypt, Elections, Press Freedom. Reuse the exact same spelling each time — tags power search, filtering and ad matching."
+        hint: "Specific topics, e.g. Egypt, Elections, Press Freedom. Reuse the exact same spelling each time: tags power search, filtering and ad matching."
       - label: "Series / Collection"
         name: "series"
         widget: "relation"
@@ -185,7 +185,7 @@ collections:
           - label: "Gallery (2–4 images)"
             name: "gallery"
             widget: "object"
-            summary: "Gallery — {{fields.caption}}"
+            summary: "Gallery | {{fields.caption}}"
             fields:
               - label: "Images"
                 name: "images"
@@ -215,7 +215,7 @@ collections:
           - label: "Video"
             name: "video"
             widget: "object"
-            summary: "Video — {{fields.url}}"
+            summary: "Video | {{fields.url}}"
             fields:
               - { label: "Video link (YouTube or Vimeo)", name: "url", widget: "string", pattern: ["^https?://", "Paste the full link, starting with https://"] }
               - { label: "Caption", name: "caption", widget: "text", required: false }
@@ -223,7 +223,7 @@ collections:
           - label: "Audio"
             name: "audio"
             widget: "object"
-            summary: "Audio — {{fields.title}}"
+            summary: "Audio | {{fields.title}}"
             fields:
               - { label: "Title", name: "title", widget: "string", required: false }
               - { label: "Audio file (MP3)", name: "file", widget: "file", required: false, media_folder: "/assets/uploads/audio", public_folder: "/assets/uploads/audio" }
@@ -270,7 +270,7 @@ collections:
     preview_path: "businesses/{{filename}}/"
     extension: "md"
     format: "frontmatter"
-    summary: "{{title}} — {{tier}}"
+    summary: "{{title}} | {{tier}}"
     sortable_fields: ["title", "tier", "partner_since"]
     view_groups:
       - { label: "Package", field: "tier" }
@@ -436,7 +436,7 @@ collections:
     slug: "{{fields.slug}}"
     extension: "md"
     format: "frontmatter"
-    summary: "{{advertiser}} — {{title}}"
+    summary: "{{advertiser}} | {{title}}"
     sortable_fields: ["title", "advertiser", "start", "end", "priority"]
     view_filters:
       - { label: "Enabled", field: "active", pattern: true }
@@ -653,7 +653,7 @@ collections:
           - label: "Gallery (2–4 images)"
             name: "gallery"
             widget: "object"
-            summary: "Gallery — {{fields.caption}}"
+            summary: "Gallery | {{fields.caption}}"
             fields:
               - label: "Images"
                 name: "images"
@@ -683,7 +683,7 @@ collections:
           - label: "Video"
             name: "video"
             widget: "object"
-            summary: "Video — {{fields.url}}"
+            summary: "Video | {{fields.url}}"
             fields:
               - { label: "Video link (YouTube or Vimeo)", name: "url", widget: "string", pattern: ["^https?://", "Paste the full link, starting with https://"] }
               - { label: "Caption", name: "caption", widget: "text", required: false }
@@ -691,7 +691,7 @@ collections:
           - label: "Audio"
             name: "audio"
             widget: "object"
-            summary: "Audio — {{fields.title}}"
+            summary: "Audio | {{fields.title}}"
             fields:
               - { label: "Title", name: "title", widget: "string", required: false }
               - { label: "Audio file (MP3)", name: "file", widget: "file", required: false, media_folder: "/assets/uploads/audio", public_folder: "/assets/uploads/audio" }
@@ -868,7 +868,7 @@ collections:
           - label: "Gallery (2–4 images)"
             name: "gallery"
             widget: "object"
-            summary: "Gallery — {{fields.caption}}"
+            summary: "Gallery | {{fields.caption}}"
             fields:
               - label: "Images"
                 name: "images"
@@ -898,7 +898,7 @@ collections:
           - label: "Video"
             name: "video"
             widget: "object"
-            summary: "Video — {{fields.url}}"
+            summary: "Video | {{fields.url}}"
             fields:
               - { label: "Video link (YouTube or Vimeo)", name: "url", widget: "string", pattern: ["^https?://", "Paste the full link, starting with https://"] }
               - { label: "Caption", name: "caption", widget: "text", required: false }
@@ -906,7 +906,7 @@ collections:
           - label: "Audio"
             name: "audio"
             widget: "object"
-            summary: "Audio — {{fields.title}}"
+            summary: "Audio | {{fields.title}}"
             fields:
               - { label: "Title", name: "title", widget: "string", required: false }
               - { label: "Audio file (MP3)", name: "file", widget: "file", required: false, media_folder: "/assets/uploads/audio", public_folder: "/assets/uploads/audio" }
@@ -1024,7 +1024,7 @@ collections:
           - label: "Packages"
             name: "packages"
             widget: "list"
-            summary: "{{fields.name}} — ${{fields.price}}/{{fields.period}}"
+            summary: "{{fields.name}} | ${{fields.price}}/{{fields.period}}"
             hint: "Drag to reorder."
             fields:
               - { label: "Package name", name: "name", widget: "string" }

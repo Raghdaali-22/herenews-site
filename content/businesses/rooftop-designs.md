@@ -5,8 +5,8 @@ tier: "listing"
 billing: "complimentary"
 active: true
 business_type: "Home Services"
-description: "Roofing, windows, siding and doors contractor — CertainTeed SELECT ShingleMaster and ProVia certified installer with a 50-year warranty and free estimates."
-name_ar: "روف توب ديزاينز — أسقف ونوافذ"
+description: "Roofing, windows, siding and doors contractor: CertainTeed SELECT ShingleMaster and ProVia certified installer with a 50-year warranty and free estimates."
+name_ar: "روف توب ديزاينز | أسقف ونوافذ"
 amenities: ["Free estimates"]
 highlights: ["New roofs","Window replacement","Siding & doors","Free estimates via call or QR code"]
 price_level: "3"

@@ -7,8 +7,8 @@ pagination:
   addAllPagesToCollections: false
 permalink: "publications/series/{{ series | pageSlug }}/index.html"
 eleventyComputed:
-  title: "{{ series.data.title }}"
-  description: "{{ series.data.description }}"
+  title: "{{ series.data.title | safe }}"
+  description: "{{ series.data.description | safe }}"
 ---
 {% set activeTaxonomy = 'series' %}
 <section class="publication-heading series-heading">

@@ -7,7 +7,7 @@ pagination:
   addAllPagesToCollections: false
 permalink: "publications/category/{{ group.slug }}/index.html"
 eleventyComputed:
-  title: "{{ group.name }}"
+  title: "{{ group.name | safe }}"
   description: "Here News publications in {{ group.name }}."
 ---
 {% set activeTaxonomy = 'category:' + group.slug %}
