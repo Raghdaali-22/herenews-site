@@ -29,8 +29,8 @@ eleventyExcludeFromCollections: true
     <label class="dir-sort">
       <span class="visually-hidden">Sort</span>
       <select data-dir-sort>
-        <option value="">Best match</option>
-        <option value="near">Nearest</option>
+        <option value="">Nearest first</option>
+        <option value="best">Best match</option>
         <option value="az">A–Z</option>
       </select>
     </label>
@@ -38,6 +38,7 @@ eleventyExcludeFromCollections: true
   </form>
 
   <div class="dir-quick" aria-label="Quick filters">
+    {%- for t in f.types %}{% if t.name == "Restaurants & Cafés" %}<button type="button" class="pill" data-quick="type" data-value="{{ t.name | escape }}">Hungry?</button>{% endif %}{% endfor %}
     {%- if f.hasHours %}<button type="button" class="pill" data-quick="open" data-value="now">Open now</button>{% endif %}
     {%- if f.hasOffers %}<button type="button" class="pill" data-quick="offers" data-value="1">Reader offers</button>{% endif %}
     {%- for v in f.vibes | head(4) %}<button type="button" class="pill" data-quick="vibe" data-value="{{ v.name | escape }}">{{ v.name | escape }}</button>{% endfor %}
@@ -48,7 +49,7 @@ eleventyExcludeFromCollections: true
     {%- if f.types.length > 1 %}
     <fieldset><legend>Type</legend>
       <label class="chip"><input type="radio" name="type" value="" checked> All</label>
-      {%- for t in f.types %}<label class="chip"><input type="radio" name="type" value="{{ t.name | escape }}"> {{ t.name | escape }}{% if t.name_ar %} · <span lang="ar" dir="rtl">{{ t.name_ar }}</span>{% endif %}</label>{% endfor %}
+      {%- for t in f.types %}<label class="chip"><input type="radio" name="type" value="{{ t.name | escape }}"> {{ t.name | escape }}</label>{% endfor %}
     </fieldset>
     {%- endif %}
     {%- if f.areas.length > 1 %}
@@ -90,7 +91,18 @@ eleventyExcludeFromCollections: true
     {%- endif %}
     <p><button type="button" class="btn" data-dir-clear>Clear all</button></p>
   </div>
-  <p class="small dir-status" data-dir-status aria-live="polite"></p>
+  <div class="dir-toolbar">
+    <p class="small dir-status" data-dir-status aria-live="polite"></p>
+    <div class="dir-view-controls">
+      <label class="small">Show <select data-dir-per>
+        <option value="20">20</option><option value="50">50</option><option value="100">100</option><option value="all">All</option>
+      </select> per page</label>
+      <div class="dir-view" role="group" aria-label="View">
+        <button type="button" class="pill" data-dir-view="cards" aria-pressed="true">Cards</button>
+        <button type="button" class="pill" data-dir-view="list" aria-pressed="false">List</button>
+      </div>
+    </div>
+  </div>
 </section>
 
 <div class="publication-grid business-grid" data-business-grid>
@@ -98,6 +110,7 @@ eleventyExcludeFromCollections: true
   {% include "business-card.njk" %}
   {%- endfor %}
 </div>
+<nav class="dir-pager" data-dir-pager aria-label="Pages" hidden></nav>
 <div class="card dir-empty" data-dir-empty hidden>
   <p><strong>No places match that yet.</strong> Try fewer words or another way of saying it, or clear the filters.</p>
   <p><button type="button" class="btn" data-dir-clear>Show all businesses</button></p>
