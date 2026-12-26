@@ -397,6 +397,11 @@ collections:
       - { label: "Booking / ordering link", name: "booking_url", widget: "string", required: false, pattern: ["^https?://", "Start with http:// or https://"] }
       - { label: "Instagram", name: "instagram", widget: "string", required: false, hint: "Full link, e.g. https://instagram.com/yourbusiness" }
       - { label: "Facebook", name: "facebook", widget: "string", required: false, hint: "Full link" }
+      - { label: "TikTok", name: "tiktok", widget: "string", required: false, hint: "Full link, e.g. https://www.tiktok.com/@yourbusiness" }
+      - { label: "YouTube", name: "youtube", widget: "string", required: false, hint: "Full link" }
+      - { label: "X (Twitter)", name: "x", widget: "string", required: false, hint: "Full link, e.g. https://x.com/yourbusiness" }
+      - { label: "LinkedIn", name: "linkedin", widget: "string", required: false, hint: "Full link" }
+      - { label: "Yelp", name: "yelp", widget: "string", required: false, hint: "Full link to the business's Yelp page" }
       - label: "Opening hours"
         name: "opening_hours"
         widget: "list"

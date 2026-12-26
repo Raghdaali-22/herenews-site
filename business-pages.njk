@@ -33,6 +33,7 @@ eleventyComputed:
     {%- if bd.price_level %}<span class="chip-sm">{{ bd.price_level | priceLabel }}</span>{% endif %}
     {%- for c in chips %}<span class="chip-sm">{{ c | escape }}</span>{% endfor %}
   </p>
+  {% include "social-icons.njk" %}
 
   <div class="btn-row business-actions">
     {%- if bd.phone %}<a class="btn primary" href="{{ bd.phone | telHref }}" data-track-kind="call">Call {{ bd.phone | escape }}</a>{% endif %}
@@ -72,9 +73,12 @@ eleventyComputed:
   <div class="business-details">
     {% if bd.address %}<div><h2 class="small-heading">Address</h2><p>{{ bd.address | escape }}</p></div>{% endif %}
     {% if bd.service_area %}<div><h2 class="small-heading">Area served</h2><p>{{ bd.service_area | escape }}</p></div>{% endif %}
+    {% set langs = bd.languages | asList %}
+    {% if langs.length %}<div><h2 class="small-heading">Languages spoken</h2><p>{{ langs | join(', ') }}</p></div>{% endif %}
+  </div>
     {% set rows = bd.opening_hours | asList %}
     {% set note = bd.hours | lines %}
-    {% if rows.length or note.length %}<div><h2 class="small-heading">Hours</h2>
+    {% if rows.length or note.length %}<section class="business-hours"><h2 class="small-heading">Hours</h2>
       {%- if rows.length %}
       <table class="hours-table" data-hours>
         {%- for day in ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'] %}
@@ -85,15 +89,7 @@ eleventyComputed:
       </table>
       {%- endif %}
       {% for h in note %}<p class="small">{{ h | escape }}</p>{% endfor %}
-    </div>{% endif %}
-    {% set langs = bd.languages | asList %}
-    {% if langs.length %}<div><h2 class="small-heading">Languages spoken</h2><p>{{ langs | join(', ') }}</p></div>{% endif %}
-    {% if bd.instagram or bd.facebook %}<div><h2 class="small-heading">Follow</h2><p>
-      {%- if bd.instagram %}<a href="{{ bd.instagram | escape }}" target="_blank" rel="noopener" data-track-kind="instagram">Instagram</a>{% endif %}
-      {%- if bd.instagram and bd.facebook %} · {% endif %}
-      {%- if bd.facebook %}<a href="{{ bd.facebook | escape }}" target="_blank" rel="noopener" data-track-kind="facebook">Facebook</a>{% endif %}
-    </p></div>{% endif %}
-  </div>
+    </section>{% endif %}
 
   {% if biz.templateContent | trim %}
   <div class="publication-body">{{ biz.templateContent | safe }}</div>
@@ -103,7 +99,7 @@ eleventyComputed:
   <p class="small directory-note">{{ bd.title | escape }} is a Here News partner and supports our local journalism. Partners don't influence our reporting.</p>
   {% endif %}
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":{{ bd.title | json | safe }},"url":{{ canonical | json | safe }}{% if bd.description %},"description":{{ bd.description | json | safe }}{% endif %}{% if bd.address %},"address":{{ bd.address | json | safe }}{% endif %}{% if bd.phone %},"telephone":{{ bd.phone | json | safe }}{% endif %}{% if bd.image or bd.logo %},"image":{{ ((bd.image or bd.logo) | absoluteUrl(site.url)) | json | safe }}{% endif %}{% set same = [bd.website, bd.instagram, bd.facebook] | select | list %}{% if same.length %},"sameAs":{{ same | json | safe }}{% endif %}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":{{ bd.title | json | safe }},"url":{{ canonical | json | safe }}{% if bd.description %},"description":{{ bd.description | json | safe }}{% endif %}{% if bd.address %},"address":{{ bd.address | json | safe }}{% endif %}{% if bd.phone %},"telephone":{{ bd.phone | json | safe }}{% endif %}{% if bd.image or bd.logo %},"image":{{ ((bd.image or bd.logo) | absoluteUrl(site.url)) | json | safe }}{% endif %}{% set same = [bd.website, bd.instagram, bd.facebook, bd.tiktok, bd.youtube, bd.x, bd.linkedin, bd.yelp] | select | list %}{% if same.length %},"sameAs":{{ same | json | safe }}{% endif %}}</script>
 </article>
 
 <script src="/assets/dirsearch-core.js"></script>
