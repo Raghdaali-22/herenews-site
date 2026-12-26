@@ -1,0 +1,147 @@
+---
+layout: layout.njk
+title: Business portal
+description: "Here News partners: sign in to update your business listing."
+permalink: /portal/index.html
+noindex: true
+---
+<article class="publication-article portal-page" id="portal" data-portal>
+  <h1>Business portal</h1>
+  <p class="lede">For businesses listed on Here News: sign in with your email to update your hours, description, photos and menu.</p>
+
+  <div data-view="loading"><p>Loading…</p></div>
+
+  <div data-view="soon" hidden>
+    <p>The business portal is opening soon. In the meantime, send changes to your listing to Here News and we'll update it for you.</p>
+  </div>
+
+  <form data-view="email" class="portal-card" hidden>
+    <label for="portal-email">Your business email</label>
+    <input id="portal-email" type="email" name="email" autocomplete="email" required placeholder="you@yourbusiness.com">
+    <button class="btn primary" type="submit">Email me a sign-in code</button>
+    <p class="small">Use the email address Here News has on file for your business. No password needed.</p>
+  </form>
+
+  <form data-view="code" class="portal-card" hidden>
+    <p>We sent a 6-digit code to <strong data-email></strong>. It works for 15 minutes.</p>
+    <label for="portal-code">Sign-in code</label>
+    <input id="portal-code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
+    <button class="btn primary" type="submit">Sign in</button>
+    <button class="btn" type="button" data-action="restart">Use a different email</button>
+  </form>
+
+  <div data-view="none" hidden>
+    <p>You're signed in as <strong data-email></strong>, but no business is linked to this email yet, or your listing isn't on a paid plan.</p>
+    <p data-contact></p>
+    <button class="btn" type="button" data-action="logout">Sign out</button>
+  </div>
+
+  <div data-view="pick" hidden>
+    <p>Signed in as <strong data-email></strong>. Choose a business to edit:</p>
+    <ul class="portal-pick" data-pick></ul>
+    <button class="btn" type="button" data-action="logout">Sign out</button>
+  </div>
+
+  <div data-view="staff" hidden>
+    <p>Signed in as <strong data-email></strong> (Here News staff).</p>
+    <section class="portal-card">
+      <h2>Edit any listing</h2>
+      <select data-staff-edit aria-label="Business to edit"></select>
+      <button class="btn primary" type="button" data-action="staff-edit">Open</button>
+    </section>
+    <section class="portal-card">
+      <h2>Business owners</h2>
+      <p class="small">Give a business owner access to their listing. They sign in with this email and can only see and change that listing. Listings marked “Free listing (not paying)” or hidden from the site can't be edited by owners.</p>
+      <form class="portal-row" data-owner-form>
+        <input type="email" name="email" required placeholder="owner@business.com" aria-label="Owner's email">
+        <select name="slug" data-owner-business required aria-label="Business"></select>
+        <button class="btn primary" type="submit">Give access</button>
+      </form>
+      <table class="portal-owners"><thead><tr><th>Email</th><th>Business</th><th></th></tr></thead><tbody data-owners></tbody></table>
+    </section>
+    <button class="btn" type="button" data-action="logout">Sign out</button>
+  </div>
+
+  <form data-view="edit" class="portal-editor" hidden novalidate>
+    <p class="small"><a href="#" data-action="back">← Back</a> · Signed in as <strong data-email></strong> · <a href="#" data-action="logout">Sign out</a></p>
+    <h2 data-biz-title></h2>
+    <p class="small"><a data-biz-link target="_blank" rel="noopener">View your page</a>. Changes appear on the site about two minutes after you save.</p>
+
+    <fieldset>
+      <legend>About</legend>
+      <label>Short description <span class="small">(one or two sentences, shown on your card)</span>
+        <textarea name="description" maxlength="400" rows="3"></textarea></label>
+      <label>More about your business <span class="small">(shown on your page)</span>
+        <textarea name="body" maxlength="6000" rows="7"></textarea></label>
+      <label>What you offer <span class="small">(one per line, e.g. “Free delivery over $30”)</span>
+        <textarea name="highlights" rows="4"></textarea></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Hours</legend>
+      <div data-hours></div>
+      <button class="btn" type="button" data-action="add-hours">Add a row of hours</button>
+      <p class="small">One row per group of days with the same hours. Closing after midnight is fine (e.g. 18:00 to 02:00).</p>
+      <label>Hours note <span class="small">(e.g. “Closed on holidays”)</span>
+        <textarea name="hours" maxlength="600" rows="2"></textarea></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Contact &amp; links</legend>
+      <div class="portal-grid">
+        <label>Phone <input name="phone" maxlength="40" autocomplete="tel"></label>
+        <label>Address <input name="address" maxlength="200"></label>
+        <label>Website <input name="website" type="url" placeholder="https://"></label>
+        <label>Booking or ordering link <input name="booking_url" type="url" placeholder="https://"></label>
+        <label>Instagram <input name="instagram" type="url" placeholder="https://instagram.com/…"></label>
+        <label>Facebook <input name="facebook" type="url" placeholder="https://facebook.com/…"></label>
+        <label>TikTok <input name="tiktok" type="url" placeholder="https://www.tiktok.com/@…"></label>
+        <label>YouTube <input name="youtube" type="url" placeholder="https://youtube.com/…"></label>
+        <label>X (Twitter) <input name="x" type="url" placeholder="https://x.com/…"></label>
+        <label>LinkedIn <input name="linkedin" type="url" placeholder="https://linkedin.com/company/…"></label>
+        <label>Yelp <input name="yelp" type="url" placeholder="https://www.yelp.com/biz/…"></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Logo &amp; photos</legend>
+      <div class="portal-uploads">
+        <div class="portal-upload" data-single="logo">
+          <p><strong>Logo</strong></p>
+          <div class="portal-thumb" data-thumb></div>
+          <label class="btn">Upload logo<input type="file" accept="image/jpeg,image/png,image/webp" hidden></label>
+          <button class="btn" type="button" data-remove>Remove</button>
+        </div>
+        <div class="portal-upload" data-single="image">
+          <p><strong>Cover photo</strong></p>
+          <div class="portal-thumb" data-thumb></div>
+          <label class="btn">Upload cover photo<input type="file" accept="image/jpeg,image/png,image/webp" hidden></label>
+          <button class="btn" type="button" data-remove>Remove</button>
+        </div>
+      </div>
+      <p><strong>Photo gallery</strong> <span class="small">(up to 12)</span></p>
+      <div class="portal-gallery" data-gallery></div>
+      <label class="btn">Add photos<input type="file" accept="image/jpeg,image/png,image/webp" multiple hidden data-gallery-input></label>
+      <p class="small">Only upload photos you took or have permission to use.</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Menu</legend>
+      <p class="small">Type your menu, upload photos or PDFs of your printed menu, or both. Text in uploaded menus is read automatically so people can find your dishes when they search, in English or Arabic.</p>
+      <p><strong>Menu photos or PDFs</strong></p>
+      <div class="portal-menu-files" data-menu-files></div>
+      <label class="btn">Upload menu<input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" multiple hidden data-menu-input></label>
+      <p><strong>Typed menu</strong></p>
+      <div data-menu></div>
+      <button class="btn" type="button" data-action="add-section">Add a menu section</button>
+    </fieldset>
+
+    <div class="portal-savebar">
+      <span class="portal-status" data-status role="status" aria-live="polite"></span>
+      <button class="btn primary" type="submit" data-save>Save changes</button>
+    </div>
+  </form>
+
+  <p class="portal-error" data-error role="alert" hidden></p>
+</article>
+<script src="/assets/portal.js" defer></script>

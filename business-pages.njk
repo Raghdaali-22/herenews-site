@@ -39,7 +39,9 @@ eleventyComputed:
     {%- if bd.phone %}<a class="btn primary" href="{{ bd.phone | telHref }}" data-track-kind="call">Call {{ bd.phone | escape }}</a>{% endif %}
     {%- if bd.address %}<a class="btn" href="{{ bd.title | mapsUrl(bd.address) }}" target="_blank" rel="noopener" data-track-kind="directions">Directions</a>{% endif %}
     {%- if bd.website %}<a class="btn" href="{{ bd.website | escape }}" target="_blank" rel="noopener" data-track-kind="website">Website</a>{% endif %}
-    {%- if bd.menu_url %}<a class="btn" href="{{ bd.menu_url | escape }}" target="_blank" rel="noopener" data-track-kind="menu">Menu</a>{% endif %}
+    {%- set menuSecs = bd.menu | asList %}{% set menuFiles = bd.menu_files | asList %}
+    {%- if menuSecs.length or menuFiles.length %}<a class="btn" href="#menu" data-track-kind="menu">Menu</a>
+    {%- elif bd.menu_url %}<a class="btn" href="{{ bd.menu_url | escape }}" target="_blank" rel="noopener" data-track-kind="menu">Menu</a>{% endif %}
     {%- if bd.booking_url %}<a class="btn" href="{{ bd.booking_url | escape }}" target="_blank" rel="noopener" data-track-kind="booking">Book / Order</a>{% endif %}
   </div>
 
@@ -67,6 +69,43 @@ eleventyComputed:
   <section class="business-highlights" aria-label="What they offer">
     <h2 class="small-heading">What they offer</h2>
     <ul>{% for h in offers %}<li>{{ h | escape }}</li>{% endfor %}</ul>
+  </section>
+  {% endif %}
+
+  {% if menuSecs.length or menuFiles.length %}
+  <section class="business-menu" id="menu" aria-label="Menu">
+    <h2 class="small-heading">Menu</h2>
+    {%- for sec in menuSecs %}
+    <div class="menu-section">
+      {% if sec.section %}<h3>{{ sec.section | escape }}</h3>{% endif %}
+      <ul class="menu-items">
+        {%- for it in sec.items | asList %}
+        <li><span class="menu-item-name">{{ it.name | escape }}</span>{% if it.price %}<span class="menu-item-price">{{ it.price | escape }}</span>{% endif %}{% if it.description %}<span class="menu-item-desc">{{ it.description | escape }}</span>{% endif %}</li>
+        {%- endfor %}
+      </ul>
+    </div>
+    {%- endfor %}
+    {%- if menuFiles.length %}
+    <div class="menu-files">
+      {%- for f in menuFiles %}
+      {%- if f | lower | replace(".pdf", "") != f | lower %}
+      <a class="btn" href="{{ f | escape }}" target="_blank" rel="noopener" data-track-kind="menu">View menu (PDF){% if menuFiles.length > 1 %} {{ loop.index }}{% endif %}</a>
+      {%- else %}
+      <a class="menu-file-thumb" href="{{ f | escape }}" target="_blank" rel="noopener" data-track-kind="menu"><img src="{{ f | escape }}" alt="Menu page {{ loop.index }}" loading="lazy"></a>
+      {%- endif %}
+      {%- endfor %}
+    </div>
+    {%- endif %}
+  </section>
+  {% endif %}
+
+  {% set photos = bd.gallery | asList %}
+  {% if photos.length %}
+  <section class="business-gallery" aria-label="Photos">
+    <h2 class="small-heading">Photos</h2>
+    <div class="gallery-grid">
+      {%- for ph in photos %}<a href="{{ ph | escape }}" target="_blank" rel="noopener"><img src="{{ ph | escape }}" alt="{{ bd.title | escape }} photo {{ loop.index }}" loading="lazy"></a>{% endfor %}
+    </div>
   </section>
   {% endif %}
 

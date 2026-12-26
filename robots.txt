@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
+Disallow: /portal/
 
 Sitemap: https://herenews.net/sitemap.xml
 Sitemap: https://herenews.net/news-sitemap.xml

@@ -1,0 +1,21 @@
+# Here News business portal (Cloudflare Worker).
+# Deployed by .github/workflows/portal-worker.yml; secrets are set there.
+name = "herenews-portal"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+REPO = "Raghdaali-22/herenews-site"
+BRANCH = "main"
+ALLOWED_ORIGINS = "https://herenews.net,https://www.herenews.net"
+MAIL_FROM = "Here News <portal@herenews.net>"
+
+# Sign-ins, sessions and the list of which email owns which business.
+# The deploy workflow fills in the id (it creates the namespace the first time).
+[[kv_namespaces]]
+binding = "PORTAL"
+id = "PORTAL_KV_ID"
+
+[observability]
+enabled = true

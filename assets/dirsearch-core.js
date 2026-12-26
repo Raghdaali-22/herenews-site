@@ -251,7 +251,7 @@
   }
 
   // ---------- business index ----------
-  var WEIGHTS = { name: 6, tags: 4, labels: 4, description: 2.5, location: 2, offer: 1.5, body: 1 };
+  var WEIGHTS = { name: 6, tags: 4, labels: 4, description: 2.5, menu: 2.5, location: 2, offer: 1.5, body: 1 };
 
   /* b: one business from /data/directory.json */
   function indexBusiness(b, concepts) {
@@ -263,6 +263,7 @@
       description: tokens([b.description, b.description_ar].join(' ')),
       location: tokens([b.location, b.address].join(' ')),
       offer: tokens(b.offer && b.offer.title),
+      menu: tokens([b.menu, b.menu_ar].join(' ')),
       body: tokens(b.text)
     };
     // Which concepts this business has: tagged with it, or any of its words appear.

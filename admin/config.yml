@@ -414,6 +414,39 @@ collections:
           - { label: "Closes", name: "close", widget: "datetime", date_format: false, time_format: "HH:mm", format: "HH:mm", picker_utc: false }
       - { label: "Hours note (optional)", name: "hours", widget: "text", required: false, hint: "Anything the hours above can't say, e.g. “Closed on holidays” or “Kitchen closes 30 minutes early”." }
 
+      # ---- Menu & photos (businesses can also edit these in the business portal) ----
+      - label: "Menu"
+        name: "menu"
+        widget: "list"
+        required: false
+        summary: "{{fields.section}}"
+        hint: "Typed menu, shown on the business page and found by the search (in English and Arabic)."
+        fields:
+          - { label: "Section", name: "section", widget: "string", required: false, hint: "e.g. Starters, Mains, Drinks. Can be empty." }
+          - label: "Items"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.name}} {{fields.price}}"
+            fields:
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Price", name: "price", widget: "string", required: false, hint: "e.g. $12.99" }
+              - { label: "Description", name: "description", widget: "string", required: false }
+      - label: "Menu photos or PDFs"
+        name: "menu_files"
+        widget: "list"
+        required: false
+        field: { label: "File", name: "file", widget: "file" }
+        hint: "Scans or photos of the printed menu. When a business uploads one in the business portal, its text is read automatically for search."
+      - label: "Photo gallery"
+        name: "gallery"
+        widget: "list"
+        required: false
+        field: { label: "Photo", name: "photo", widget: "image" }
+        hint: "Up to 12 photos, shown on the business page."
+      # Filled in automatically by the business portal, for search only.
+      - { label: "Menu text read from uploads", name: "menu_scans", widget: "hidden", required: false }
+      - { label: "Arabic menu words", name: "menu_ar", widget: "hidden", required: false }
+
       # ---- Reader offer ----
       - label: "Here News reader offer"
         name: "offer"
@@ -1047,6 +1080,13 @@ collections:
           - { label: "Show donations on the site", name: "enabled", widget: "boolean", default: false, required: false, hint: "Off: no Donate button or Support buttons anywhere. Turn on once donation plans are set up in Thigmo." }
           - { label: "Floating button text", name: "button_text", widget: "string", default: "Donate Now", required: false }
           - { label: "Thigmo business ID", name: "business_id", widget: "string", hint: "From the Thigmo embed code (data-business-id). Only change this if the Thigmo account changes." }
+      - name: "portal"
+        label: "Business portal"
+        file: "content/settings/portal.json"
+        description: "The page at herenews.net/portal/ where paying businesses sign in with their email and update their own listing (hours, description, photos, menu). Who can sign in is managed on that page by Here News staff."
+        fields:
+          - { label: "Portal server address", name: "api_url", widget: "string", required: false, pattern: ["^(https://.*)?$", "Start with https://"], hint: "The address of the portal's Cloudflare Worker, e.g. https://herenews-portal.example.workers.dev. Leave empty to show “coming soon” on the portal page." }
+          - { label: "Contact for businesses", name: "contact_email", widget: "string", required: false, hint: "Shown on the portal page for businesses that need help or want to upgrade. Leave empty to link to the Advertise page instead." }
       - name: "categories"
         label: "Categories"
         file: "content/settings/categories.json"
