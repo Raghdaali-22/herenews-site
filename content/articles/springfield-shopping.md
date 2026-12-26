@@ -1,7 +1,7 @@
 ---
 title: "Black Friday in Springfield:  tips before you hit the stores"
 subtitle: How to shop Black Friday in Springfield without losing your parking
-  spot — or your patience
+  spot, or your patience
 slug: springfield-shopping
 date: 2026-11-27T02:53:00.000-05:00
 language: bilingual
@@ -14,13 +14,13 @@ image: /assets/uploads/springfield-mall-entrance.jpg
 image_size: medium
 ads: true
 ---
-**SPRINGFIELD, Va. —** After a Thanksgiving of heavy rain and gusty wind, Springfield wakes Friday to a dry, breezy Black Friday.
+**SPRINGFIELD, Va.: ** After a Thanksgiving of heavy rain and gusty wind, Springfield wakes Friday to a dry, breezy Black Friday.
 
 AccuWeather calls for mostly cloudy skies and a high of 51 degrees, with a steady breeze and gusts near 18 mph. The overnight low is expected to be 43. At 2:40 a.m., the temperature was 53 degrees with a RealFeel of 48, a south wind at 6 mph and gusts to 18 mph. The chance of rain slides from about 20% in the morning to 7% by early afternoon.
 
 The sun rose at 7:04 a.m. and sets at 4:49 p.m.
 
-Forecasters said the improving conditions should make for dry post-holiday travel through the weekend — a welcome turn after Thursday's storm, which knocked out power and disrupted holiday travel across the region.
+Forecasters said the improving conditions should make for dry post-holiday travel through the weekend, a welcome turn after Thursday's storm, which knocked out power and disrupted holiday travel across the region.
 
 ### Doors open at 9
 
@@ -32,7 +32,7 @@ Shoppers who want to give while they shop have a second option: Sheehy Auto Stor
 
 ### Getting there
 
-Two on-site garages serve the center — one near Macy's, reached from Frontier Road, and one near Firestone Complete Auto Care, reached from Loisdale Road. Electric vehicle charging is available near Macy's on the garage's first level, near Target and near LA Fitness.
+Two on-site garages serve the center: one near Macy's, reached from Frontier Road, and one near Firestone Complete Auto Care, reached from Loisdale Road. Electric vehicle charging is available near Macy's on the garage's first level, near Target and near LA Fitness.
 
 Valet service operates near Yard House Friday through Sunday, though hours vary. Overnight and commuter parking are not permitted.
 
@@ -54,7 +54,7 @@ For transit riders, the Franconia-Springfield Metro station on the Blue Line is 
    Cold-morning idling with the keys in the ignition is an invitation for theft.
 * **Shop local first if you can.**
 
-   Small businesses around Springfield and the mall's independently owned kiosks and restaurants see less of the Black Friday crush — and the traffic.
+   Small businesses around Springfield and the mall's independently owned kiosks and restaurants see less of the Black Friday crush, and the traffic.
 * **Secure deliveries.**
 
    If you're shopping online instead, porch piracy spikes this time of year; use tracking alerts or a pickup point.
@@ -85,4 +85,4 @@ For transit riders, the Franconia-Springfield Metro station on the Blue Line is 
 
 ### The weekend ahead
 
-Saturday brings partly sunny skies, a high of 59 and a low of 34, with a 3% chance of rain — the best outdoor window of the weekend. Sunday is partly sunny at 57 with scattered showers and a breeze early, then a better chance of rain returns Saturday, Dec. 5.
+Saturday brings partly sunny skies, a high of 59 and a low of 34, with a 3% chance of rain, the best outdoor window of the weekend. Sunday is partly sunny at 57 with scattered showers and a breeze early, then a better chance of rain returns Saturday, Dec. 5.

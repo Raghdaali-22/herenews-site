@@ -1,12 +1,12 @@
 ---
-title: "Owens Corning Basement Finishing System — Virginia"
+title: "Owens Corning Basement Finishing System | Virginia"
 slug: "owens-corning-basement-finishing-system"
 tier: "listing"
 billing: "complimentary"
 active: true
 business_type: "Home Services"
-description: "Basement finishing specialists installing the Owens Corning Basement Finishing System across Northern Virginia — insulated, mold-resistant, maintenance-free walls, finished in about three weeks."
-name_ar: "أوينز كورنينغ — تشطيب الأقبية"
+description: "Basement finishing specialists installing the Owens Corning Basement Finishing System across Northern Virginia: insulated, mold-resistant, maintenance-free walls, finished in about three weeks."
+name_ar: "أوينز كورنينغ | تشطيب الأقبية"
 amenities: ["Free estimates","Financing available","Licensed & insured"]
 highlights: ["Thermal & acoustic insulation","Mold & mildew resistant walls","Class A fire rating","Limited lifetime warranty","Fully licensed & insured","BBB A+ rating"]
 price_level: "3"

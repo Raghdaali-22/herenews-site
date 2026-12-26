@@ -17,7 +17,7 @@ ads: true
 
 
 
-SPRINGFIELD, Va. — A brief round of rain showers will cross the Springfield area Thursday before a blustery cool-down ushers in a week of dry, mostly sunny weather, forecasters said.
+SPRINGFIELD, Va.: A brief round of rain showers will cross the Springfield area Thursday before a blustery cool-down ushers in a week of dry, mostly sunny weather, forecasters said.
 
 
 
@@ -33,7 +33,7 @@ Friday will be noticeably colder and breezier. A slight chance of morning shower
 
 
 
-Sunshine returns for the weekend and holds through most of next week. Forecast highs sit near 50 on Saturday, 52 on Sunday and Monday, 54 on Tuesday and 58 on Wednesday, with overnight lows falling into the low-to-mid 30s — cold enough for frost in the outlying Fairfax County suburbs.
+Sunshine returns for the weekend and holds through most of next week. Forecast highs sit near 50 on Saturday, 52 on Sunday and Monday, 54 on Tuesday and 58 on Wednesday, with overnight lows falling into the low-to-mid 30s, cold enough for frost in the outlying Fairfax County suburbs.
 
 
 
@@ -41,7 +41,7 @@ No severe weather watches or warnings were in effect for the area early Thursday
 
 
 
-The quiet pattern comes with autumn in full swing: the normal high for Nov. 12 in the Springfield area is 59 degrees and the normal low is 43, according to climate records. The date's records — 77 degrees in 1912 and 24 degrees in 1926 — were in no danger, forecasters' numbers suggest.
+The quiet pattern comes with autumn in full swing: the normal high for Nov. 12 in the Springfield area is 59 degrees and the normal low is 43, according to climate records. The date's records, 77 degrees in 1912 and 24 degrees in 1926, were in no danger, forecasters' numbers suggest.
 
 
 

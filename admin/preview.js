@@ -96,7 +96,7 @@
       case 'quote':
         return b.text ? h('figure', { key: i, className: 'block-quote' },
           h('blockquote', null, h('p', { dir: 'auto' }, b.text)),
-          b.attribution ? h('figcaption', { dir: 'auto' }, '\u2014 ' + b.attribution) : null) : null;
+          b.attribution ? h('figcaption', { dir: 'auto' }, b.attribution) : null) : null;
       case 'divider':
         return h('hr', { key: i, className: 'block-divider divider-' + (b.style || 'line') });
       case 'video': {

@@ -12,7 +12,7 @@ image: /assets/uploads/springfield-mall.jpg
 image_size: medium
 ads: true
 ---
-**SPRINGFIELD, Va. —** Springfield's Thanksgiving will be wet, windy and loud.
+**SPRINGFIELD, Va., ** Springfield's Thanksgiving will be wet, windy and loud.
 
 Heavy rain, the threat of a thunderstorm and wind strong enough to bring down trees are forecast across Fairfax County on Thursday, with AccuWeather warning of flooded streets and scattered power outages as the region settles in for the holiday. The high was expected to reach 55 degrees, with an overnight low of 48.
 
@@ -24,11 +24,11 @@ Daylight is short: the sun rose at 7:03 a.m. and sets at 4:49 p.m., a span of 9 
 
 ### The mall is closed; Friday comes early
 
-Springfield Town Center, the county's largest shopping destination and the anchor of the Springfield Mall area, is closed for the holiday, according to its hours page. It reopens at 9 a.m. Friday — three hours ahead of its normal 10 a.m. start — for the traditional post-Thanksgiving rush.
+Springfield Town Center, the county's largest shopping destination and the anchor of the Springfield Mall area, is closed for the holiday, according to its hours page. It reopens at 9 a.m. Friday, three hours ahead of its normal 10 a.m. start, for the traditional post-Thanksgiving rush.
 
 Regular hours resume Saturday, 10 a.m. to 9 p.m., and Sunday, 11 a.m. to 7 p.m. Individual store and restaurant hours vary, and shoppers heading out Friday should confirm with a specific retailer before making the trip.
 
-For those who take the train, the Franconia-Springfield Metro station on the Blue Line is the nearest rail link; walkers can reach the mall entrance by Dick's Sporting Goods in about 15 minutes. Drivers have two on-site garages — one near Macy's, reached from Frontier Road, and one near Firestone Complete Auto Care, reached from Loisdale Road — plus EV charging at several locations around the property. Valet service near Yard House operates Friday through Sunday.
+For those who take the train, the Franconia-Springfield Metro station on the Blue Line is the nearest rail link; walkers can reach the mall entrance by Dick's Sporting Goods in about 15 minutes. Drivers have two on-site garages (one near Macy's, reached from Frontier Road, and one near Firestone Complete Auto Care, reached from Loisdale Road) plus EV charging at several locations around the property. Valet service near Yard House operates Friday through Sunday.
 
 ### Advice for residents
 
@@ -67,13 +67,13 @@ The holiday's marquee events in Springfield are mostly indoors and mostly Friday
 
 ### Relief is on the way
 
-Friday turns mostly cloudy and breezy with a high of 51 and a low of 42, and only a 25% chance of rain, according to AccuWeather. Saturday looks like the weekend's best window: partly sunny, not as cool, 59 degrees and a low of 34 — good weather for yard cleanup, outdoor decorating or a walk. Sunday is pleasant at 60 with evening showers possible.
+Friday turns mostly cloudy and breezy with a high of 51 and a low of 42, and only a 25% chance of rain, according to AccuWeather. Saturday looks like the weekend's best window: partly sunny, not as cool, 59 degrees and a low of 34, good weather for yard cleanup, outdoor decorating or a walk. Sunday is pleasant at 60 with evening showers possible.
 
 ### Weather at a glance
 
 ### Also in Springfield
 
-**Toy drive underway.** Sheehy Auto Stores is collecting new, unwrapped toys through Dec. 11 at three Springfield-area dealerships — the Ford and Subaru stores on Loisdale Road and the Volkswagen store on Backlick Road — during regular business hours. The toys go to local children, including teenagers, through community partners.
+**Toy drive underway.** Sheehy Auto Stores is collecting new, unwrapped toys through Dec. 11 at three Springfield-area dealerships, the Ford and Subaru stores on Loisdale Road and the Volkswagen store on Backlick Road, during regular business hours. The toys go to local children, including teenagers, through community partners.
 
 **A state honor for West Springfield.** Spartans senior Anna Dierks was named the 2026 MaxPreps Virginia High School Volleyball Player of the Year after leading West Springfield to a 33-0 season and the Class 6 state championship. The setter had 34 assists in the title match and is eligible for December's All-America selections.
 

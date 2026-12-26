@@ -1,12 +1,12 @@
 ---
-title: "TruGreen Lawn Care — Lorton"
+title: "TruGreen Lawn Care | Lorton"
 slug: "trugreen-lawn-care"
 tier: "listing"
 billing: "complimentary"
 active: true
 business_type: "Home Services"
-description: "Nationwide lawn care company with a Lorton branch — fertilization, weed control and a custom lawn plan built on a free lawn assessment."
-name_ar: "تروغرين — العناية بالعشب"
+description: "Nationwide lawn care company with a Lorton branch, fertilization, weed control and a custom lawn plan built on a free lawn assessment."
+name_ar: "تروغرين | العناية بالعشب"
 highlights: ["Free lawn assessment","TruGreen Guarantee","Fertilization","Pre-emergent & seasonal weed control","Certified specialists","Custom annual plan"]
 price_level: "2"
 tags: ["lawn care","lawn service","fertilizer","weed control","pre-emergent weed control","aeration","overseeding","lawn treatment","grass","TruGreen","Lorton","Northern Virginia","تسميد","معالجة الأعشاب الضارة","صيانة الحدائق"]

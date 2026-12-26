@@ -21,7 +21,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/assets/styles.css">
   <script src="/assets/ads.js" defer></script>
   <script src="/assets/smart.js" defer></script><script src="/assets/local.js" defer></script><script src="/assets/track.js" defer></script><script src="/assets/donate.js" defer></script><script src="/assets/finder.js" defer></script>
-  <title>{% if fullTitle %}{{ fullTitle | escape }}{% else %}{{ title | default("Publications") | escape }} — Here News{% endif %}</title>
+  <title>{% if fullTitle %}{{ fullTitle | escape }}{% else %}{{ title | default("Publications") | escape }} | Here News{% endif %}</title>
   {%- set metaDescription = description | default('Independent reporting, documentaries and audio from Here News.') %}
   {%- set canonical = page.url | absoluteUrl(site.url) %}
   {%- set shareImage = (ogImage or '/favicon.png') | absoluteUrl(site.url) %}

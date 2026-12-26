@@ -14,7 +14,7 @@ ads: true
 ---
 
 
-SPRINGFIELD, Va. — Sunshine and light wind made Tuesday afternoon the best stretch of the day in Springfield, with the temperature at 58 degrees shortly after 1 p.m. and a forecast high near 60, according to AccuWeather.
+SPRINGFIELD, Va.: Sunshine and light wind made Tuesday afternoon the best stretch of the day in Springfield, with the temperature at 58 degrees shortly after 1 p.m. and a forecast high near 60, according to AccuWeather.
 
 The weather service described it as "a nice afternoon for outdoor activities," with no chance of rain at any hour through the evening. Winds were blowing from the west at about 2 mph, with gusts to 4 mph.
 
@@ -45,4 +45,4 @@ Air quality was rated fair, generally acceptable for most people though sensitiv
    Outdoor pollen counts are low, but the high dust and dander reading means indoor triggers are the likelier culprit for sniffles.
 * **Skip the umbrella.**
 
-   Rain chances stay at or near zero through Saturday, so no need to carry one — but Sunday's 30% afternoon rain chance is worth checking again later in the week.
+   Rain chances stay at or near zero through Saturday, so no need to carry one, but Sunday's 30% afternoon rain chance is worth checking again later in the week.

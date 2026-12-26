@@ -24,6 +24,7 @@ import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
 import { createRequire } from "node:module";
+import { replaceDashes } from "./dashes.mjs";
 
 const require = createRequire(import.meta.url);
 const matter = require("gray-matter");
@@ -510,7 +511,17 @@ const ORDER = ["title", "slug", "tier", "billing", "active", "business_type", "d
   "location", "service_area", "phone", "website", "menu_url", "booking_url", "instagram", "facebook",
   "opening_hours", "hours", "offer", "partner_since"];
 
+// The site doesn't use em dashes: names get " | ", text gets commas/colons.
+const NO_DASH = new Set(["slug", "logo", "image", "website", "menu_url", "booking_url", "instagram", "facebook"]);
+function undash(value, key, top) {
+  if (typeof value === "string") return NO_DASH.has(key) ? value : replaceDashes(value, top && (key === "title" || key === "name_ar") ? "name" : "prose");
+  if (Array.isArray(value)) return value.map(v => undash(v, key, false));
+  if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, undash(v, k, false)]));
+  return value;
+}
+
 function frontMatter(data) {
+  data = Object.fromEntries(Object.entries(data).map(([k, v]) => [k, undash(v, k, true)]));
   const keys = ORDER.filter(k => data[k] !== undefined && data[k] !== "").concat(Object.keys(data).filter(k => !ORDER.includes(k) && k !== "body"));
   // JSON is valid YAML, so every value is written as JSON.
   return "---\n" + keys.map(k => `${k}: ${JSON.stringify(data[k])}`).join("\n") + "\n---\n" + (data.body ? data.body.trim() + "\n" : "");

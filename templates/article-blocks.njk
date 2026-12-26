@@ -34,7 +34,7 @@
 {%- elif block.type == 'quote' and block.text %}
 <figure class="block-quote">
   <blockquote><p>{{ block.text | escape }}</p></blockquote>
-  {%- if block.attribution %}<figcaption>— {{ block.attribution | escape }}</figcaption>{% endif %}
+  {%- if block.attribution %}<figcaption>{{ block.attribution | escape }}</figcaption>{% endif %}
 </figure>
 {%- elif block.type == 'divider' %}
 <hr class="block-divider divider-{{ block.style | default('line') }}">

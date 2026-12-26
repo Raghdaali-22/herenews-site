@@ -1,14 +1,14 @@
 ---
 title: "Santa photos in Springfield: Saturday morning is the sweet spot"
 subtitle: " Dry, 70-degree weather and a fresh 10 a.m. opening make Saturday the
-  better half of the weekend — but Sunday's sensory-friendly session may be
+  better half of the weekend, but Sunday's sensory-friendly session may be
   worth the rain"
 slug: springfield-santaphoto
 date: 2026-12-05T04:04:00.000-05:00
 language: en
 description: Springfield Town Center's Santa set in Grand Court is open 10 a.m.
   to 9 p.m. Saturday, when AccuWeather forecasts partly sunny skies, a high near
-  70 and no rain — the best window for a family photo before Sunday turns
+  70 and no rain, the best window for a family photo before Sunday turns
   cloudy, cooler and wet. Families with sensory-sensitive children should
   consider Sunday's 9 to 10:30 a.m. session instead. A reservation costs $19.99,
   packages start at $44.99, and visits run through Dec. 24.
@@ -19,7 +19,7 @@ image: /assets/uploads/santa-20261122-150559-20261205-041309.jpg
 image_size: full
 ads: true
 ---
-**SPRINGFIELD, Va. —** Families who want a photo with Santa at Springfield Town Center this weekend should aim for Saturday morning, when the forecast is dry and mild and the photo set in Grand Court is fresh off its overnight reset.
+**SPRINGFIELD, Va., ** Families who want a photo with Santa at Springfield Town Center this weekend should aim for Saturday morning, when the forecast is dry and mild and the photo set in Grand Court is fresh off its overnight reset.
 
 Saturday should be the easiest day of the two to make the trip. AccuWeather calls for partly sunny skies and a high near 70 in Springfield, within five degrees of the 75-degree record set in 2001. Light rain lingering before dawn should be gone by sunrise, and the forecast puts the chance of precipitation at zero from 7 a.m. through late afternoon, with winds of about 3 mph. Sunset is 4:47 p.m.
 
@@ -45,7 +45,7 @@ Pet photos run Mondays only; the remaining dates are Dec. 7 and Dec. 14.
 
 ## If this weekend doesn't work
 
-Visits continue through Dec. 24. Next Saturday, Dec. 12, is forecast sunny with a high of 58, and Santa's hours that day are 10 a.m. to 9 p.m. — a better bet for anyone who would rather trade warmth for smaller crowds.
+Visits continue through Dec. 24. Next Saturday, Dec. 12, is forecast sunny with a high of 58, and Santa's hours that day are 10 a.m. to 9 p.m., a better bet for anyone who would rather trade warmth for smaller crowds.
 
 **If you go**
 

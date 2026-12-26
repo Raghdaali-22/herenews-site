@@ -1,7 +1,7 @@
 ---
 title: "Wet start, then 38 mph gusts: Springfield's Monday commute runs through
   the Mixing Bowl"
-subtitle: Rain ends before 4 a.m., skies clear to 62 — then northwest winds
+subtitle: Rain ends before 4 a.m., skies clear to 62, then northwest winds
   build as lane closures return at noon
 slug: monday-traffic
 date: 2026-11-29T20:41:00.000-05:00
@@ -18,7 +18,7 @@ image: /assets/uploads/soaked-road-20261129-204144.jpg
 image_size: medium
 ads: true
 ---
-SPRINGFIELD, Va. — The first workday commute after Thanksgiving starts on wet pavement in Springfield on Monday, with rain tapering before dawn and gusty winds building through the afternoon along the Interstate 95 corridor.
+SPRINGFIELD, Va.: The first workday commute after Thanksgiving starts on wet pavement in Springfield on Monday, with rain tapering before dawn and gusty winds building through the afternoon along the Interstate 95 corridor.
 
 Rain fell across southern Fairfax County on Sunday night and was forecast to end by about 4 a.m. Monday, according to the National Weather Service, which put the overnight chance of precipitation at 100 percent and possible accumulations of a quarter- to a half-inch. AccuWeather, which recorded rain beginning in Springfield shortly before 9 p.m. Sunday at 55 degrees, said the soaking rain would affect travel "into early Monday" before a dry stretch begins.
 
@@ -38,7 +38,7 @@ Local arterials take the overflow when the interstates bog down. Old Keene Mill 
 
 **Wind in the afternoon**
 
-The bigger hazard Monday is wind. Southwest winds of 11 to 16 mph are forecast to shift northwest and strengthen to 20 to 25 mph in the afternoon, with gusts as high as 38 mph, the weather service said. That timing lands on the evening rush, when high-profile vehicles — box trucks, vans, SUVs — crossing the interchange's flyovers and the I-95 spans over the Occoquan feel it most. Branches and debris on shoulders are likely.
+The bigger hazard Monday is wind. Southwest winds of 11 to 16 mph are forecast to shift northwest and strengthen to 20 to 25 mph in the afternoon, with gusts as high as 38 mph, the weather service said. That timing lands on the evening rush, when high-profile vehicles (box trucks, vans, SUVs) crossing the interchange's flyovers and the I-95 spans over the Occoquan feel it most. Branches and debris on shoulders are likely.
 
 AccuWeather rated air quality Monday as poor, a level deemed unhealthy for sensitive groups; people with heart or lung conditions, older adults and children were advised to limit time outdoors if they notice breathing difficulty or throat irritation.
 

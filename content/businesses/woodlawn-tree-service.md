@@ -5,7 +5,7 @@ tier: "listing"
 billing: "complimentary"
 active: true
 business_type: "Home Services"
-description: "Locally owned tree service serving Alexandria, Arlington and Springfield since 1977 — trimming, pruning, tree and stump removal, disease control and 24-hour storm response."
+description: "Locally owned tree service serving Alexandria, Arlington and Springfield since 1977: trimming, pruning, tree and stump removal, disease control and 24-hour storm response."
 name_ar: "وودلون لخدمات الأشجار"
 amenities: ["Licensed & insured","Free estimates","24/7 emergency service","Delivery"]
 highlights: ["24-hour storm emergency response","Free wood-chip mulch delivery","TCIA member","ISA","Seasonal discounts","HOA and townhouse association rates"]

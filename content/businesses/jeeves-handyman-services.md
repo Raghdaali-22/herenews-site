@@ -5,8 +5,8 @@ tier: "listing"
 billing: "complimentary"
 active: true
 business_type: "Home Services"
-description: "Locally owned handyman and remodeling crew serving DC, Maryland and Northern Virginia since 1997 — plumbing fixes, drywall, tile, painting, bath remodels and the honey-do list."
-name_ar: "جيفز — خدمات الصيانة المنزلية"
+description: "Locally owned handyman and remodeling crew serving DC, Maryland and Northern Virginia since 1997: plumbing fixes, drywall, tile, painting, bath remodels and the honey-do list."
+name_ar: "جيفز | خدمات الصيانة المنزلية"
 amenities: ["Licensed & insured","Free estimates"]
 highlights: ["Licensed, bonded & insured","Free estimates on remodeling","Bathroom remodeling","Plumbing repairs","Drywall & tile repair","Painting","Military, government & young-family discounts","Honey-do list"]
 price_level: "2"

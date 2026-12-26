@@ -6,7 +6,7 @@ billing: "complimentary"
 active: true
 business_type: "Legal & Professional Services"
 description: "Executive office suites in the heart of Tysons: furnished private offices, meeting rooms and virtual office services, opposite Tysons Galleria and a short walk from Greensboro Metro."
-name_ar: "تايسونز أوفيس سويتس — مكاتب تنفيذية للإيجار"
+name_ar: "تايسونز أوفيس سويتس | مكاتب تنفيذية للإيجار"
 amenities: ["Free Wi-Fi"]
 highlights: ["Furnished private offices","Meeting room rentals","Virtual office services","Open workspaces","Wi-Fi","Near Greensboro Metro","Parking"]
 price_level: "2"

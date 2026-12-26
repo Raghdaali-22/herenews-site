@@ -7,8 +7,8 @@ pagination:
   addAllPagesToCollections: false
 permalink: "businesses/{{ biz | pageSlug }}/index.html"
 eleventyComputed:
-  title: "{{ biz.data.title }}"
-  description: "{{ biz.data.description }}"
+  title: "{{ biz.data.title | safe }}"
+  description: "{{ biz.data.description | safe }}"
   ogImage: "{{ biz.data.image or biz.data.logo }}"
 ---
 {%- set bd = biz.data %}

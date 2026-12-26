@@ -1,11 +1,11 @@
 ---
-title: "Elite Pediatric Dentistry & Orthodontics — Lorton"
+title: "Elite Pediatric Dentistry & Orthodontics | Lorton"
 slug: "elite-pediatric-dentistry-lorton"
 tier: "listing"
 billing: "complimentary"
 active: true
 business_type: "Health & Wellness"
-description: "Kid-centered pediatric dentistry and orthodontics in Lorton: checkups, braces and clear aligners, sedation and special-needs dentistry — led by board-certified Dr. April Toyer."
+description: "Kid-centered pediatric dentistry and orthodontics in Lorton: checkups, braces and clear aligners, sedation and special-needs dentistry, led by board-certified Dr. April Toyer."
 name_ar: "إيليت لطب أسنان الأطفال وتقويم الأسنان"
 vibes: ["Family-friendly"]
 amenities: ["Kid-friendly"]
