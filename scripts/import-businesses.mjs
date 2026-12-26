@@ -484,7 +484,7 @@ function convertRow(cells, map, vocab, opts) {
 
   const offer = get("offer");
   if (!blank(offer)) {
-    if (/\d|%|free|off\b|discount|deal|bogo|خصم/i.test(offer)) {
+    if (/\d|%|\bfree\b|\boff\b|discount|\bdeals?\b|\bbogo\b|خصم/i.test(offer)) {
       d.offer = { title: offer };
       if (!blank(get("offer_code"))) d.offer.code = get("offer_code");
     } else {

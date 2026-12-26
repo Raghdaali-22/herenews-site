@@ -24,11 +24,9 @@ eleventyComputed:
         {{ bd.business_type | default('') | escape }}{% if bd.location %} · {{ bd.location | escape }}{% endif %}
       </p>
       <h1>{{ bd.title | escape }}</h1>
-      {% if bd.name_ar %}<p class="business-name-ar business-name-ar-lg" lang="ar" dir="rtl">{{ bd.name_ar | escape }}</p>{% endif %}
     </div>
   </div>
   {% if bd.description %}<p class="article-subtitle">{{ bd.description | escape }}</p>{% endif %}
-  {% if bd.description_ar %}<p class="article-subtitle" lang="ar" dir="rtl">{{ bd.description_ar | escape }}</p>{% endif %}
   {%- set chips = (bd.vibes | asList) | concat(bd.activities | asList) | concat(bd.amenities | asList) %}
   <p class="business-chips business-chips-lg">
     <span class="chip-sm open-badge" data-open-badge hidden></span>
