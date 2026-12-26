@@ -69,9 +69,14 @@ noindex: true
   </div>
 
   <form data-view="edit" class="portal-editor" hidden novalidate>
+    <div class="portal-mode-switch" role="tablist" aria-label="Edit or preview">
+      <button type="button" class="btn" role="tab" data-mode="edit" aria-selected="true">Edit</button>
+      <button type="button" class="btn" role="tab" data-mode="preview" aria-selected="false">Preview</button>
+    </div>
+    <div class="portal-editor-main">
     <p class="small"><a href="#" data-action="back">← Back</a> · Signed in as <strong data-email></strong> · <a href="#" data-action="logout">Sign out</a></p>
     <h2 data-biz-title></h2>
-    <p class="small"><a data-biz-link target="_blank" rel="noopener">View your page</a>. Changes appear on the site about two minutes after you save. Use <strong>Preview</strong> at the bottom to see how your changes will look before saving.</p>
+    <p class="small"><a data-biz-link target="_blank" rel="noopener">View your page</a>. Changes appear on the site about two minutes after you save. The preview shows your changes as you make them.</p>
     <details class="portal-limits">
       <summary>What you can upload, and limits</summary>
       <ul>
@@ -157,26 +162,18 @@ noindex: true
 
     <div class="portal-savebar">
       <span class="portal-status" data-status role="status" aria-live="polite"></span>
-      <button class="btn" type="button" data-action="preview">Preview</button>
       <button class="btn primary" type="submit" data-save>Save changes</button>
     </div>
-  </form>
+    </div>
 
-  <dialog class="portal-preview" data-preview aria-labelledby="portal-preview-title">
-    <div class="portal-preview-bar">
-      <h2 id="portal-preview-title">Preview</h2>
-      <div class="portal-preview-tabs" role="tablist">
-        <button type="button" class="btn" role="tab" data-preview-tab="card" aria-selected="true">In Local Businesses</button>
-        <button type="button" class="btn" role="tab" data-preview-tab="page" aria-selected="false">Your page</button>
-      </div>
-      <button type="button" class="btn" data-action="close-preview">Close</button>
-    </div>
-    <p class="small portal-preview-note" data-preview-note></p>
-    <div class="portal-preview-body">
-      <div data-preview-panel="card"><div class="publication-grid business-grid portal-preview-grid" data-preview-card></div></div>
-      <div data-preview-panel="page" hidden><div data-preview-page></div></div>
-    </div>
-  </dialog>
+    <aside class="portal-live" aria-label="Live preview">
+      <p class="portal-live-title"><strong>Live preview</strong> <span class="small" data-preview-note></span></p>
+      <h3 class="small-heading">In Local Businesses</h3>
+      <div class="publication-grid business-grid portal-preview-grid" data-preview-card></div>
+      <h3 class="small-heading">Your page</h3>
+      <div class="portal-live-page" data-preview-frame><div data-preview-page></div></div>
+    </aside>
+  </form>
 
   <p class="portal-error" data-error role="alert" hidden></p>
 </article>

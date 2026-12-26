@@ -91,7 +91,6 @@
     else if (act === 'logout') { e.preventDefault(); if (dirty && !confirm('You have unsaved changes. Sign out anyway?')) return; call('POST', '/auth/logout').catch(function () {}); signOutLocal(); dirty = false; show('email'); }
     else if (act === 'back') { e.preventDefault(); if (dirty && !confirm('You have unsaved changes. Leave anyway?')) return; dirty = false; home(); }
     else if (act === 'add-hours') { addHoursRow({ days: [], open: '09:00', close: '17:00' }); markDirty(); }
-    else if (act === 'preview') { openPreview(); }
     else if (act === 'add-section') { addSection({ section: '', items: [{}] }); markDirty(); }
   });
 
@@ -218,7 +217,9 @@
     if (!slug) return;
     show('loading');
     call('GET', '/business/' + encodeURIComponent(slug)).then(function (data) {
-      biz = data.business; version = data.version; fill(); dirty = false; status(''); show('edit');
+      biz = data.business; version = data.version; fill(); dirty = false; status('');
+      form.classList.remove('show-preview'); $$('[data-mode]').forEach(function (x) { x.setAttribute('aria-selected', String(x.getAttribute('data-mode') === 'edit')); });
+      show('edit'); renderPreview();
     }, function (err) { show(me && me.admin ? 'staff' : 'none'); error(err.message); });
   }
 
@@ -274,7 +275,7 @@
     (biz.menu || []).forEach(addSection);
   }
 
-  function markDirty() { dirty = true; status('Unsaved changes'); }
+  function markDirty() { dirty = true; status('Unsaved changes'); schedulePreview(); }
   form.addEventListener('input', markDirty);
 
   // hours rows
@@ -663,37 +664,54 @@
     if (TIER_LABELS[biz.tier]) kids.push(h('p', { class: 'small directory-note', text: c.title + " is a Here News partner and supports our local journalism. Partners don't influence our reporting." }));
     return h('article', { class: 'publication-article business-page' }, kids);
   }
-  var previewBox = $('[data-preview]'), previewTab = 'card';
+  // The preview sits next to the form and follows every change.
+  var previewTimer = null;
   function renderPreview() {
     if (!biz) return;
     var c = previewData();
     var cardBox = $('[data-preview-card]'), pageBox = $('[data-preview-page]');
     cardBox.textContent = ''; cardBox.appendChild(renderCard(c));
     pageBox.textContent = ''; pageBox.appendChild(renderPage(c));
-    $('[data-preview-note]').textContent = dirty
-      ? 'This shows your changes. They are not on the site until you click Save changes.'
-      : 'This is how your listing looks on the site.';
+    $('[data-preview-note]').textContent = dirty ? '· your changes aren\'t on the site until you save' : '· as it looks on the site now';
+    fitPage();
   }
-  function setPreviewTab(t) {
-    previewTab = t;
-    $$('[data-preview-tab]').forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-preview-tab') === t)); });
-    $$('[data-preview-panel]').forEach(function (p) { p.hidden = p.getAttribute('data-preview-panel') !== t; });
-    $('.portal-preview-body').scrollTop = 0;
-  }
-  function openPreview() {
-    renderPreview(); setPreviewTab(previewTab);
-    if (previewBox.showModal) previewBox.showModal(); else previewBox.setAttribute('open', '');
-  }
-  function closePreview() { if (previewBox.close) previewBox.close(); else previewBox.removeAttribute('open'); }
-  previewBox.addEventListener('click', function (e) {
-    var tab = e.target.closest('[data-preview-tab]');
-    if (tab) { setPreviewTab(tab.getAttribute('data-preview-tab')); return; }
-    if (e.target.closest('[data-action="close-preview"]') || e.target === previewBox) { closePreview(); return; }
-    var a = e.target.closest('a');
-    if (a) {
-      e.preventDefault();
-      if (a.getAttribute('data-jump') === 'menu') { var m = $('[data-preview-menu]', previewBox); if (m) m.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  function schedulePreview() { clearTimeout(previewTimer); previewTimer = setTimeout(renderPreview, 120); }
+  // On a wide screen the page is shown at computer size, scaled down to fit
+  // the preview column. On a phone it's shown at phone size.
+  var PAGE_WIDTH = 760;
+  function fitPage() {
+    var frame = $('[data-preview-frame]'), inner = $('[data-preview-page]');
+    if (!frame || !frame.clientWidth) return;
+    if (window.innerWidth >= 1100) {
+      var scale = Math.min(1, frame.clientWidth / PAGE_WIDTH);
+      inner.style.width = PAGE_WIDTH + 'px';
+      inner.style.transform = 'scale(' + scale + ')';
+      frame.style.height = Math.ceil(inner.offsetHeight * scale) + 'px';
+    } else {
+      inner.style.width = ''; inner.style.transform = ''; frame.style.height = '';
     }
+  }
+  window.addEventListener('resize', fitPage);
+  // Images load after the page is built, which changes its height.
+  $('[data-preview-page]').addEventListener('load', fitPage, true);
+  form.addEventListener('input', schedulePreview);
+  form.addEventListener('change', schedulePreview);
+  // Links in the preview don't go anywhere, except "Menu"/"Offers", which scrolls to that section.
+  $('.portal-live').addEventListener('click', function (e) {
+    var a = e.target.closest('a');
+    if (!a) return;
+    e.preventDefault();
+    if (a.getAttribute('data-jump') === 'menu') { var m = $('[data-preview-menu]'); if (m) m.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+  // Phones and small screens: switch between the form and the preview.
+  $$('[data-mode]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var mode = b.getAttribute('data-mode');
+      form.classList.toggle('show-preview', mode === 'preview');
+      $$('[data-mode]').forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
+      if (mode === 'preview') renderPreview();
+      window.scrollTo(0, 0);
+    });
   });
 
   // ---------- save ----------
@@ -710,7 +728,7 @@
         biz = res.business;
         biz.menu_scans = (biz.menu_scans || []).map(function (s) { var old = keepScans.filter(function (k) { return k.file === s.file; })[0]; return old && old.sections ? Object.assign({}, s, { sections: old.sections, items: old.items }) : s; });
       }
-      dirty = false;
+      dirty = false; renderPreview();
       status(res.unchanged ? 'Nothing to save.' : 'Saved ✓ Your page will show the changes in about two minutes.');
     }, function (err) {
       status(''); error(err.message);
