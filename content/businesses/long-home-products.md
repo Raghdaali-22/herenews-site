@@ -15,5 +15,10 @@ service_area: "Northern Virginia (HQ Savage, MD)"
 phone: "(703) 348-4585"
 website: "https://longhome.com"
 hours: "Call for a free design consultation: (703) 348-4585\nNo office hours published in the ad; longhome.com lists its Northern Virginia team at (540) 698-5664."
+logo: "/assets/uploads/logos/long-home-products.png"
+instagram: "https://www.instagram.com/longhomeofficial"
+facebook: "https://www.facebook.com/LongHomeProducts"
+youtube: "https://www.youtube.com/user/LFHSocial"
+linkedin: "https://www.linkedin.com/company/longhomeproducts"
 ---
 Long Home gives Northern Virginia homeowners bathroom remodels (showers, tubs, tub-to-shower conversions, vanities, flooring, walk-in tubs and low-threshold showers) plus roof replacement. Customers choose wall colors, fixtures, vanities, counters, flooring and shelving with a design consultant, and can finance the work with payments as low as $149 a month. The company is BBB A+ accredited, a CertainTeed SELECT ShingleMaster, and has served homeowners for nearly 80 years. Free design consultation, call (703) 348-4585.

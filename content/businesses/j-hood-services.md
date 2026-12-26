@@ -19,5 +19,6 @@ website: "https://jhoodservices.com"
 facebook: "https://www.facebook.com/jhoodservices/"
 opening_hours: [{"days":["Mon","Tue","Wed","Thu","Fri"],"open":"07:00","close":"18:00"}]
 hours: "Hours from Yelp, confirm weekend and emergency availability. Website also lists (571) 751-2291."
+logo: "/assets/uploads/logos/j-hood-services.png"
 ---
 J-Hood Services is a family-owned air conditioning, heating and plumbing company based in Manassas and serving all of Northern Virginia. Local owner Dan McCarthy has worked in Northern Virginia plumbing, heating and cooling for more than 45 years, and the team handles AC and heating repairs and system replacements, preventative maintenance, indoor air quality, and plumbing and drain service for homes and businesses. The company holds an A+ BBB rating and offers free installation estimates, free second opinions and military and senior discounts. Call (571) 719-6140.

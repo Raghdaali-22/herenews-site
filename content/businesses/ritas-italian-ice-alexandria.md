@@ -20,6 +20,9 @@ website: "https://www.ritasice.com/location/ritas-of-alexandria-va/"
 instagram: "https://www.instagram.com/ritas_alexandria/"
 opening_hours: [{"days":["Mon","Tue","Wed","Thu"],"open":"14:00","close":"20:00"},{"days":["Fri","Sat","Sun"],"open":"12:00","close":"20:00"}]
 hours: "Winter hours posted by the shop. Rita's of Alexandria is open year-round; hours expand in spring/summer."
+logo: "/assets/uploads/logos/ritas-italian-ice-alexandria.png"
+facebook: "https://www.facebook.com/RitasOfAlexandriaVA/"
+x: "https://www.twitter.com/RitasItalianIce"
 ---
 Rita's of Alexandria opened in Kingstowne in September 2023 and is owned by local franchisees Terrain and Toya Davis. The shop is open all year with Italian ice, frozen custard, gelati, frozen drinks and custard cookie sandwiches. It also caters: a food truck and table service are available for backyard parties, corporate events and fundraisers, call 703-261-9034 or email catering@ritasva.com for a quote.
 

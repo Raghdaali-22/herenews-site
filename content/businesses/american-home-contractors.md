@@ -16,5 +16,10 @@ service_area: "Chantilly / Northern Virginia (serves VA & MD)"
 phone: "(540) 317-0790"
 website: "https://www.ahcroof.com"
 hours: "Call for appointment: (540) 317-0790\nValpak's listing shows Mon–Fri 8 AM–7 PM with Sunday by appointment; Angi lists Mon–Fri 8 AM–6 PM and Sat 9 AM–3 PM; Yelp says open 24 hours, confirm before publishing."
+logo: "/assets/uploads/logos/american-home-contractors.png"
+instagram: "https://instagram.com/ahcdmv"
+facebook: "https://www.facebook.com/AmericanHomeContractors"
+youtube: "https://youtube.com/@ahcdmv"
+x: "https://x.com/ahcdmv"
 ---
 American Home Contractors has installed roofing, gutters, windows, siding, doors and solar for Virginia and Maryland homeowners since 1986. Services include roof replacement and repair, the Roof Tune-Up and Gutter Tune-Up specials: caulking and sealing vents and flashings, tightening loose shingles, replacing shingle tabs and one pipe boot gasket, cleaning up to 100 linear feet of gutters, plus solar roof and Tesla Powerwall installation as a certified installer. Call (540) 317-0790 or visit AHCRoof.com for an appointment.

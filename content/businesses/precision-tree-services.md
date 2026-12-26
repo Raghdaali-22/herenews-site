@@ -14,5 +14,6 @@ service_area: "Northern Virginia, Maryland & Washington DC"
 phone: "(703) 997-7062"
 website: "https://precisiontreeva.com"
 hours: "24-hour storm damage service; call for an appointment"
+logo: "/assets/uploads/logos/precision-tree-services.png"
 ---
 Precision Tree Services handles all aspects of tree work (trimming, tree and stump removal, stump grinding, lot cleaning and 24-hour storm damage service) across Northern Virginia, Maryland and Washington DC. Fully licensed and insured, with free estimates and a promise to compete with any written competitor estimate. Valpak coupon: 20% off tree work, call (703) 997-7062 or visit PrecisionTreeVA.com.

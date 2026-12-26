@@ -16,5 +16,6 @@ service_area: "Serves Maryland, Virginia & DC (HQ Gaithersburg, MD)"
 phone: "(703) 991-0903"
 website: "https://www.procleanca.com"
 hours: "By appointment, call (703) 991-0903\nThe ad lists no opening hours and the site publishes none for the Virginia service area."
+logo: "/assets/uploads/logos/proclean-air-duct-carpet-cleaning.png"
 ---
 ProClean is Terry Dowless's family-owned air duct and carpet cleaning company, serving the DMV since 1988. Services include NADCA-certified air-duct cleaning with HEPA vacuums and truck-mounted compressors, carpet and upholstery cleaning (carpets dry in one to two hours), furnace coil and blower cleaning, mold assessment and remediation (NORMI- and NADCA-certified), dryer-vent and HVAC inspections, water-damage restoration and in-home UV air purification. Free estimates, call (703) 991-0903.
