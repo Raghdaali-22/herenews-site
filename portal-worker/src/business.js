@@ -64,6 +64,15 @@ export function editableView(slug, data, body) {
   out.menu = list(data.menu);
   out.menu_files = list(data.menu_files);
   out.menu_scans = list(data.menu_scans);
+  // Read-only details the owner can't change, so the portal can preview the
+  // listing exactly as the site shows it.
+  const o = data.offer && typeof data.offer === "object" ? data.offer : null;
+  out.display = {
+    location: data.location || "", price_level: data.price_level || "", service_area: data.service_area || "",
+    vibes: list(data.vibes).map(String), activities: list(data.activities).map(String),
+    amenities: list(data.amenities).map(String), languages: list(data.languages).map(String),
+    offer: o && o.title ? { title: String(o.title), code: String(o.code || ""), terms: String(o.terms || ""), valid_until: o.valid_until instanceof Date ? o.valid_until.toISOString().slice(0, 10) : String(o.valid_until || "") } : null,
+  };
   return out;
 }
 

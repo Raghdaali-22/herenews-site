@@ -71,13 +71,23 @@ noindex: true
   <form data-view="edit" class="portal-editor" hidden novalidate>
     <p class="small"><a href="#" data-action="back">← Back</a> · Signed in as <strong data-email></strong> · <a href="#" data-action="logout">Sign out</a></p>
     <h2 data-biz-title></h2>
-    <p class="small"><a data-biz-link target="_blank" rel="noopener">View your page</a>. Changes appear on the site about two minutes after you save.</p>
+    <p class="small"><a data-biz-link target="_blank" rel="noopener">View your page</a>. Changes appear on the site about two minutes after you save. Use <strong>Preview</strong> at the bottom to see how your changes will look before saving.</p>
+    <details class="portal-limits">
+      <summary>What you can upload, and limits</summary>
+      <ul>
+        <li><strong>Logo, cover photo and gallery:</strong> JPG, PNG or WebP. Large photos are made smaller automatically before uploading. Up to 12 gallery photos.</li>
+        <li><strong data-l="limitsFiles">Menu files:</strong> JPG, PNG, WebP or PDF. PDFs up to 15 MB, photos up to 8 MB. Up to 10 files.</li>
+        <li><strong>Reading uploaded files for search:</strong> up to 40 files a day per business. Files over the limit are still shown on your page; try again the next day to have them read.</li>
+        <li><strong data-l="limitsTyped">Typed menu:</strong> up to 30 sections and 120 items.</li>
+        <li><strong>Text:</strong> short description up to 400 characters, “More about your business” up to 6,000, and up to 12 lines in “What you offer”.</li>
+      </ul>
+    </details>
 
     <fieldset>
       <legend>About</legend>
-      <label>Short description <span class="small">(one or two sentences, shown on your card)</span>
+      <label>Short description <span class="small">(one or two sentences, shown on your card, up to 400 characters)</span>
         <textarea name="description" maxlength="400" rows="3"></textarea></label>
-      <label>More about your business <span class="small">(shown on your page)</span>
+      <label>More about your business <span class="small">(shown on your page, up to 6,000 characters)</span>
         <textarea name="body" maxlength="6000" rows="7"></textarea></label>
       <label>What you offer <span class="small">(one per line, e.g. “Free delivery over $30”)</span>
         <textarea name="highlights" rows="4"></textarea></label>
@@ -125,7 +135,8 @@ noindex: true
           <button class="btn" type="button" data-remove>Remove</button>
         </div>
       </div>
-      <p><strong>Photo gallery</strong> <span class="small">(up to 12)</span></p>
+      <p class="small">JPG, PNG or WebP. Large photos are made smaller automatically.</p>
+      <p><strong>Photo gallery</strong> <span class="small">(up to 12 photos)</span></p>
       <div class="portal-gallery" data-gallery></div>
       <label class="btn">Add photos<input type="file" accept="image/jpeg,image/png,image/webp" multiple hidden data-gallery-input></label>
       <p class="small">Only upload photos you took or have permission to use.</p>
@@ -137,17 +148,37 @@ noindex: true
       <p><strong data-l="filesHeading">Menu photos or PDFs</strong></p>
       <div class="portal-menu-files" data-menu-files></div>
       <label class="btn"><span data-l="upload">Upload menu</span><input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" multiple hidden data-menu-input></label>
+      <p class="small">JPG, PNG, WebP or PDF. PDFs up to 15 MB, photos up to 8 MB. Up to 10 files. Up to 40 files a day can be read for search.</p>
       <p><strong data-l="typedHeading">Typed menu</strong></p>
       <div data-menu></div>
       <button class="btn" type="button" data-action="add-section" data-l="addSection">Add a menu section</button>
+      <p class="small">Up to 30 sections and 120 items.</p>
     </fieldset>
 
     <div class="portal-savebar">
       <span class="portal-status" data-status role="status" aria-live="polite"></span>
+      <button class="btn" type="button" data-action="preview">Preview</button>
       <button class="btn primary" type="submit" data-save>Save changes</button>
     </div>
   </form>
 
+  <dialog class="portal-preview" data-preview aria-labelledby="portal-preview-title">
+    <div class="portal-preview-bar">
+      <h2 id="portal-preview-title">Preview</h2>
+      <div class="portal-preview-tabs" role="tablist">
+        <button type="button" class="btn" role="tab" data-preview-tab="card" aria-selected="true">In Local Businesses</button>
+        <button type="button" class="btn" role="tab" data-preview-tab="page" aria-selected="false">Your page</button>
+      </div>
+      <button type="button" class="btn" data-action="close-preview">Close</button>
+    </div>
+    <p class="small portal-preview-note" data-preview-note></p>
+    <div class="portal-preview-body">
+      <div data-preview-panel="card"><div class="publication-grid business-grid portal-preview-grid" data-preview-card></div></div>
+      <div data-preview-panel="page" hidden><div data-preview-page></div></div>
+    </div>
+  </dialog>
+
   <p class="portal-error" data-error role="alert" hidden></p>
 </article>
+<script src="/assets/dirsearch-core.js" defer></script>
 <script src="/assets/portal.js" defer></script>

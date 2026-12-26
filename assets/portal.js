@@ -91,6 +91,7 @@
     else if (act === 'logout') { e.preventDefault(); if (dirty && !confirm('You have unsaved changes. Sign out anyway?')) return; call('POST', '/auth/logout').catch(function () {}); signOutLocal(); dirty = false; show('email'); }
     else if (act === 'back') { e.preventDefault(); if (dirty && !confirm('You have unsaved changes. Leave anyway?')) return; dirty = false; home(); }
     else if (act === 'add-hours') { addHoursRow({ days: [], open: '09:00', close: '17:00' }); markDirty(); }
+    else if (act === 'preview') { openPreview(); }
     else if (act === 'add-section') { addSection({ section: '', items: [{}] }); markDirty(); }
   });
 
@@ -234,6 +235,7 @@
       cantRead: "We couldn't read this menu's text",
       addItems: function (n) { return 'Add these ' + n + ' items to my typed menu'; },
       added: 'Added. Check the typed menu below, then save.',
+      limitsFiles: 'Menu files:', limitsTyped: 'Typed menu:', heading: 'Menu', button: 'Menu', fileWord: 'menu',
       pdf: 'PDF menu', page: 'Menu page', uploading: 'Uploading menu…',
       tooMany: 'You already have 10 menu files. Remove one to add another.',
       wait: 'Please wait until we finish reading your menu.'
@@ -248,6 +250,7 @@
       cantRead: "We couldn't read the offers in this file",
       addItems: function (n) { return 'Add these ' + n + ' offers to my typed offers'; },
       added: 'Added. Check the typed offers below, then save.',
+      limitsFiles: 'Flyer and coupon files:', limitsTyped: 'Typed offers:', heading: 'Offers & coupons', button: 'Offers', fileWord: 'flyer',
       pdf: 'PDF flyer', page: 'Flyer page', uploading: 'Uploading…',
       tooMany: 'You already have 10 files here. Remove one to add another.',
       wait: 'Please wait until we finish reading your flyer.'
@@ -257,7 +260,7 @@
 
   function fill() {
     L = biz.food === false ? LABELS.offers : LABELS.food;
-    $$('[data-l]').forEach(function (el) { el.textContent = L[el.getAttribute('data-l')]; });
+    $$('[data-l]').forEach(function (el) { var v = L[el.getAttribute('data-l')]; if (typeof v === 'string') el.textContent = v; });
     $('[data-biz-title]').textContent = biz.title;
     $('[data-biz-link]').href = '/businesses/' + biz.slug + '/';
     TEXT.forEach(function (k) { form.elements[k].value = biz[k] || ''; });
@@ -485,10 +488,7 @@
     });
   }
 
-  // ---------- save ----------
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if ((biz.menu_scans || []).some(function (s) { return s.reading; })) { error(L.wait); return; }
+  function collect() {
     var changes = {};
     TEXT.forEach(function (k) { changes[k] = form.elements[k].value; });
     changes.highlights = form.elements.highlights.value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
@@ -498,6 +498,209 @@
     changes.menu_files = biz.menu_files || [];
     changes.menu_scans = (biz.menu_scans || []).filter(function (s) { return s.text; }).map(function (s) { return { file: s.file, text: s.text, text_ar: s.text_ar || '' }; });
     changes.menu = readMenu();
+    return changes;
+  }
+
+  // ---------- preview ----------
+  // Builds the directory card and the business page the same way the site's
+  // templates do (templates/business-card.njk and business-pages.njk), from
+  // what's in the form right now.
+  var TIER_LABELS = { featured: 'Featured Partner', sponsor: 'Partner' };
+  var SOCIALS = [
+    ['instagram', 'Instagram', '<rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.25"/>'],
+    ['facebook', 'Facebook', '<path d="M13.6 21v-7.4h2.5l.4-3h-2.9V8.8c0-.9.3-1.4 1.5-1.4h1.5V4.7c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.2H8.2v3h2.5V21z"/>'],
+    ['tiktok', 'TikTok', '<path d="M16.4 3c.3 2 1.6 3.4 3.6 3.6v2.9c-1.3 0-2.5-.4-3.6-1.1v6.1A5.6 5.6 0 1 1 10.8 9v3a2.7 2.7 0 1 0 2.7 2.6V3z"/>'],
+    ['youtube', 'YouTube', '<path fill-rule="evenodd" d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.8 2.8 0 0 0-2 2C2 8.9 2 12 2 12s0 3.1.4 4.8a2.8 2.8 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.8 2.8 0 0 0 2-2c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8zM10 15.2V8.8l5.3 3.2z"/>'],
+    ['x', 'X', '<path d="M4 4h4.7l3.9 5.4L17.3 4h2.6l-6.1 7.1L20.4 20h-4.7l-4.2-5.8L6.5 20H3.9l6.4-7.5z"/>'],
+    ['linkedin', 'LinkedIn', '<path fill-rule="evenodd" d="M4.5 3h15A1.5 1.5 0 0 1 21 4.5v15a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19.5v-15A1.5 1.5 0 0 1 4.5 3zM6.8 10v7.5h2.5V10zM8 6a1.45 1.45 0 1 0 0 2.9A1.45 1.45 0 0 0 8 6zm3.2 4v7.5h2.5v-3.9c0-1.1.5-1.8 1.4-1.8s1.3.6 1.3 1.8v3.9h2.5v-4.6c0-2.2-1.2-3.1-2.8-3.1-1.1 0-1.9.5-2.3 1.2V10z"/>'],
+    ['yelp', 'Yelp', '<path d="M12 3.2l2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>']
+  ];
+  function time12(v) {
+    var m = /^(\d{1,2}):(\d{2})/.exec(String(v || ''));
+    if (!m) return v || '';
+    var hr = Number(m[1]) % 24, min = m[2];
+    return (hr === 0 ? 12 : hr > 12 ? hr - 12 : hr) + (min === '00' ? '' : ':' + min) + '\u00a0' + (hr < 12 ? 'AM' : 'PM');
+  }
+  function offerActive(o) {
+    if (!o || !o.title) return false;
+    var t = o.valid_until ? Date.parse(o.valid_until) : NaN;
+    return isNaN(t) || t > Date.now();
+  }
+  function openBadge(hours) {
+    var S = window.HereDirSearch, badge = h('span', { class: 'chip-sm open-badge' });
+    if (!S || !hours.length) { badge.hidden = true; return badge; }
+    var now = S.localNow(), open = S.openAt(hours, now.day, now.min);
+    badge.textContent = open ? 'Open now' : 'Closed now';
+    if (open) badge.classList.add('is-open');
+    return badge;
+  }
+  function chipsRow(cls, hours, price, chips) {
+    var p = h('p', { class: cls }, [openBadge(hours)]);
+    if (price) p.appendChild(h('span', { class: 'chip-sm', text: '$'.repeat(Number(price) || 0) }));
+    chips.forEach(function (c) { p.appendChild(h('span', { class: 'chip-sm', text: c })); });
+    return p;
+  }
+  function metaLine(cls, d) {
+    var p = h('p', { class: cls });
+    if (TIER_LABELS[biz.tier]) p.appendChild(h('span', { class: 'partner-badge', text: TIER_LABELS[biz.tier] }));
+    p.appendChild(document.createTextNode((biz.business_type || '') + (d.location ? ' · ' + d.location : '')));
+    return p;
+  }
+  function previewData() {
+    var c = collect(), d = biz.display || {};
+    c.title = biz.title; c.display = d;
+    return c;
+  }
+  function renderCard(c) {
+    var d = c.display, thumbSrc = c.logo || c.image;
+    var head = h('div', { class: 'business-card-head' }, [
+      thumbSrc ? h('img', { class: 'business-logo' + (c.logo ? '' : ' business-thumb'), src: srcFor(thumbSrc), alt: '' }) : null,
+      h('div', {}, [metaLine('small business-meta', d), h('h2', {}, [h('a', { href: '#', text: c.title })])])
+    ]);
+    var chips = (d.vibes || []).concat(d.amenities || [], c.highlights).slice(0, 4);
+    return h('article', { class: 'card business-card' + (TIER_LABELS[biz.tier] ? ' is-partner' : '') }, [
+      head,
+      c.description ? h('p', { class: 'business-desc', text: c.description }) : null,
+      chipsRow('business-chips', c.opening_hours, d.price_level, chips),
+      offerActive(d.offer) ? h('p', { class: 'business-offer-teaser' }, [h('strong', { text: 'Reader offer:' }), ' ' + d.offer.title]) : null,
+      h('a', { class: 'publication-read', href: '#', text: 'View business →' })
+    ]);
+  }
+  function renderPage(c) {
+    var d = c.display, kids = [];
+    kids.push(h('p', { class: 'article-back' }, [h('a', { href: '#', text: '← Local businesses' })]));
+    kids.push(h('div', { class: 'business-header' }, [
+      c.logo ? h('img', { class: 'business-logo business-logo-lg', src: srcFor(c.logo), alt: c.title + ' logo' }) : null,
+      h('div', {}, [metaLine('small article-meta', d), h('h1', { text: c.title })])
+    ]));
+    if (c.description) kids.push(h('p', { class: 'article-subtitle', text: c.description }));
+    kids.push(chipsRow('business-chips business-chips-lg', c.opening_hours, d.price_level, (d.vibes || []).concat(d.activities || [], d.amenities || [])));
+    var socials = SOCIALS.filter(function (x) { return c[x[0]]; });
+    if (socials.length) {
+      var sp = h('p', { class: 'business-socials' });
+      socials.forEach(function (x) {
+        var a = h('a', { class: 'social-icon', href: '#', title: x[1], 'aria-label': x[1] });
+        a.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">' + x[2] + '</svg>';
+        sp.appendChild(a);
+      });
+      kids.push(sp);
+    }
+    var hasMenu = c.menu.length || c.menu_files.length;
+    kids.push(h('div', { class: 'btn-row business-actions' }, [
+      c.phone ? h('a', { class: 'btn primary', href: '#', text: 'Call ' + c.phone }) : null,
+      c.address ? h('a', { class: 'btn', href: '#', text: 'Directions' }) : null,
+      c.website ? h('a', { class: 'btn', href: '#', text: 'Website' }) : null,
+      hasMenu ? h('a', { class: 'btn', href: '#', 'data-jump': 'menu', text: L.button }) : null,
+      c.booking_url ? h('a', { class: 'btn', href: '#', text: 'Book / Order' }) : null
+    ]));
+    if (offerActive(d.offer)) {
+      var o = d.offer;
+      kids.push(h('section', { class: 'business-offer' }, [
+        h('p', { class: 'ad-label', text: (TIER_LABELS[biz.tier] ? 'Partner offer' : 'Reader offer') + ' · Here News readers' }),
+        h('h2', { text: o.title }),
+        o.code ? h('p', { class: 'offer-code-row' }, ['Show this or mention the code at checkout: ', h('span', { class: 'offer-code', text: o.code })]) : null,
+        o.terms ? h('p', { class: 'small', text: o.terms }) : null,
+        o.valid_until ? h('p', { class: 'small', text: 'Valid until ' + new Date(o.valid_until).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }) + '.' }) : null
+      ]));
+    }
+    if (c.image) kids.push(h('figure', { class: 'publication-cover-wrapper cover-large' }, [h('img', { class: 'publication-cover', src: srcFor(c.image), alt: c.title })]));
+    if (c.highlights.length) kids.push(h('section', { class: 'business-highlights' }, [
+      h('h2', { class: 'small-heading', text: 'What they offer' }),
+      h('ul', {}, c.highlights.map(function (x) { return h('li', { text: x }); }))
+    ]));
+    if (hasMenu) {
+      var menuBox = h('section', { class: 'business-menu', 'data-preview-menu': true }, [h('h2', { class: 'small-heading', text: L.heading })]);
+      c.menu.forEach(function (sec) {
+        menuBox.appendChild(h('div', { class: 'menu-section' }, [
+          sec.section ? h('h3', { text: sec.section }) : null,
+          h('ul', { class: 'menu-items' }, sec.items.map(function (it) {
+            return h('li', {}, [
+              h('span', { class: 'menu-item-name', text: it.name }),
+              it.price ? h('span', { class: 'menu-item-price', text: it.price }) : null,
+              it.description ? h('span', { class: 'menu-item-desc', text: it.description }) : null
+            ]);
+          }))
+        ]));
+      });
+      if (c.menu_files.length) {
+        menuBox.appendChild(h('div', { class: 'menu-files' }, c.menu_files.map(function (f, i) {
+          return isPdf(f)
+            ? h('a', { class: 'btn', href: '#', text: 'View ' + L.fileWord + ' (PDF)' + (c.menu_files.length > 1 ? ' ' + (i + 1) : '') })
+            : h('a', { class: 'menu-file-thumb', href: '#' }, [thumb(f, L.page + ' ' + (i + 1))]);
+        })));
+      }
+      kids.push(menuBox);
+    }
+    if (c.gallery.length) kids.push(h('section', { class: 'business-gallery' }, [
+      h('h2', { class: 'small-heading', text: 'Photos' }),
+      h('div', { class: 'gallery-grid' }, c.gallery.map(function (g) { return h('a', { href: '#' }, [thumb(g, c.title + ' photo')]); }))
+    ]));
+    var det = [];
+    if (c.address) det.push(h('div', {}, [h('h2', { class: 'small-heading', text: 'Address' }), h('p', { text: c.address })]));
+    if (d.service_area) det.push(h('div', {}, [h('h2', { class: 'small-heading', text: 'Area served' }), h('p', { text: d.service_area })]));
+    if ((d.languages || []).length) det.push(h('div', {}, [h('h2', { class: 'small-heading', text: 'Languages spoken' }), h('p', { text: d.languages.join(', ') })]));
+    kids.push(h('div', { class: 'business-details' }, det));
+    var note = c.hours.split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean);
+    if (c.opening_hours.length || note.length) {
+      var sec = h('section', { class: 'business-hours' }, [h('h2', { class: 'small-heading', text: 'Hours' })]);
+      if (c.opening_hours.length) {
+        var S = window.HereDirSearch, today = S ? ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][S.localNow().day] : '';
+        sec.appendChild(h('table', { class: 'hours-table' }, DAYS.map(function (day) {
+          var spans = c.opening_hours.filter(function (r) { return r.days.indexOf(day) >= 0; }).map(function (r) { return time12(r.open) + '–' + time12(r.close); });
+          return h('tr', { class: day === today ? 'today' : null }, [h('th', { scope: 'row', text: day }), h('td', { text: spans.length ? spans.join(', ') : 'Closed' })]);
+        })));
+      }
+      note.forEach(function (x) { sec.appendChild(h('p', { class: 'small', text: x })); });
+      kids.push(sec);
+    }
+    if (c.body.trim()) {
+      kids.push(h('div', { class: 'publication-body' }, c.body.trim().split(/\n\s*\n/).map(function (para) {
+        var pEl = h('p');
+        para.split('\n').forEach(function (line, i) { if (i) pEl.appendChild(h('br')); pEl.appendChild(document.createTextNode(line)); });
+        return pEl;
+      })));
+    }
+    if (TIER_LABELS[biz.tier]) kids.push(h('p', { class: 'small directory-note', text: c.title + " is a Here News partner and supports our local journalism. Partners don't influence our reporting." }));
+    return h('article', { class: 'publication-article business-page' }, kids);
+  }
+  var previewBox = $('[data-preview]'), previewTab = 'card';
+  function renderPreview() {
+    if (!biz) return;
+    var c = previewData();
+    var cardBox = $('[data-preview-card]'), pageBox = $('[data-preview-page]');
+    cardBox.textContent = ''; cardBox.appendChild(renderCard(c));
+    pageBox.textContent = ''; pageBox.appendChild(renderPage(c));
+    $('[data-preview-note]').textContent = dirty
+      ? 'This shows your changes. They are not on the site until you click Save changes.'
+      : 'This is how your listing looks on the site.';
+  }
+  function setPreviewTab(t) {
+    previewTab = t;
+    $$('[data-preview-tab]').forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-preview-tab') === t)); });
+    $$('[data-preview-panel]').forEach(function (p) { p.hidden = p.getAttribute('data-preview-panel') !== t; });
+    $('.portal-preview-body').scrollTop = 0;
+  }
+  function openPreview() {
+    renderPreview(); setPreviewTab(previewTab);
+    if (previewBox.showModal) previewBox.showModal(); else previewBox.setAttribute('open', '');
+  }
+  function closePreview() { if (previewBox.close) previewBox.close(); else previewBox.removeAttribute('open'); }
+  previewBox.addEventListener('click', function (e) {
+    var tab = e.target.closest('[data-preview-tab]');
+    if (tab) { setPreviewTab(tab.getAttribute('data-preview-tab')); return; }
+    if (e.target.closest('[data-action="close-preview"]') || e.target === previewBox) { closePreview(); return; }
+    var a = e.target.closest('a');
+    if (a) {
+      e.preventDefault();
+      if (a.getAttribute('data-jump') === 'menu') { var m = $('[data-preview-menu]', previewBox); if (m) m.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    }
+  });
+
+  // ---------- save ----------
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if ((biz.menu_scans || []).some(function (s) { return s.reading; })) { error(L.wait); return; }
+    var changes = collect();
     var btn = $('[data-save]');
     btn.disabled = true; status('Saving…'); error('');
     call('PUT', '/business/' + encodeURIComponent(biz.slug), { changes: changes, version: version }).then(function (res) {
