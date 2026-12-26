@@ -953,3 +953,13 @@ button.pill{ font: inherit; font-size: 14px; cursor: pointer; }
 .business-grid.is-list .business-card .business-card-head{ flex-direction:row; align-items:center; }
 .business-grid.is-list .business-card .business-logo:not(.business-thumb){ height:40px; max-width:110px; }
 @media (max-width: 560px){ .business-logo-lg{ max-width:180px; height:60px; } }
+
+/* Business page on phones: logo above the name, and a smaller name that
+   wraps between words (not inside them). */
+.business-header h1{ overflow-wrap: break-word; word-break: normal; hyphens: manual; }
+@media (max-width: 640px){
+  .business-header{ flex-direction: column; align-items: flex-start; gap: 12px; }
+  .business-header h1{ font-size: clamp(30px, 8.5vw, 40px); line-height: 1.12; }
+  .business-logo-lg{ height: 64px; max-width: 200px; }
+}
+.business-header + .article-subtitle{ margin-top: 14px; }
