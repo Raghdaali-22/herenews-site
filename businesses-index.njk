@@ -8,11 +8,9 @@ eleventyExcludeFromCollections: true
 {%- set email = advertise.contact_email | default('thehonanews@gmail.com') %}
 {%- set listedHref = '/advertise.html' if advertise.published else 'mailto:' + email + '?subject=' + ('Get listed on Here News' | urlencode) %}
 <section class="publication-heading directory-heading">
-  <div>
-    <h1 data-here-template="Around {place}.">Around here.</h1>
-    <p class="lede">Places to eat, shop and get things done near you, with offers for Here News readers.</p>
-  </div>
+  <h1 data-here-template="Around {place}.">Around here.</h1>
   <a class="btn primary get-listed" href="{{ listedHref }}" data-track-kind="get-listed">Get listed</a>
+  <p class="lede">Places to eat, shop and get things done near you, with offers for Here News readers.</p>
 </section>
 
 {%- set biz = collections.businesses %}
@@ -36,13 +34,30 @@ eleventyExcludeFromCollections: true
     <button type="button" class="btn dir-toggle" data-dir-toggle aria-expanded="false">Filters<span data-dir-count></span></button>
   </form>
 
-  <div class="dir-quick" aria-label="Quick filters">
-    {%- for t in f.types %}{% if t.name == "Restaurants & Cafés" %}<button type="button" class="pill pill-hungry" data-quick="type" data-value="{{ t.name | escape }}">Hungry?</button>{% endif %}{% endfor %}
-    {%- if f.hasHours %}<button type="button" class="pill" data-quick="open" data-value="now">Open now</button>{% endif %}
-    {%- if f.hasOffers %}<button type="button" class="pill pill-deals" data-quick="offers" data-value="1">Deals &amp; coupons</button>{% endif %}
+  <div class="dir-row">
+    <div class="dir-quick" aria-label="Quick filters">
+      {%- for t in f.types %}{% if t.name == "Restaurants & Cafés" %}<button type="button" class="pill pill-hungry" data-quick="type" data-value="{{ t.name | escape }}">Hungry?</button>{% endif %}{% endfor %}
+      {%- if f.hasHours %}<button type="button" class="pill" data-quick="open" data-value="now">Open now</button>{% endif %}
+      {%- if f.hasOffers %}<button type="button" class="pill pill-deals" data-quick="offers" data-value="1">Deals &amp; coupons</button>{% endif %}
+    </div>
+    <div class="dir-view-controls">
+      <label class="small">Show <select data-dir-per>
+        <option value="20">20</option><option value="50">50</option><option value="100">100</option><option value="all">All</option>
+      </select> per page</label>
+      <div class="dir-view" role="group" aria-label="View">
+        <button type="button" class="pill" data-dir-view="cards" aria-pressed="true">Cards</button>
+        <button type="button" class="pill" data-dir-view="list" aria-pressed="false">List</button>
+      </div>
+    </div>
   </div>
+  <p class="small dir-status" data-dir-status aria-live="polite"></p>
 
-  <div class="dir-panel card" data-dir-panel hidden>
+  <div class="dir-panel" data-dir-panel hidden role="dialog" aria-label="Filters">
+    <div class="dir-panel-head">
+      <h2>Filters</h2>
+      <button type="button" class="dir-panel-close" data-dir-close aria-label="Close filters">&times;</button>
+    </div>
+    <div class="dir-panel-body">
     {%- if f.types.length > 1 %}
     <fieldset><legend>Type</legend>
       <label class="chip"><input type="radio" name="type" value="" checked> All</label>
@@ -86,18 +101,10 @@ eleventyExcludeFromCollections: true
       <label class="chip"><input type="checkbox" name="offers" value="1"> Has a coupon, promo or sale right now</label>
     </fieldset>
     {%- endif %}
-    <p><button type="button" class="btn" data-dir-clear>Clear all</button></p>
-  </div>
-  <div class="dir-toolbar">
-    <p class="small dir-status" data-dir-status aria-live="polite"></p>
-    <div class="dir-view-controls">
-      <label class="small">Show <select data-dir-per>
-        <option value="20">20</option><option value="50">50</option><option value="100">100</option><option value="all">All</option>
-      </select> per page</label>
-      <div class="dir-view" role="group" aria-label="View">
-        <button type="button" class="pill" data-dir-view="cards" aria-pressed="true">Cards</button>
-        <button type="button" class="pill" data-dir-view="list" aria-pressed="false">List</button>
-      </div>
+    </div>
+    <div class="dir-panel-foot">
+      <button type="button" class="btn" data-dir-clear>Clear all</button>
+      <button type="button" class="btn primary" data-dir-close><span>Show <span data-dir-shown></span> places</span></button>
     </div>
   </div>
 </section>

@@ -19,6 +19,7 @@
   var toggle = root.querySelector('[data-dir-toggle]');
   var panel = root.querySelector('[data-dir-panel]');
   var countEl = root.querySelector('[data-dir-count]');
+  var shownEl = root.querySelector('[data-dir-shown]');
   var status = root.querySelector('[data-dir-status]');
   var empty = document.querySelector('[data-dir-empty]');
   var perSel = root.querySelector('[data-dir-per]');
@@ -198,6 +199,7 @@
     status.textContent = (active || pages > 1 ? count : '') + (extras.length ? ' · ' + extras.join(', ') : '');
     renderPager(pages);
     if (empty) empty.hidden = n > 0;
+    if (shownEl) shownEl.textContent = n;
     Array.prototype.forEach.call(root.querySelectorAll('[data-quick]'), function (b) {
       var k = b.getAttribute('data-quick'), v = b.getAttribute('data-value');
       var on = k === 'open' || k === 'type' ? st[k] === v : k === 'offers' ? st.offers : (st[k] || []).indexOf(v) !== -1;
@@ -287,10 +289,18 @@
     if (t && t.name) track('directory_filter', { filter: t.name, value: t.type === 'checkbox' && !t.checked ? '(off) ' + t.value : t.value });
     apply();
   });
-  toggle.addEventListener('click', function () {
-    panel.hidden = !panel.hidden;
-    toggle.setAttribute('aria-expanded', panel.hidden ? 'false' : 'true');
+  // Filters open in a panel at the side; results update behind it as you choose.
+  function setPanel(open) {
+    panel.hidden = !open;
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.documentElement.classList.toggle('dir-filters-open', open);
+    if (open) { var c = panel.querySelector('[data-dir-close]'); if (c) c.focus(); } else toggle.focus();
+  }
+  toggle.addEventListener('click', function () { setPanel(panel.hidden); });
+  Array.prototype.forEach.call(panel.querySelectorAll('[data-dir-close]'), function (b) {
+    b.addEventListener('click', function () { setPanel(false); });
   });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) setPanel(false); });
   root.addEventListener('click', function (e) {
     var b = e.target.closest('[data-quick]');
     if (!b) return;
