@@ -18,6 +18,6 @@ phone: "(703) 938-3510"
 website: "https://www.nvtelaw.com"
 facebook: "https://www.facebook.com/NOVATrustsAndEstates/"
 opening_hours: [{"days":["Mon","Tue","Wed","Thu","Fri"],"open":"09:00","close":"17:00"}]
-hours: "Free consultation. Ad promotes fixed-fee packages (see Internal notes), offer expires 4/30/2026."
+hours: "By appointment. Free consultation."
 ---
-Northern Virginia Trusts & Estates is a Virginia law firm in Fairfax (Oakton area) focused on estate planning for Northern Virginia families. The firm prepares revocable living trusts, wills, powers of attorney, advance medical directives, and special-needs and pet trusts on a fixed-fee basis, it says it never bills by the hour and never charges based on the size of an estate, and it offers a free consultation. Estate-planning packages start at $445; a simple will is $235. Call (703) 938-3510.
+Northern Virginia Trusts & Estates is a Virginia law firm in Fairfax (Oakton area) focused on estate planning for Northern Virginia families. The firm prepares revocable living trusts, wills, powers of attorney, advance medical directives, and special-needs and pet trusts on a fixed-fee basis, it says it never bills by the hour and never charges based on the size of an estate, and it offers a free consultation. Call (703) 938-3510.
