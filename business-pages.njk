@@ -46,20 +46,31 @@ eleventyComputed:
     {%- if bd.booking_url %}<a class="btn" href="{{ bd.booking_url | escape }}" target="_blank" rel="noopener" data-track-kind="booking">Book / Order</a>{% endif %}
   </div>
 
-  {% if bd.offer | offerActive %}
-  <section class="business-offer" aria-label="Here News reader offer">
-    <p class="ad-label">{% if bd | isPartner %}Partner offer{% else %}Reader offer{% endif %} · Here News readers</p>
-    <h2>{{ bd.offer.title | escape }}</h2>
-    {% if bd.offer.code %}
-    <p class="offer-code-row">Show this or mention the code at checkout:
-      <span class="offer-code" data-offer-code>{{ bd.offer.code | escape }}</span>
-      <button type="button" class="btn offer-copy" data-copy-code="{{ bd.offer.code | escape }}">Copy code</button>
-    </p>
-    {% endif %}
-    {% if bd.offer.terms %}<p class="small">{{ bd.offer.terms | escape }}</p>{% endif %}
-    {% if bd.offer.valid_until %}<p class="small">Valid until {{ bd.offer.valid_until | shortDate }}.</p>{% endif %}
+  {#- Deals right now: the Here News reader offer, coupons and sales, with their codes. #}
+  {%- set dl = bd | dealsOf %}
+  {%- if dl.length %}
+  <section class="business-deals" aria-label="Deals and promo codes">
+    <h2 class="small-heading">Deals &amp; promo codes</h2>
+    <div class="deal-list">
+    {%- for d in dl | head(3) %}
+      <div class="deal-item{% if d.kind == 'reader' %} is-reader{% endif %}">
+        <p class="deal-top"><span class="deal-badge">{{ d.label | escape }}</span>{% if d.kind == 'reader' %}<span class="deal-kind">{% if bd | isPartner %}Partner offer{% else %}Reader offer{% endif %} · Here News readers</span>{% endif %}</p>
+        <h3>{{ d.title | escape }}</h3>
+        {%- if d.code %}
+        <p class="offer-code-row"><span class="offer-code-label">Promo code</span>
+          <span class="offer-code" data-offer-code>{{ d.code | escape }}</span>
+          <button type="button" class="btn offer-copy" data-copy-code="{{ d.code | escape }}">Copy code</button>
+        </p>
+        {%- endif %}
+        {%- if d.terms and d.kind != 'sale' %}<p class="small">{{ d.terms | escape }}</p>{% endif %}
+        {%- if d.valid_until %}<p class="small deal-until">Valid until {{ d.valid_until | shortDate }}</p>{% endif %}
+        {%- if d.kind == 'sale' %}<p class="small"><a href="#menu" data-menu-open>See this week's prices →</a></p>{% endif %}
+      </div>
+    {%- endfor %}
+    </div>
+    {%- if dl.length > 3 %}<p class="deal-all"><a class="btn" href="#menu" data-menu-open>See all {{ dl.length }} deals</a></p>{% endif %}
   </section>
-  {% endif %}
+  {%- endif %}
 
   {% if bd.image %}
   <figure class="publication-cover-wrapper cover-large"><img class="publication-cover" src="{{ bd.image | escape }}" alt="{{ bd.title | escape }}"></figure>
@@ -107,6 +118,8 @@ eleventyComputed:
           <p class="menu-coupon-title">{{ it.name | escape }}</p>
           {%- if it.price %}<p class="menu-coupon-price">{{ it.price | escape }}</p>{% endif %}
           {%- if it.description %}<p class="menu-coupon-small">{{ it.description | escape }}</p>{% endif %}
+          {%- set code = (it.name + ' ' + (it.description or '')) | findCode %}
+          {%- if code %}<p class="menu-coupon-code"><span>{{ code | escape }}</span><button type="button" class="btn offer-copy" data-copy-code="{{ code | escape }}">Copy code</button></p>{% endif %}
           {%- if sec.valid_until %}<p class="menu-coupon-small">Valid until {{ sec.valid_until | shortDate }}</p>{% endif %}
         </div>
         {%- endfor %}{% endfor %}

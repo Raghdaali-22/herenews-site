@@ -457,6 +457,7 @@ collections:
         summary: "{{fields.title}}"
         fields:
           - { label: "Offer", name: "title", widget: "string", required: false, hint: "e.g. 10% off your order" }
+          - { label: "Card label (optional)", name: "badge", widget: "string", required: false, hint: "The short tag on the directory card, e.g. 10% off, $5 off, Free dessert. Leave empty and it's worked out from the offer." }
           - { label: "Promo code", name: "code", widget: "string", required: false, default: "HERENEWS", hint: "The code the business enters at the register. HERENEWS for all partners unless agreed otherwise." }
           - { label: "Terms", name: "terms", widget: "text", required: false, hint: "e.g. Dine-in or takeout. One use per visit. Not valid with other offers." }
           - { label: "Valid until", name: "valid_until", widget: "datetime", required: false, hint: "Leave empty for ongoing." }

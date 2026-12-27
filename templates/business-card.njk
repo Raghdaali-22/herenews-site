@@ -14,10 +14,11 @@
       <h2><a href="{{ bizUrl }}">{{ bd.title | escape }}</a></h2>
     </div>
   </div>
+  {%- set dl = bd | dealsOf %}{% set top = dl | bestDeal %}
+  {%- if top %}<p class="business-deal"><span class="deal-badge">{{ top.label | escape }}</span><span class="deal-text">{{ top.title | escape }}{% if dl.length > 1 %} <span class="deal-more">+{{ dl.length - 1 }} more</span>{% endif %}</span></p>{% endif %}
   {% if bd.description %}<p class="business-desc">{{ bd.description | escape }}</p>{% endif %}
   {%- set chips = (bd.vibes | asList) | concat(bd.amenities | asList) | concat(bd.highlights | asList) | head(4) %}
   <p class="business-chips"><span class="chip-sm open-badge" data-open-badge hidden></span>{% if bd.price_level %}<span class="chip-sm">{{ bd.price_level | priceLabel }}</span>{% endif %}{% for c in chips %}<span class="chip-sm">{{ c | escape }}</span>{% endfor %}</p>
   <p class="small match-reason" data-match-reason hidden></p>
-  {% if bd.offer | offerActive %}<p class="business-offer-teaser"><strong>Reader offer:</strong> {{ bd.offer.title | escape }}</p>{% endif %}
   <a class="publication-read" href="{{ bizUrl }}">View business →</a>
 </article>

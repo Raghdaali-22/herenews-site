@@ -556,6 +556,17 @@
     c.menu = (c.menu || []).filter(function (sec) { var t = sec.valid_until ? Date.parse(sec.valid_until) : NaN; return isNaN(t) || t + 864e5 > Date.now(); });
     return c;
   }
+  // Deals as the site shows them (assets/menu-book.js): label on the card, codes on the page.
+  function dealsFor(c, d) {
+    var MB = window.HereMenuBook;
+    if (!MB || !MB.deals) return offerActive(d.offer) ? [{ kind: 'reader', label: 'Offer', title: d.offer.title, code: d.offer.code || '', terms: d.offer.terms || '', valid_until: d.offer.valid_until || '' }] : [];
+    return MB.sortDeals(MB.deals(d.offer, c.menu, biz.food !== false));
+  }
+  function dealLine(dl) {
+    if (!dl.length) return null;
+    return h('p', { class: 'business-deal' }, [h('span', { class: 'deal-badge', text: dl[0].label }),
+      h('span', { class: 'deal-text' }, [dl[0].title, dl.length > 1 ? h('span', { class: 'deal-more', text: ' +' + (dl.length - 1) + ' more' }) : null])]);
+  }
   function renderCard(c) {
     var d = c.display, thumbSrc = c.logo || c.image;
     var head = h('div', { class: 'business-card-head' }, [
@@ -567,13 +578,14 @@
       head,
       c.description ? h('p', { class: 'business-desc', text: c.description }) : null,
       chipsRow('business-chips', c.opening_hours, d.price_level, chips),
-      offerActive(d.offer) ? h('p', { class: 'business-offer-teaser' }, [h('strong', { text: 'Reader offer:' }), ' ' + d.offer.title]) : null,
+      dealLine(dealsFor(c, d)),
       h('a', { class: 'publication-read', href: '#', text: 'View business →' })
     ]);
   }
   // The menu book, as the business page shows it (assets/menu-book.js). In the
   // preview it's shown open, inside the page, rather than over the screen.
   function fmtDay(v) { return new Date(v).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }); }
+  function codeOf(it) { var MB = window.HereMenuBook; return MB && MB.findCode ? MB.findCode([it.name, it.description].filter(Boolean).join(' ')) : ''; }
   function renderMenuBook(c, d) {
     var food = biz.food !== false, book = window.HereMenuBook ? window.HereMenuBook.pack(c.menu, food) : { coupons: [], pages: c.menu.map(function (s) { return { title: s.section || L.heading, sections: [s] }; }), series: '' };
     var files = c.menu_files, pageCount = book.pages.length + (files.length ? 1 : 0), printed = 'Printed ' + L.fileWord;
@@ -591,6 +603,7 @@
           h('p', { class: 'menu-coupon-title', text: it.name }),
           it.price ? h('p', { class: 'menu-coupon-price', text: it.price }) : null,
           it.description ? h('p', { class: 'menu-coupon-small', text: it.description }) : null,
+          codeOf(it) ? h('p', { class: 'menu-coupon-code' }, [h('span', { text: codeOf(it) })]) : null,
           sec.valid_until ? h('p', { class: 'menu-coupon-small', text: 'Valid until ' + fmtDay(sec.valid_until) }) : null
         ]));
       });
@@ -665,14 +678,21 @@
       hasMenu ? h('a', { class: 'btn', href: '#', 'data-jump': 'menu', text: L.button }) : null,
       c.booking_url ? h('a', { class: 'btn', href: '#', text: 'Book / Order' }) : null
     ]));
-    if (offerActive(d.offer)) {
-      var o = d.offer;
-      kids.push(h('section', { class: 'business-offer' }, [
-        h('p', { class: 'ad-label', text: (TIER_LABELS[biz.tier] ? 'Partner offer' : 'Reader offer') + ' · Here News readers' }),
-        h('h2', { text: o.title }),
-        o.code ? h('p', { class: 'offer-code-row' }, ['Show this or mention the code at checkout: ', h('span', { class: 'offer-code', text: o.code })]) : null,
-        o.terms ? h('p', { class: 'small', text: o.terms }) : null,
-        o.valid_until ? h('p', { class: 'small', text: 'Valid until ' + new Date(o.valid_until).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }) + '.' }) : null
+    var dl = dealsFor(c, d);
+    if (dl.length) {
+      kids.push(h('section', { class: 'business-deals' }, [
+        h('h2', { class: 'small-heading', text: 'Deals & promo codes' }),
+        h('div', { class: 'deal-list' }, dl.slice(0, 3).map(function (x) {
+          return h('div', { class: 'deal-item' + (x.kind === 'reader' ? ' is-reader' : '') }, [
+            h('p', { class: 'deal-top' }, [h('span', { class: 'deal-badge', text: x.label }),
+              x.kind === 'reader' ? h('span', { class: 'deal-kind', text: (TIER_LABELS[biz.tier] ? 'Partner offer' : 'Reader offer') + ' · Here News readers' }) : null]),
+            h('h3', { text: x.title }),
+            x.code ? h('p', { class: 'offer-code-row' }, [h('span', { class: 'offer-code-label', text: 'Promo code' }), h('span', { class: 'offer-code', text: x.code })]) : null,
+            x.terms && x.kind !== 'sale' ? h('p', { class: 'small', text: x.terms }) : null,
+            x.valid_until ? h('p', { class: 'small deal-until', text: 'Valid until ' + fmtDay(x.valid_until) }) : null
+          ]);
+        })),
+        dl.length > 3 ? h('p', { class: 'deal-all' }, [h('a', { class: 'btn', href: '#', 'data-jump': 'menu', text: 'See all ' + dl.length + ' deals' })]) : null
       ]));
     }
     if (c.image) kids.push(h('figure', { class: 'publication-cover-wrapper cover-large' }, [h('img', { class: 'publication-cover', src: srcFor(c.image), alt: c.title })]));

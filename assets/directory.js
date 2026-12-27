@@ -191,7 +191,7 @@
     var extras = [];
     if (!st.open && it.open) extras.push({ now: 'open now', late: 'open late', early: 'opens early', weekend: 'open weekends' }[it.open]);
     if (!st.price && it.maxPrice) extras.push('affordable');
-    if (!st.offers && it.offers) extras.push('with a reader offer');
+    if (!st.offers && it.offers) extras.push('with deals');
     if (!st.sort && it.sort === 'near') extras.push('nearest first');
     var count = n === 1 ? '1 place' : n + ' places';
     if (pages > 1) count = 'Showing ' + (first + 1) + '–' + last + ' of ' + n + ' places';

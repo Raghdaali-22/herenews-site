@@ -41,7 +41,91 @@
     return { coupons: coupons, pages: pages, series: series };
   }
 
-  var api = { pack: pack, isCoupon: isCoupon };
+  // ---- Deals: the reader offer, coupons and current sales ----
+  // A short label for a card ("10% off", "$5 off", "Buy 1, get 1"), worked out
+  // from the wording, unless the editor typed one.
+  function dealLabel(text, price) {
+    var t = String(text || '');
+    var m = /(up to\s+)?(\d+(?:\s*[–-]\s*\d+)?)\s*%\s*off/i.exec(t) || /save\s+()(\d+(?:\s*[–-]\s*\d+)?)\s*%/i.exec(t);
+    if (m) return (m[1] ? 'Up to ' : '') + m[2].replace(/\s+/g, '') + '% off';
+    m = /\$\s?(\d+(?:\.\d\d)?)\s*off/i.exec(t) || /save\s+\$\s?(\d+(?:\.\d\d)?)/i.exec(t);
+    if (m) return '$' + m[1] + ' off';
+    if (/\bBOGO\b|buy\s*(?:one|1)[\s,]*get\s*(?:one|1)/i.test(t)) return 'Buy 1, get 1';
+    m = /(\d+)\s*for\s*\$\s?(\d+(?:\.\d\d)?)/i.exec(t);
+    if (m) return m[1] + ' for $' + m[2];
+    if (/\bfree\b/i.test(t)) return 'Free item';
+    if (price && /^\$\s?\d+(?:\.\d\d)?$/.test(String(price).trim())) return String(price).trim() + ' deal';
+    return 'Deal';
+  }
+  // A promo code written into the text, e.g. "USE COUPON CODE: SUBDEAL" or "Code 59TOTE26".
+  function findCode(text) {
+    var re = /\bcode\s*[:#]?\s*([A-Za-z0-9][A-Za-z0-9_-]{2,19})\b/gi, m;
+    while ((m = re.exec(String(text || '')))) {
+      if (m[1] === m[1].toUpperCase() && m[1].length >= 4) return m[1];
+    }
+    return '';
+  }
+  // "… USE COUPON CODE: FRESH" → "…": the code is shown on its own.
+  function withoutCode(text, code) {
+    var esc = code.replace(/[-]/g, '\\-');
+    return String(text || '').replace(new RegExp('[.,;]?\\s*(?:use\\s+)?(?:coupon\\s+|promo\\s+|online\\s+)?code\\s*[:#]?\\s*' + esc + '\\b\\.?\\s*$', 'i'), '').trim();
+  }
+  function untilOk(v, now, graceDays) {
+    var t = v ? Date.parse(v) : NaN;
+    return isNaN(t) || t + (graceDays || 0) * 864e5 > now;
+  }
+  // Every deal a business has right now. `menu` should already be the current
+  // menu (expired sections dropped). Reader offer first.
+  function deals(offer, menu, food, now) {
+    now = now || Date.now();
+    var out = [];
+    if (offer && offer.title && untilOk(offer.valid_until, now, 0)) {
+      out.push({ kind: 'reader', label: String(offer.badge || '').trim() || dealLabel(offer.title + ' ' + (offer.terms || '')),
+        title: offer.title, code: offer.code || '', terms: offer.terms || '', valid_until: offer.valid_until || '' });
+    }
+    var sale = null;
+    (menu || []).forEach(function (sec) {
+      if (!sec || !sec.items || !sec.items.length || !untilOk(sec.valid_until, now, 1)) return;
+      if (isCoupon(sec, food)) {
+        sec.items.forEach(function (it) {
+          if (!it || !it.name) return;
+          var text = [it.name, it.description].filter(Boolean).join(' '), code = findCode(text);
+          // The price column often says it best ("Free gift", "40–80% off").
+          var p = String(it.price || '').trim();
+          var label = p && p.length <= 16 && /off|free|bogo/i.test(p) ? p.charAt(0).toUpperCase() + p.slice(1) : dealLabel(text, it.price);
+          out.push({ kind: 'coupon', label: label, title: it.name, price: it.price || '',
+            code: code, terms: code ? withoutCode(it.description, code) : it.description || '', section: sec.section || '', valid_until: sec.valid_until || '' });
+        });
+      } else if (!sale && /weekly ad|\bsale\b|flyer/i.test(sec.section || '')) {
+        var weekly = /weekly ad/i.test(sec.section);
+        sale = { kind: 'sale', label: weekly ? 'Weekly ad' : 'On sale', title: weekly ? 'This week\u2019s sale prices' : sec.section, code: '', terms: '', valid_until: sec.valid_until || '' };
+      }
+    });
+    if (sale) out.push(sale);
+    return out;
+  }
+  // The label to put on a directory card: the biggest saving we can tell.
+  function dealScore(d) {
+    var m = /^(?:Up to )?(\d+)(?:[–-](\d+))?% off/i.exec(d.label);
+    if (m) return (/^up/i.test(d.label) ? 950 : 1000) + Number(m[2] || m[1]);
+    if (/^\$[\d.]+ off/.test(d.label)) return 900 + parseFloat(d.label.slice(1));
+    if (d.label === 'Buy 1, get 1') return 800;
+    if (/^free/i.test(d.label)) return 700;
+    return d.kind === 'reader' ? 600 : d.kind === 'coupon' ? 500 : 100;
+  }
+  function bestDeal(list) {
+    if (!list || !list.length) return null;
+    return sortDeals(list)[0];
+  }
+  // Reader offer first, then the biggest savings.
+  function sortDeals(list) {
+    return (list || []).map(function (d, i) { return { d: d, i: i }; }).sort(function (a, b) {
+      var r = (b.d.kind === 'reader') - (a.d.kind === 'reader');
+      return r || dealScore(b.d) - dealScore(a.d) || a.i - b.i;
+    }).map(function (x) { return x.d; });
+  }
+
+  var api = { pack: pack, isCoupon: isCoupon, deals: deals, bestDeal: bestDeal, sortDeals: sortDeals, dealLabel: dealLabel, findCode: findCode };
   if (typeof module === 'object' && module.exports) { module.exports = api; return; }
 
   // ---------------------------------------------------------------- browser
