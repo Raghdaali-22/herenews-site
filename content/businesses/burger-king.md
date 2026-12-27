@@ -1,5 +1,6 @@
 ---
 title: "Burger King"
+logo: "/assets/uploads/logos/burger-king.png"
 website: "https://www.bk.com"
 instagram: "https://www.instagram.com/burgerking"
 facebook: "https://www.facebook.com/BurgerKing"

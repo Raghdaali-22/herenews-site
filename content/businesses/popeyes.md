@@ -1,5 +1,6 @@
 ---
 title: "Popeyes"
+logo: "/assets/uploads/logos/popeyes.png"
 slug: "popeyes"
 tier: "listing"
 billing: "complimentary"
