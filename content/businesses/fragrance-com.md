@@ -1,5 +1,6 @@
 ---
 title: "Fragrance.com"
+logo: "/assets/uploads/logos/fragrance-com.png"
 slug: "fragrance-com"
 tier: "listing"
 billing: "complimentary"

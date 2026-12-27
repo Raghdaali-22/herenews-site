@@ -1,5 +1,6 @@
 ---
 title: "Cuppi Coffee"
+logo: "/assets/uploads/logos/cuppi-coffee.png"
 slug: "cuppi-coffee"
 tier: "listing"
 billing: "complimentary"

@@ -1,5 +1,6 @@
 ---
 title: "Silver Diner"
+logo: "/assets/uploads/logos/silver-diner.png"
 slug: "silver-diner"
 tier: "listing"
 billing: "complimentary"
