@@ -1,5 +1,6 @@
 ---
 title: "Grill Kabob"
+logo: "/assets/uploads/logos/grill-kabob.png"
 slug: "grill-kabob"
 tier: "listing"
 billing: "complimentary"

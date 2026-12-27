@@ -463,6 +463,14 @@ module.exports = function(eleventyConfig) {
   // Menu / offers sections with a "Valid until" date stop showing the day
   // after it (the site rebuilds every night).
   eleventyConfig.addFilter("currentMenu", menu => currentMenu(menu));
+  // Pages and coupons of the menu book (assets/menu-book.js groups them the same way in the portal preview).
+  // Current deals (reader offer, coupons, weekly ads) and the one label for the card.
+  const MenuBook = require("./assets/menu-book.js");
+  const dealsOf = d => MenuBook.sortDeals(MenuBook.deals(d.offer, currentMenu(d.menu), d.business_type === "Restaurants & Cafés"));
+  eleventyConfig.addFilter("dealsOf", d => dealsOf(d || {}));
+  eleventyConfig.addFilter("findCode", text => MenuBook.findCode(text));
+  eleventyConfig.addFilter("bestDeal", list => MenuBook.bestDeal(asList(list)));
+  eleventyConfig.addFilter("menuBook", (menu, food) => require("./assets/menu-book.js").pack(asList(menu), food !== false));
   eleventyConfig.addFilter("lines", value => String(value || "").split(/\n+/).map(l => l.trim()).filter(Boolean));
   eleventyConfig.addFilter("businessTypes", items => [...new Set(asList(items).map(i => i.data.business_type).filter(Boolean))].sort());
   // Local business search: everything the browser needs to search and
@@ -473,7 +481,7 @@ module.exports = function(eleventyConfig) {
     .filter(Boolean).join("\n");
   eleventyConfig.addFilter("businessesData", items => asList(items).map(item => {
     const d = item.data;
-    const offerActive = !!(d.offer && d.offer.title) && (toTime(d.offer.valid_until) === null || toTime(d.offer.valid_until) > Date.now());
+    const deals = dealsOf(d);
     return {
       id: pageSlug(item),
       url: `/businesses/${pageSlug(item)}/`,
@@ -493,7 +501,8 @@ module.exports = function(eleventyConfig) {
       tags: asList(d.tags),
       hours: asList(d.opening_hours).filter(h => h && h.open && h.close && asList(h.days).length)
         .map(h => ({ days: asList(h.days), open: String(h.open), close: String(h.close) })),
-      offer: offerActive ? { title: d.offer.title } : null,
+      // Anything on offer right now (reader offer, coupons, a current weekly ad).
+      offer: deals.length ? { title: deals.map(x => [x.label, x.title].join(" ")).join(". "), label: MenuBook.bestDeal(deals).label, count: deals.length } : null,
       // Menu words (typed menu + text read from uploaded menus), English and
       // Arabic. Searched, never shown in the directory.
       menu: menuSearchText(d).slice(0, 6000),
@@ -527,7 +536,7 @@ module.exports = function(eleventyConfig) {
       languages: [...used("languages")].sort(),
       prices: [...used("price_level")].sort(),
       hasHours: list.some(i => asList(i.data.opening_hours).length),
-      hasOffers: list.some(i => i.data.offer && i.data.offer.title)
+      hasOffers: list.some(i => dealsOf(i.data).length)
     };
   });
   eleventyConfig.addFilter("concat", (a, b) => asList(a).concat(asList(b)));

@@ -1,5 +1,11 @@
 ---
 title: "Maggiano's Little Italy"
+logo: "/assets/uploads/logos/maggianos-little-italy.png"
+website: "https://www.maggianos.com"
+instagram: "https://www.instagram.com/maggianoslittleitaly"
+facebook: "https://www.facebook.com/Maggianos"
+x: "https://x.com/Maggianos"
+linkedin: "https://www.linkedin.com/company/maggiano%27s-little-italy"
 slug: "maggianos-little-italy"
 tier: "listing"
 billing: "complimentary"

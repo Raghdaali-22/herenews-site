@@ -1,5 +1,6 @@
 ---
 title: "Ulta Beauty | Springfield"
+logo: "/assets/uploads/logos/ulta-beauty-springfield.png"
 slug: "ulta-beauty-springfield"
 tier: "listing"
 billing: "complimentary"

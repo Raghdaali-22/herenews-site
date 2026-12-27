@@ -41,25 +41,36 @@ eleventyComputed:
     {%- if bd.website %}<a class="btn" href="{{ bd.website | escape }}" target="_blank" rel="noopener" data-track-kind="website">Website</a>{% endif %}
     {%- set menuSecs = bd.menu | currentMenu %}{% set menuFiles = bd.menu_files | asList %}
     {%- set isFood = bd.business_type | isFoodBusiness %}{% set menuWord = "Menu" if isFood else "Offers & coupons" %}{% set fileWord = "menu" if isFood else "flyer" %}
-    {%- if menuSecs.length or menuFiles.length %}<a class="btn" href="#menu" data-track-kind="menu">{{ "Menu" if isFood else "Offers" }}</a>
+    {%- if menuSecs.length or menuFiles.length %}<a class="btn" href="#menu" data-menu-open data-track-kind="menu">{{ "Menu" if isFood else "Offers" }}</a>
     {%- elif bd.menu_url %}<a class="btn" href="{{ bd.menu_url | escape }}" target="_blank" rel="noopener" data-track-kind="menu">Menu</a>{% endif %}
     {%- if bd.booking_url %}<a class="btn" href="{{ bd.booking_url | escape }}" target="_blank" rel="noopener" data-track-kind="booking">Book / Order</a>{% endif %}
   </div>
 
-  {% if bd.offer | offerActive %}
-  <section class="business-offer" aria-label="Here News reader offer">
-    <p class="ad-label">{% if bd | isPartner %}Partner offer{% else %}Reader offer{% endif %} · Here News readers</p>
-    <h2>{{ bd.offer.title | escape }}</h2>
-    {% if bd.offer.code %}
-    <p class="offer-code-row">Show this or mention the code at checkout:
-      <span class="offer-code" data-offer-code>{{ bd.offer.code | escape }}</span>
-      <button type="button" class="btn offer-copy" data-copy-code="{{ bd.offer.code | escape }}">Copy code</button>
-    </p>
-    {% endif %}
-    {% if bd.offer.terms %}<p class="small">{{ bd.offer.terms | escape }}</p>{% endif %}
-    {% if bd.offer.valid_until %}<p class="small">Valid until {{ bd.offer.valid_until | shortDate }}.</p>{% endif %}
+  {#- Deals right now: the Here News reader offer, coupons and sales, with their codes. #}
+  {%- set dl = bd | dealsOf %}
+  {%- if dl.length %}
+  <section class="business-deals" aria-label="Deals and promo codes">
+    <h2 class="small-heading">Deals &amp; promo codes</h2>
+    <div class="deal-list">
+    {%- for d in dl | head(3) %}
+      <div class="deal-item{% if d.kind == 'reader' %} is-reader{% endif %}">
+        <p class="deal-top"><span class="deal-badge">{{ d.label | escape }}</span>{% if d.kind == 'reader' %}<span class="deal-kind">{% if bd | isPartner %}Partner offer{% else %}Reader offer{% endif %} · Here News readers</span>{% endif %}</p>
+        <h3>{{ d.title | escape }}</h3>
+        {%- if d.code %}
+        <p class="offer-code-row"><span class="offer-code-label">Promo code</span>
+          <span class="offer-code" data-offer-code>{{ d.code | escape }}</span>
+          <button type="button" class="btn offer-copy" data-copy-code="{{ d.code | escape }}">Copy code</button>
+        </p>
+        {%- endif %}
+        {%- if d.terms and d.kind != 'sale' %}<p class="small">{{ d.terms | escape }}</p>{% endif %}
+        {%- if d.valid_until %}<p class="small deal-until">Valid until {{ d.valid_until | shortDate }}</p>{% endif %}
+        {%- if d.kind == 'sale' %}<p class="small"><a href="#menu" data-menu-open>See this week's prices →</a></p>{% endif %}
+      </div>
+    {%- endfor %}
+    </div>
+    {%- if dl.length > 3 %}<p class="deal-all"><a class="btn" href="#menu" data-menu-open>See all {{ dl.length }} deals</a></p>{% endif %}
   </section>
-  {% endif %}
+  {%- endif %}
 
   {% if bd.image %}
   <figure class="publication-cover-wrapper cover-large"><img class="publication-cover" src="{{ bd.image | escape }}" alt="{{ bd.title | escape }}"></figure>
@@ -74,31 +85,99 @@ eleventyComputed:
   {% endif %}
 
   {% if menuSecs.length or menuFiles.length %}
-  <section class="business-menu" id="menu" aria-label="{{ menuWord }}">
-    <h2 class="small-heading">{{ menuWord }}</h2>
-    {%- for sec in menuSecs %}
-    <div class="menu-section">
-      {% if sec.section %}<h3>{{ sec.section | escape }}</h3>{% endif %}
-      {%- if sec.valid_until %}<p class="small menu-valid">Valid until {{ sec.valid_until | shortDate }}</p>{% endif %}
-      <ul class="menu-items">
-        {%- for it in sec.items | asList %}
-        <li><span class="menu-item-name">{{ it.name | escape }}</span>{% if it.price %}<span class="menu-item-price">{{ it.price | escape }}</span>{% endif %}{% if it.description %}<span class="menu-item-desc">{{ it.description | escape }}</span>{% endif %}</li>
-        {%- endfor %}
-      </ul>
-    </div>
-    {%- endfor %}
-    {%- if menuFiles.length %}
-    <div class="menu-files">
-      {%- for f in menuFiles %}
-      {%- if f | lower | replace(".pdf", "") != f | lower %}
-      <a class="btn" href="{{ f | escape }}" target="_blank" rel="noopener" data-track-kind="menu">View {{ fileWord }} (PDF){% if menuFiles.length > 1 %} {{ loop.index }}{% endif %}</a>
-      {%- else %}
-      <a class="menu-file-thumb" href="{{ f | escape }}" target="_blank" rel="noopener" data-track-kind="menu"><img src="{{ f | escape }}" alt="{{ "Menu" if isFood else "Flyer" }} page {{ loop.index }}" loading="lazy"></a>
+  {%- set book = menuSecs | menuBook(isFood) %}
+  {%- set pageCount = book.pages.length + (1 if menuFiles.length else 0) %}
+  {#- The menu book: hidden until "Menu" is tapped (assets/menu-book.js). Without
+      JavaScript the Menu link still opens it, as a page you can swipe through. #}
+  <div class="menu-book" id="menu" data-menu-book role="dialog" aria-modal="true" aria-label="{{ menuWord }}: {{ bd.title | escape }}">
+    <div class="menu-book-card">
+      <header class="menu-book-top">
+        <div>
+          <p class="menu-book-kicker">{{ bd.title | escape }}</p>
+          <h2>{{ menuWord }}</h2>
+          {%- if book.series %}<p class="menu-book-series">{{ book.series | escape }}</p>{% endif %}
+        </div>
+        <a class="menu-book-close" href="#" data-menu-close aria-label="Close the {{ menuWord | lower }}">Close</a>
+      </header>
+
+      {%- set showOffer = bd.offer | offerActive %}
+      {%- if showOffer or book.coupons.length %}
+      <div class="menu-coupons" aria-label="Coupons">
+        {%- if showOffer %}
+        <div class="menu-coupon is-reader">
+          <p class="menu-coupon-label">Here News reader offer</p>
+          <p class="menu-coupon-title">{{ bd.offer.title | escape }}</p>
+          {%- if bd.offer.code %}<p class="menu-coupon-code"><span>{{ bd.offer.code | escape }}</span><button type="button" class="btn offer-copy" data-copy-code="{{ bd.offer.code | escape }}">Copy code</button></p>{% endif %}
+          {%- if bd.offer.terms %}<p class="menu-coupon-small">{{ bd.offer.terms | escape }}</p>{% endif %}
+          {%- if bd.offer.valid_until %}<p class="menu-coupon-small">Valid until {{ bd.offer.valid_until | shortDate }}</p>{% endif %}
+        </div>
+        {%- endif %}
+        {%- for sec in book.coupons %}{% for it in sec.items | asList %}
+        <div class="menu-coupon">
+          <p class="menu-coupon-label">{{ sec.section | escape }}</p>
+          <p class="menu-coupon-title">{{ it.name | escape }}</p>
+          {%- if it.price %}<p class="menu-coupon-price">{{ it.price | escape }}</p>{% endif %}
+          {%- if it.description %}<p class="menu-coupon-small">{{ it.description | escape }}</p>{% endif %}
+          {%- set code = (it.name + ' ' + (it.description or '')) | findCode %}
+          {%- if code %}<p class="menu-coupon-code"><span>{{ code | escape }}</span><button type="button" class="btn offer-copy" data-copy-code="{{ code | escape }}">Copy code</button></p>{% endif %}
+          {%- if sec.valid_until %}<p class="menu-coupon-small">Valid until {{ sec.valid_until | shortDate }}</p>{% endif %}
+        </div>
+        {%- endfor %}{% endfor %}
+      </div>
       {%- endif %}
-      {%- endfor %}
+
+      {%- if pageCount > 1 %}
+      <nav class="menu-book-tabs" aria-label="Pages">
+        {%- for pg in book.pages %}<button type="button" data-menu-go="{{ loop.index0 }}">{{ pg.title | escape }}</button>{% endfor %}
+        {%- if menuFiles.length %}<button type="button" data-menu-go="{{ book.pages.length }}">Printed {{ fileWord }}</button>{% endif %}
+      </nav>
+      {%- endif %}
+
+      {%- if pageCount %}
+      <div class="menu-book-pages" data-menu-pages>
+        {%- for pg in book.pages %}
+        <section class="menu-page" data-menu-page data-title="{{ pg.title | escape }}" aria-label="{{ pg.title | escape }}">
+          <p class="menu-page-no">{{ loop.index }} / {{ pageCount }}</p>
+          {%- for sec in pg.sections %}
+          <div class="menu-section">
+            {% if sec.section %}<h3>{{ sec.section | escape }}</h3>{% endif %}
+            {%- if sec.valid_until %}<p class="menu-valid">Valid until {{ sec.valid_until | shortDate }}</p>{% endif %}
+            <ul class="menu-items">
+              {%- for it in sec.items | asList %}
+              <li><span class="menu-item-name">{{ it.name | escape }}</span>{% if it.price %}<span class="menu-item-price">{{ it.price | escape }}</span>{% endif %}{% if it.description %}<span class="menu-item-desc">{{ it.description | escape }}</span>{% endif %}</li>
+              {%- endfor %}
+            </ul>
+          </div>
+          {%- endfor %}
+        </section>
+        {%- endfor %}
+        {%- if menuFiles.length %}
+        <section class="menu-page" data-menu-page data-title="Printed {{ fileWord }}" aria-label="Printed {{ fileWord }}">
+          <p class="menu-page-no">{{ pageCount }} / {{ pageCount }}</p>
+          <h3>Printed {{ fileWord }}</h3>
+          <div class="menu-files">
+            {%- for f in menuFiles %}
+            {%- if f | lower | replace(".pdf", "") != f | lower %}
+            <a class="btn" href="{{ f | escape }}" target="_blank" rel="noopener" data-track-kind="menu">View {{ fileWord }} (PDF){% if menuFiles.length > 1 %} {{ loop.index }}{% endif %}</a>
+            {%- else %}
+            <a class="menu-file-thumb" href="{{ f | escape }}" target="_blank" rel="noopener" data-track-kind="menu"><img src="{{ f | escape }}" alt="{{ "Menu" if isFood else "Flyer" }} page {{ loop.index }}" loading="lazy"></a>
+            {%- endif %}
+            {%- endfor %}
+          </div>
+        </section>
+        {%- endif %}
+      </div>
+      {%- endif %}
+
+      {%- if pageCount > 1 %}
+      <footer class="menu-book-nav">
+        <button type="button" class="menu-flip" data-menu-prev aria-label="Previous page">← <span></span></button>
+        <p class="menu-book-count" data-menu-count aria-live="polite"></p>
+        <button type="button" class="menu-flip" data-menu-next aria-label="Next page"><span></span> →</button>
+      </footer>
+      {%- endif %}
     </div>
-    {%- endif %}
-  </section>
+  </div>
   {% endif %}
 
   {% set photos = bd.gallery | asList %}
@@ -144,6 +223,7 @@ eleventyComputed:
 </article>
 
 <script src="/assets/dirsearch-core.js"></script>
+<script src="/assets/menu-book.js" defer></script>
 <script>
   // Today's row in the hours table, and an "Open now / Closed now" badge.
   (function () {

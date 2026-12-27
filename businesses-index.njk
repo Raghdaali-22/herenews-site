@@ -40,6 +40,7 @@ eleventyExcludeFromCollections: true
   <div class="dir-quick" aria-label="Quick filters">
     {%- for t in f.types %}{% if t.name == "Restaurants & Cafés" %}<button type="button" class="pill pill-hungry" data-quick="type" data-value="{{ t.name | escape }}">Hungry?</button>{% endif %}{% endfor %}
     {%- if f.hasHours %}<button type="button" class="pill" data-quick="open" data-value="now">Open now</button>{% endif %}
+    {%- if f.hasOffers %}<button type="button" class="pill pill-deals" data-quick="offers" data-value="1">Deals &amp; coupons</button>{% endif %}
   </div>
 
   <div class="dir-panel card" data-dir-panel hidden>
@@ -83,7 +84,7 @@ eleventyExcludeFromCollections: true
     {%- endif %}
     {%- if f.hasOffers %}
     <fieldset><legend>Offers</legend>
-      <label class="chip"><input type="checkbox" name="offers" value="1"> Has a Here News reader offer</label>
+      <label class="chip"><input type="checkbox" name="offers" value="1"> Has a coupon, promo or sale right now</label>
     </fieldset>
     {%- endif %}
     <p><button type="button" class="btn" data-dir-clear>Clear all</button></p>

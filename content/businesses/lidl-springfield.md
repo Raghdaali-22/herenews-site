@@ -1,5 +1,6 @@
 ---
 title: "Lidl | Springfield"
+logo: "/assets/uploads/logos/lidl-springfield.png"
 slug: "lidl-springfield"
 tier: "listing"
 billing: "complimentary"

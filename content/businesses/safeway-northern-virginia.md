@@ -1,5 +1,6 @@
 ---
 title: "Safeway | Northern Virginia"
+logo: "/assets/uploads/logos/safeway-northern-virginia.png"
 slug: "safeway-northern-virginia"
 tier: "listing"
 billing: "complimentary"
