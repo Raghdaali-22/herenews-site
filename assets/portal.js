@@ -633,7 +633,7 @@
     ]));
     var tabs = book.pages.map(function (pg, i) { return h('button', { type: 'button', 'data-menu-go': String(i), text: pg.title }); });
     if (files.length) tabs.push(h('button', { type: 'button', 'data-menu-go': String(book.pages.length), text: printed }));
-    var el = h('div', { class: 'menu-book is-inline', 'data-preview-menu': true }, [h('div', { class: 'menu-book-card' }, [
+    var el = h('div', { class: 'menu-book is-inline', 'data-preview-menu': true }, [h('div', { class: 'menu-book-card' + (pageCount ? '' : ' is-coupons-only') }, [
       h('header', { class: 'menu-book-top' }, [h('div', {}, [
         h('p', { class: 'menu-book-kicker', text: c.title }),
         h('h2', { text: L.heading }),

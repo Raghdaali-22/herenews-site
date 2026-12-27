@@ -19,5 +19,6 @@ instagram: "https://www.instagram.com/leaffilter"
 facebook: "https://www.facebook.com/LeafFilter/"
 youtube: "https://www.youtube.com/user/LeafFilter1"
 linkedin: "https://www.linkedin.com/company/leaffilter-north-inc"
+menu: [{"section": "Offers", "items": [{"name": "Senior & military discount"}]}]
 ---
 LeafFilter Gutter Protection fits a surgical-grade stainless micromesh gutter guard over your existing gutters, filtering more than 14 gallons of water a minute and keeping leaves and debris out, without new gutters and without disturbing your shingles. The company, which says it is trusted by over a million homeowners, installs year-round and starts with a free gutter inspection. Call 1-571-989-1941 or visit leaffilter.com.

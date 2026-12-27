@@ -16,5 +16,6 @@ website: "https://www.supernovaairduct.com"
 hours: "Call for an appointment: (703) 643-9188"
 logo: "/assets/uploads/logos/supernova-air-duct-cleaning.png"
 yelp: "https://www.yelp.com/biz/supernova-air-duct-cleaning-fairfax-2"
+menu: [{"section": "Offers", "items": [{"name": "Gold package $85 (reg. $170)", "price": "$85"}, {"name": "Platinum package $145 (reg. $290)", "price": "$145"}, {"name": "10% off for seniors, expectant mothers and military"}]}]
 ---
 SuperNoVA Air Duct Cleaning LLC is a locally owned, insured and bonded air duct and dryer vent cleaning company. Using up-to-date equipment and products without harsh or toxic solutions, it cleans supply ducts (unlimited vents), deodorizes, deep-cleans dryer vents, 'prevent fires!', and finishes with a full system inspection. Valpak packages: Gold $85 (reg. $170) and Platinum $145 (reg. $290), plus 10% off for seniors, expectant mothers and military. Call 703-643-9188 or visit supernovaairduct.com.
