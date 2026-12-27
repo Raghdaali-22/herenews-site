@@ -17,8 +17,13 @@
   var WEIGHTS = { title: 3, subtitle: 2, description: 2, body: 1 };
   var MIN_SCORE = 2;
 
+  // Lower-case, and fold the usual Arabic spelling variations (hamza forms of
+  // alef, alef maqsura, vowel marks, tatweel) so "أرلينغتون" matches "ارلينغتون".
   function lower(value) {
-    return String(value || '').toLowerCase();
+    return String(value || '').toLowerCase()
+      .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+      .replace(/[\u0622\u0623\u0625\u0671]/g, '\u0627')
+      .replace(/\u0649/g, '\u064A');
   }
 
   function escapeRegExp(value) {
@@ -29,7 +34,9 @@
   function countMatches(text, phrase) {
     phrase = lower(phrase).trim();
     if (!phrase || !text) return 0;
-    var re = new RegExp('(^|[^\\p{L}\\p{N}])' + escapeRegExp(phrase) + '(?=$|[^\\p{L}\\p{N}])', 'gu');
+    // Arabic joins و/ف/ب/ل/ك onto the next word ("وسبرينغفيلد"), so allow one.
+    var prefix = /^[\u0600-\u06FF]/.test(phrase) ? '[\u0648\u0641\u0628\u0644\u0643]?' : '';
+    var re = new RegExp('(^|[^\\p{L}\\p{N}])' + prefix + escapeRegExp(phrase) + '(?=$|[^\\p{L}\\p{N}])', 'gu');
     var count = 0;
     while (re.exec(text)) count++;
     return count;
