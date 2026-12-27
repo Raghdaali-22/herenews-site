@@ -42,7 +42,9 @@ async function fakeFetch(input, init = {}) {
   const method = (init.method || (input.method) || "GET").toUpperCase();
   if (url.hostname === "api.github.com") {
     const m = /^\/repos\/o\/r\/contents\/(.+)$/.exec(url.pathname);
-    const path = decodeURIComponent(m[1]);
+    // Files on other branches are stored as "branch:path".
+    const ref = method === "GET" ? url.searchParams.get("ref") : JSON.parse(init.body).branch;
+    const path = (ref && ref !== "main" ? ref + ":" : "") + decodeURIComponent(m[1]);
     const f = repo.get(path);
     if (method === "GET") {
       if (!f) return new Response("{}", { status: 404 });
@@ -253,4 +255,43 @@ test("restaurants get a menu; other businesses get flyers and coupons", async ()
     assert.equal((await req("POST", `/business/${slug}/read-menu`, { token: t, body: { file: up.path } })).status, 200);
     assert.match(aiPrompts[0], word);
   }
+});
+
+test("a save also goes into an open editor draft of the same listing, keeping the draft's other edits", async () => {
+  // Staff have an unpublished draft with a new phone number and a different description.
+  const draftPath = "cms/businesses/alpha-cafe:content/businesses/alpha-cafe.md";
+  repo.set(draftPath, { text: listing("Alpha Café", 'phone: "(703) 555-0199"\n').replace("Old description", "Draft description"), sha: "d1" });
+  await giveAccess("owner@alpha.com", "alpha-cafe");
+  const t = await signIn("owner@alpha.com");
+  const res = await req("PUT", "/business/alpha-cafe", { token: t, body: { changes: { description: "Owner's new description", website: "https://alpha.example" }, version: "a1" } });
+  assert.equal(res.status, 200);
+  const live = repo.get("content/businesses/alpha-cafe.md").text;
+  assert.match(live, /Owner's new description/);
+  assert.doesNotMatch(live, /555-0199/);
+  const draft = repo.get(draftPath);
+  assert.match(draft.message, /draft kept in step/);
+  assert.match(draft.text, /description: "Owner's new description"/);
+  assert.match(draft.text, /website: "https:\/\/alpha.example"/);
+  assert.match(draft.text, /phone: "\(703\) 555-0199"/, "the draft's own edits stay");
+  // No draft: nothing is created on another branch.
+  await giveAccess("owner@beta.com", "beta-grill");
+  const t2 = await signIn("owner@beta.com");
+  await req("PUT", "/business/beta-grill", { token: t2, body: { changes: { description: "New" }, version: "b1" } });
+  assert.ok(![...repo.keys()].some((k) => k.startsWith("cms/businesses/beta-grill")));
+});
+
+test("menu sections keep a valid-until date; bad dates and oversized menus are refused", async () => {
+  await giveAccess("owner@gamma.com", "gamma-blinds");
+  const t = await signIn("owner@gamma.com");
+  const menu = [{ section: "Weekly ad", valid_until: "2027-01-05", items: [{ name: "Blinds", price: "20% off" }] }, { section: "Always", valid_until: "", items: [{ name: "Free estimate" }] }];
+  const ok = await req("PUT", "/business/gamma-blinds", { token: t, body: { changes: { menu }, version: "g1" } });
+  assert.equal(ok.status, 200);
+  const saved = (await ok.json()).business.menu;
+  assert.equal(saved[0].valid_until, "2027-01-05");
+  assert.equal("valid_until" in saved[1], false);
+  const v = repo.get("content/businesses/gamma-blinds.md").sha;
+  const bad = await req("PUT", "/business/gamma-blinds", { token: t, body: { changes: { menu: [{ section: "X", valid_until: "next week", items: [{ name: "A" }] }] }, version: v } });
+  assert.equal(bad.status, 400);
+  const big = [{ section: "All", items: Array.from({ length: 301 }, (_, i) => ({ name: `Item ${i}` })) }];
+  assert.equal((await req("PUT", "/business/gamma-blinds", { token: t, body: { changes: { menu: big }, version: v } })).status, 400);
 });

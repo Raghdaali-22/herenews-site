@@ -82,3 +82,19 @@ npx wrangler dev
 ```
 
 For `wrangler dev`, put local settings in `.dev.vars`, which isn't committed. `GITHUB_API`, `RESEND_API` and `ANTHROPIC_BASE_URL` point the Worker at test servers.
+
+## Changes made in the portal and the editor
+
+The portal saves straight to the live listing file, which is the same file the
+editor (Decap CMS) opens, so the editor always shows what owners saved.
+
+With the editorial workflow, an edit saved in the editor but not yet published
+is a draft on its own branch (`cms/businesses/<slug>`), and publishing it writes
+the draft's whole file over the live one. So when an owner saves, the portal
+also applies the same changes to that draft, if there is one. The editor then
+shows the owner's changes in the draft too, and publishing the draft doesn't
+undo them. Fields the owner didn't change keep the draft's version. If both
+changed the same field, the owner's later save wins.
+
+Menu and offers sections can have a "Valid until" date. The site rebuilds every
+night and stops showing a section the day after that date.

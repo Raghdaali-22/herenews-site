@@ -182,6 +182,13 @@ function langOf(data) {
   return lang === "ar" || lang === "en" ? lang : "bilingual";
 }
 
+function currentMenu(menu) {
+  return asList(menu).filter(sec => {
+    const until = toTime(sec && sec.valid_until);
+    return until === null || until + 24 * 3600 * 1000 > Date.now();
+  });
+}
+
 function toTime(value) {
   if (!value) return null;
   const t = new Date(value).getTime();
@@ -453,11 +460,14 @@ module.exports = function(eleventyConfig) {
     const until = toTime(offer.valid_until);
     return until === null || until > Date.now();
   });
+  // Menu / offers sections with a "Valid until" date stop showing the day
+  // after it (the site rebuilds every night).
+  eleventyConfig.addFilter("currentMenu", menu => currentMenu(menu));
   eleventyConfig.addFilter("lines", value => String(value || "").split(/\n+/).map(l => l.trim()).filter(Boolean));
   eleventyConfig.addFilter("businessTypes", items => [...new Set(asList(items).map(i => i.data.business_type).filter(Boolean))].sort());
   // Local business search: everything the browser needs to search and
   // filter the directory (assets/directory.js), published as /data/businesses.json.
-  const menuSearchText = d => asList(d.menu)
+  const menuSearchText = d => currentMenu(d.menu)
     .map(sec => [sec && sec.section].concat(asList(sec && sec.items).map(i => i && [i.name, i.description].filter(Boolean).join(" "))).filter(Boolean).join("\n"))
     .concat(asList(d.menu_scans).map(m => m && m.text))
     .filter(Boolean).join("\n");

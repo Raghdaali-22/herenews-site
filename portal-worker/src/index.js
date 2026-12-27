@@ -234,7 +234,40 @@ async function saveBusiness(request, env, user, slug) {
   const text = serializeListing(next.data, next.body);
   if (text === file.text) return json({ ok: true, unchanged: true, version: file.sha });
   const saved = await writeText(env, fileFor(slug), text, file.sha, `Business portal: ${slug} updated by its owner`);
+  await syncDraft(env, slug, changes);
   return json({ ok: true, version: saved.sha, business: editableView(slug, next.data, next.body) });
+}
+
+// The editor (Decap CMS, editorial workflow) keeps each unpublished edit as a
+// draft on its own branch, cms/businesses/<slug>, and publishing a draft writes
+// the draft's whole file over the live one. So the same changes go into an open
+// draft too: the editor shows them, and publishing the draft doesn't undo them.
+// Fields the owner didn't touch keep the draft's version.
+export function draftBranch(slug) {
+  return `cms/businesses/${slug}`;
+}
+
+async function syncDraft(env, slug, changes) {
+  const branch = draftBranch(slug);
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const draft = await readFile(env, fileFor(slug), branch);
+      if (!draft) return;
+      const { data, body } = parseListing(draft.text);
+      const next = applyChanges(data, body, changes);
+      const text = serializeListing(next.data, next.body);
+      if (text === draft.text) return;
+      await writeText(env, fileFor(slug), text, draft.sha, `Business portal: ${slug} updated by its owner (draft kept in step)`, branch);
+      return;
+    } catch (e) {
+      // The live listing is already saved; a draft that can't be updated is
+      // logged rather than failing the owner's save.
+      if (attempt === 1 || !(e instanceof HttpError && e.status === 409)) {
+        console.error("draft sync failed", slug, e && e.message);
+        return;
+      }
+    }
+  }
 }
 
 // Uploads go to this business's own folder only. The file is sent as raw

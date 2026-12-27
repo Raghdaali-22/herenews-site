@@ -1,0 +1,12 @@
+---
+title: "Mango Lina"
+slug: "mango-lina"
+tier: "listing"
+billing: "complimentary"
+active: false
+business_type: "Restaurants & Cafés"
+description: "Mexican snack bar: chocobananos, ice cream, sorbete de carretón, fruit smoothies and elotes."
+name_ar: "مانغو لينا"
+price_level: "1"
+menu: [{"section": "Snack Bar", "items": [{"name": "ChocoBanano", "price": "$4.29"}, {"name": "ChocoFresa", "price": "$9.99"}, {"name": "ChocoFresa", "price": "$7.49"}, {"name": "Dulce Fresa", "price": "$8.99"}, {"name": "Dulce Fresa w/ Banana", "price": "$9.49"}, {"name": "Horchata 16oz", "price": "$5.49"}, {"name": "Horchata 24oz", "price": "$7.25"}, {"name": "MangoNada 16oz", "price": "$9.49"}, {"name": "MangoNada 9oz", "price": "$5.99"}, {"name": "MangoTwist", "price": "$8.99"}, {"name": "Pepino Loco", "price": "$8.99"}, {"name": "Pepino Ácido", "price": "$5.49"}, {"name": "PepinoSplit", "price": "$8.49"}, {"name": "Frappe Coffee Salvadoreño", "price": "$5.49"}]}, {"section": "Ice Cream", "items": [{"name": "Banana Split", "price": "$12.49", "description": "Flavors: Vanilla, Chocolate & Strawberry. Syrup: Chocolate, Strawberry, Caramel. Toppings: Sprinkles, Peanuts & Coconut"}, {"name": "One scoop", "price": "$5.49", "description": "Flavors: Vanilla, Chocolate & Strawberry. Syrup: Chocolate, Strawberry, Caramel. Toppings: Sprinkles, Peanuts & Coconut"}, {"name": "Two scoops", "price": "$6.99", "description": "Flavors: Vanilla, Chocolate & Strawberry. Syrup: Chocolate, Strawberry, Caramel. Toppings: Sprinkles, Peanuts & Coconut"}]}, {"section": "Sorbete de Carreton", "items": [{"name": "% Artesanal", "price": "$8.29"}]}, {"section": "Natural Fruit Smoothies", "items": [{"name": "One flavor", "price": "$7.99", "description": "Made with whole milk or almond milk. Flavors: Mango, Strawberry & Banana"}, {"name": "Three Flavors", "price": "$8.99", "description": "Made with whole milk or almond milk. Flavors: Mango, Strawberry & Banana"}, {"name": "Two flavors", "price": "$8.49", "description": "Made with whole milk or almond milk. Flavors: Mango, Strawberry & Banana"}]}, {"section": "Elote on a Stick Elote en Palo", "items": [{"name": "Combo 2 x", "price": "$8.49"}, {"name": "One", "price": "$5.49"}]}, {"section": "Elotes Locos - Elote in a Cup (Esquites)", "items": [{"name": "Big 16oz", "price": "$9.99"}, {"name": "Medium 12oz", "price": "$7.99"}, {"name": "Small 9oz", "price": "$6.99"}]}]
+---

@@ -39,7 +39,7 @@ eleventyComputed:
     {%- if bd.phone %}<a class="btn primary" href="{{ bd.phone | telHref }}" data-track-kind="call">Call {{ bd.phone | escape }}</a>{% endif %}
     {%- if bd.address %}<a class="btn" href="{{ bd.title | mapsUrl(bd.address) }}" target="_blank" rel="noopener" data-track-kind="directions">Directions</a>{% endif %}
     {%- if bd.website %}<a class="btn" href="{{ bd.website | escape }}" target="_blank" rel="noopener" data-track-kind="website">Website</a>{% endif %}
-    {%- set menuSecs = bd.menu | asList %}{% set menuFiles = bd.menu_files | asList %}
+    {%- set menuSecs = bd.menu | currentMenu %}{% set menuFiles = bd.menu_files | asList %}
     {%- set isFood = bd.business_type | isFoodBusiness %}{% set menuWord = "Menu" if isFood else "Offers & coupons" %}{% set fileWord = "menu" if isFood else "flyer" %}
     {%- if menuSecs.length or menuFiles.length %}<a class="btn" href="#menu" data-track-kind="menu">{{ "Menu" if isFood else "Offers" }}</a>
     {%- elif bd.menu_url %}<a class="btn" href="{{ bd.menu_url | escape }}" target="_blank" rel="noopener" data-track-kind="menu">Menu</a>{% endif %}
@@ -79,6 +79,7 @@ eleventyComputed:
     {%- for sec in menuSecs %}
     <div class="menu-section">
       {% if sec.section %}<h3>{{ sec.section | escape }}</h3>{% endif %}
+      {%- if sec.valid_until %}<p class="small menu-valid">Valid until {{ sec.valid_until | shortDate }}</p>{% endif %}
       <ul class="menu-items">
         {%- for it in sec.items | asList %}
         <li><span class="menu-item-name">{{ it.name | escape }}</span>{% if it.price %}<span class="menu-item-price">{{ it.price | escape }}</span>{% endif %}{% if it.description %}<span class="menu-item-desc">{{ it.description | escape }}</span>{% endif %}</li>
