@@ -341,6 +341,15 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addFilter("authorSameAs", name => (authorOf(name) || {}).sameAs || []);
 
   eleventyConfig.addGlobalData("site", { url: "https://herenews.net", name: "Here News" });
+
+  // Browsers keep /assets files for a while, so after an update they could mix
+  // new pages with an old stylesheet. Stamp every local .css/.js link with this
+  // build's id so each deploy is fetched fresh.
+  const ASSET_VERSION = Date.now().toString(36);
+  eleventyConfig.addTransform("asset-version", function (content) {
+    if (!(this.page.outputPath || "").endsWith(".html")) return content;
+    return content.replace(/((?:href|src)=")(\/assets\/[^"?#]+\.(?:css|js))(")/g, "$1$2?v=" + ASSET_VERSION + "$3");
+  });
   eleventyConfig.addGlobalData("buildYear", new Date().getFullYear());
   eleventyConfig.addFilter("absoluteUrl", (path, base) => {
     if (!path) return "";
