@@ -11,7 +11,7 @@ export const TEXT_FIELDS = { description: 400, address: 200, phone: 40, hours: 6
 export const URL_FIELDS = ["website", "booking_url", "menu_url", "instagram", "facebook", "tiktok", "youtube", "x", "linkedin", "yelp"];
 export const LIMITS = {
   body: 6000, highlights: 12, highlight: 90, hoursRows: 14,
-  gallery: 12, menuFiles: 10, menuSections: 30, menuItems: 120,
+  gallery: 12, menuFiles: 10, menuSections: 40, menuItems: 300,
   itemName: 120, itemPrice: 30, itemDesc: 300, sectionName: 80, scanText: 20000,
 };
 
@@ -61,7 +61,12 @@ export function editableView(slug, data, body) {
   out.logo = data.logo || "";
   out.image = data.image || "";
   out.gallery = list(data.gallery);
-  out.menu = list(data.menu);
+  out.menu = list(data.menu).map((s) => {
+    const sec = { ...s };
+    if (sec.valid_until) sec.valid_until = dayString(sec.valid_until);
+    else delete sec.valid_until;
+    return sec;
+  });
   out.menu_files = list(data.menu_files);
   out.menu_scans = list(data.menu_scans);
   // Read-only details the owner can't change, so the portal can preview the
@@ -174,9 +179,15 @@ export function cleanChanges(input, slug, current) {
         return item;
       }).filter((it) => it.name);
       count += items.length;
-      return { section: str(s && s.section, LIMITS.sectionName, "Menu section name"), items };
+      const sec = { section: str(s && s.section, LIMITS.sectionName, "Menu section name"), items };
+      const until = dayString(s && s.valid_until);
+      if (until) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(until) || Number.isNaN(Date.parse(until))) throw new HttpError(400, "Use a real date for \u201cValid until\u201d.");
+        sec.valid_until = until;
+      }
+      return sec;
     }).filter((s) => s.items.length || s.section);
-    if (count > LIMITS.menuItems * 4) throw new HttpError(400, "That menu is too long to save here.");
+    if (count > LIMITS.menuItems) throw new HttpError(400, `At most ${LIMITS.menuItems} items in the menu.`);
   }
 
   // Text read from uploaded menus; only kept for files that are still listed.
@@ -187,6 +198,12 @@ export function cleanChanges(input, slug, current) {
       .map((s) => ({ file: s.file, text: str(s.text, LIMITS.scanText, "Menu text"), text_ar: str(s.text_ar, LIMITS.scanText, "Arabic menu text") }));
   }
   return out;
+}
+
+// A date as YYYY-MM-DD (YAML may have read it as a Date).
+function dayString(v) {
+  if (v instanceof Date) return Number.isNaN(v.getTime()) ? "" : v.toISOString().slice(0, 10);
+  return typeof v === "string" ? v.trim().slice(0, 10) : "";
 }
 
 // Plain text of a typed menu, for search.

@@ -27,9 +27,9 @@ function contentsPath(env, file) {
   return `/repos/${env.REPO}/contents/${enc}`;
 }
 
-// Returns { text, sha } or null when the file doesn't exist.
-export async function readFile(env, file) {
-  const res = await gh(env, `${contentsPath(env, file)}?ref=${encodeURIComponent(env.BRANCH || "main")}`);
+// Returns { text, sha } or null when the file (or the branch) doesn't exist.
+export async function readFile(env, file, branch = env.BRANCH || "main") {
+  const res = await gh(env, `${contentsPath(env, file)}?ref=${encodeURIComponent(branch)}`);
   if (res.status === 404) return null;
   if (!res.ok) throw new HttpError(502, `Couldn't read from GitHub (${res.status}).`);
   const data = await res.json();
@@ -38,12 +38,12 @@ export async function readFile(env, file) {
 
 // Writes a text file. `sha` must be the version that was read, so two saves
 // can't overwrite each other silently.
-export async function writeText(env, file, text, sha, message) {
-  return writeB64(env, file, b64FromText(text), sha, message);
+export async function writeText(env, file, text, sha, message, branch) {
+  return writeB64(env, file, b64FromText(text), sha, message, branch);
 }
 
-export async function writeB64(env, file, b64, sha, message) {
-  const body = { message, content: b64, branch: env.BRANCH || "main", committer: COMMITTER };
+export async function writeB64(env, file, b64, sha, message, branch = env.BRANCH || "main") {
+  const body = { message, content: b64, branch, committer: COMMITTER };
   if (sha) body.sha = sha;
   const res = await gh(env, contentsPath(env, file), { method: "PUT", body: JSON.stringify(body) });
   if (res.status === 409 || res.status === 422) {

@@ -306,6 +306,7 @@
     var box = h('div', { class: 'portal-menu-section' }, [
       h('div', { class: 'portal-row' }, [
         h('input', { 'data-section': true, placeholder: L.sectionPh, value: sec.section || '', maxlength: '80' }),
+        h('label', { class: 'portal-valid' }, [h('span', { class: 'small', text: 'Valid until (optional)' }), h('input', { type: 'date', 'data-valid': true, value: sec.valid_until || '' })]),
         h('button', { type: 'button', class: 'btn', text: 'Remove section', on: { click: function () { if (confirm('Remove this whole section?')) { box.remove(); markDirty(); } } } })
       ]),
       items,
@@ -327,6 +328,7 @@
     return $$('.portal-menu-section').map(function (box) {
       return {
         section: $('[data-section]', box).value.trim(),
+        valid_until: $('[data-valid]', box).value,
         items: $$('.portal-menu-item', box).map(function (r) {
           return { name: $('[data-name]', r).value.trim(), price: $('[data-price]', r).value.trim(), description: $('[data-desc]', r).value.trim() };
         }).filter(function (i) { return i.name; })
@@ -550,6 +552,8 @@
   function previewData() {
     var c = collect(), d = biz.display || {};
     c.title = biz.title; c.display = d;
+    // Like the site: a section stops showing the day after its "Valid until" date.
+    c.menu = (c.menu || []).filter(function (sec) { var t = sec.valid_until ? Date.parse(sec.valid_until) : NaN; return isNaN(t) || t + 864e5 > Date.now(); });
     return c;
   }
   function renderCard(c) {
@@ -614,6 +618,7 @@
       c.menu.forEach(function (sec) {
         menuBox.appendChild(h('div', { class: 'menu-section' }, [
           sec.section ? h('h3', { text: sec.section }) : null,
+          sec.valid_until ? h('p', { class: 'small menu-valid', text: 'Valid until ' + new Date(sec.valid_until).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }) }) : null,
           h('ul', { class: 'menu-items' }, sec.items.map(function (it) {
             return h('li', {}, [
               h('span', { class: 'menu-item-name', text: it.name }),

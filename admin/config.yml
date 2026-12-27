@@ -423,6 +423,7 @@ collections:
         hint: "Restaurants & cafés: the typed menu. Every other business: current offers (e.g. offer, price or discount, details). Shown on the business page and found by the search, in English and Arabic."
         fields:
           - { label: "Section", name: "section", widget: "string", required: false, hint: "e.g. Starters, Mains, Drinks. Can be empty." }
+          - { label: "Valid until (optional)", name: "valid_until", widget: "datetime", required: false, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", hint: "For weekly ads and coupons: the section is hidden automatically after this day. Leave empty for menus and ongoing offers." }
           - label: "Items"
             name: "items"
             widget: "list"
