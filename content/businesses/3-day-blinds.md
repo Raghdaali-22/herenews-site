@@ -5,7 +5,7 @@ tier: "listing"
 billing: "complimentary"
 active: true
 business_type: "Home Services"
-description: "Custom blinds, shades, shutters and drapery with a free in-home design consultation and professional installation, buy one, get the second 50% off."
+description: "Custom blinds, shades, shutters and drapery with a free in-home design consultation and professional installation."
 name_ar: "ثري داي بلايندز | ستائر ومظلات"
 highlights: ["Free in-home design consultation","Professional measuring & installation","Motorized options","Flexible payment options","Trustpilot 4.6","A+ BBB accredited"]
 price_level: "2"
@@ -21,4 +21,4 @@ youtube: "https://www.youtube.com/user/3dayblinds"
 x: "https://x.com/3DayBlinds"
 linkedin: "https://www.linkedin.com/company/3-day-blinds"
 ---
-3 Day Blinds designs, measures and installs custom window treatments: faux wood and wood blinds, roller and solar shades, shutters, drapery and motorized options. A design consultant brings samples to your home for a free in-home consultation; the company has served homeowners for more than 45 years. Offer: buy one qualifying window covering and get the second of equal or lesser value at 50% off (offer code BGXB, expires May 31, 2026). Call 1-877-590-9284.
+3 Day Blinds designs, measures and installs custom window treatments: faux wood and wood blinds, roller and solar shades, shutters, drapery and motorized options. A design consultant brings samples to your home for a free in-home consultation; the company has served homeowners for more than 45 years. Call 1-877-590-9284.

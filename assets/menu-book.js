@@ -48,12 +48,15 @@
     var t = String(text || '');
     var m = /(up to\s+)?(\d+(?:\s*[–-]\s*\d+)?)\s*%\s*off/i.exec(t) || /save\s+()(\d+(?:\s*[–-]\s*\d+)?)\s*%/i.exec(t);
     if (m) return (m[1] ? 'Up to ' : '') + m[2].replace(/\s+/g, '') + '% off';
-    m = /\$\s?(\d+(?:\.\d\d)?)\s*off/i.exec(t) || /save\s+\$\s?(\d+(?:\.\d\d)?)/i.exec(t);
-    if (m) return '$' + m[1] + ' off';
+    m = /\$\s?(\d+(?:\.\d\d)?)\s*\(\s*reg(?:ular|\.)?\s*\$\s?(\d+(?:\.\d\d)?)\s*\)/i.exec(t);
+    if (m && Number(m[2]) > Number(m[1])) return Math.round((1 - Number(m[1]) / Number(m[2])) * 100) + '% off';
+    m = /(up to\s+)?\$\s?(\d[\d,]*(?:\.\d\d)?)\s*off/i.exec(t) || /save\s+()\$\s?(\d[\d,]*(?:\.\d\d)?)/i.exec(t);
+    if (m) return (m[1] ? 'Up to ' : '') + '$' + m[2] + ' off';
     if (/\bBOGO\b|buy\s*(?:one|1)[\s,]*get\s*(?:one|1)/i.test(t)) return 'Buy 1, get 1';
     m = /(\d+)\s*for\s*\$\s?(\d+(?:\.\d\d)?)/i.exec(t);
     if (m) return m[1] + ' for $' + m[2];
     if (/\bfree\b/i.test(t)) return 'Free item';
+    if (/discount/i.test(t)) return /military|veteran/i.test(t) ? 'Military discount' : /senior/i.test(t) ? 'Senior discount' : 'Discount';
     if (price && /^\$\s?\d+(?:\.\d\d)?$/.test(String(price).trim())) return String(price).trim() + ' deal';
     return 'Deal';
   }
@@ -108,7 +111,8 @@
   function dealScore(d) {
     var m = /^(?:Up to )?(\d+)(?:[–-](\d+))?% off/i.exec(d.label);
     if (m) return (/^up/i.test(d.label) ? 950 : 1000) + Number(m[2] || m[1]);
-    if (/^\$[\d.]+ off/.test(d.label)) return 900 + parseFloat(d.label.slice(1));
+    m = /^(?:Up to )?\$([\d,.]+) off/.exec(d.label);
+    if (m) return 900 + Math.min(parseFloat(m[1].replace(/,/g, '')), 99);
     if (d.label === 'Buy 1, get 1') return 800;
     if (/^free/i.test(d.label)) return 700;
     return d.kind === 'reader' ? 600 : d.kind === 'coupon' ? 500 : 100;

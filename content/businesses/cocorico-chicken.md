@@ -6,10 +6,11 @@ tier: "listing"
 billing: "complimentary"
 active: true
 business_type: "Restaurants & Cafés"
-description: "Restaurant on Commerce Street in Springfield: breakfast from 7 AM, chicken sandwiches, ceviche, soups and salads, wings, nuggets and kids' meals."
+description: "Halal restaurant on Commerce Street in Springfield: breakfast from 7 AM, chicken sandwiches, ceviche, soups and salads, wings, nuggets and kids' meals."
 name_ar: "كوكوريكو تشيكن"
 price_level: "1"
-tags: ["chicken", "breakfast", "ceviche", "baleadas", "دجاج"]
+amenities: ["Halal"]
+tags: ["halal", "حلال", "chicken", "breakfast", "ceviche", "baleadas", "دجاج"]
 address: "6802 Commerce St, Springfield, VA 22150"
 location: "Springfield"
 phone: "(703) 822-0124"

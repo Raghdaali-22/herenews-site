@@ -13,5 +13,6 @@ tags: ["tree service","tree removal","stump removal","hazardous tree removal","t
 service_area: "Northern Virginia (BBB lists Culpeper, VA)"
 phone: "(571) 349-0123"
 hours: "By appointment, call (571) 349-0123\n24/7 storm damage response; office hours not published. Discounts for new customers, seniors and military."
+menu: [{"section": "Offers", "items": [{"name": "Discounts for new customers, seniors and military"}]}]
 ---
 James Zamudio's Tree & Landscape brings 20 years of experience to tree care and landscaping across Northern Virginia: care and maintenance of trees, tree, stump and hazardous-tree removal, landscape installation, design and care, and hardscape work including patios, walkways, walls and drainage. The company offers free estimates, is fully insured, guarantees satisfaction and answers storm-damage calls 24/7. Discounts are available for new customers, senior citizens and military. Call 571-349-0123 or email jzamudio782@gmail.com.

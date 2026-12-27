@@ -90,7 +90,7 @@ eleventyComputed:
   {#- The menu book: hidden until "Menu" is tapped (assets/menu-book.js). Without
       JavaScript the Menu link still opens it, as a page you can swipe through. #}
   <div class="menu-book" id="menu" data-menu-book role="dialog" aria-modal="true" aria-label="{{ menuWord }}: {{ bd.title | escape }}">
-    <div class="menu-book-card">
+    <div class="menu-book-card{% if not pageCount %} is-coupons-only{% endif %}">
       <header class="menu-book-top">
         <div>
           <p class="menu-book-kicker">{{ bd.title | escape }}</p>

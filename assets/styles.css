@@ -1183,3 +1183,8 @@ html.menu-book-open{ overflow:hidden; }
 .offer-code-label{ font-size:.85rem; color:var(--muted); width:100%; }
 .deal-item .offer-code{ font-size:17px; padding:6px 10px; background:#fff; }
 .deal-all{ margin:12px 0 0; }
+/* A book with only coupons (no menu pages): stack the tickets and fill the page. */
+.menu-book-card.is-coupons-only{ height:auto; max-height:min(90vh, 920px); }
+.is-coupons-only .menu-coupons{ flex:1; min-height:0; flex-wrap:wrap; align-content:flex-start; overflow-x:hidden; overflow-y:auto; border-bottom:0; padding-bottom:24px; }
+.is-coupons-only .menu-coupon{ flex:1 1 260px; }
+@media (max-width:640px){ .menu-book-card.is-coupons-only{ height:100%; max-height:none; } }
