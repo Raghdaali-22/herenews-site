@@ -1,5 +1,11 @@
 ---
 title: "Cinnabon"
+logo: "/assets/uploads/logos/cinnabon.png"
+website: "https://www.cinnabon.com"
+instagram: "https://www.instagram.com/cinnabon"
+facebook: "https://www.facebook.com/Cinnabon"
+tiktok: "https://www.tiktok.com/@cinnabon"
+x: "https://x.com/Cinnabon"
 slug: "cinnabon"
 tier: "listing"
 billing: "complimentary"

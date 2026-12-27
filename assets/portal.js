@@ -571,6 +571,73 @@
       h('a', { class: 'publication-read', href: '#', text: 'View business →' })
     ]);
   }
+  // The menu book, as the business page shows it (assets/menu-book.js). In the
+  // preview it's shown open, inside the page, rather than over the screen.
+  function fmtDay(v) { return new Date(v).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }); }
+  function renderMenuBook(c, d) {
+    var food = biz.food !== false, book = window.HereMenuBook ? window.HereMenuBook.pack(c.menu, food) : { coupons: [], pages: c.menu.map(function (s) { return { title: s.section || L.heading, sections: [s] }; }), series: '' };
+    var files = c.menu_files, pageCount = book.pages.length + (files.length ? 1 : 0), printed = 'Printed ' + L.fileWord;
+    var coupons = [];
+    if (offerActive(d.offer)) coupons.push(h('div', { class: 'menu-coupon is-reader' }, [
+      h('p', { class: 'menu-coupon-label', text: 'Here News reader offer' }),
+      h('p', { class: 'menu-coupon-title', text: d.offer.title }),
+      d.offer.code ? h('p', { class: 'menu-coupon-code' }, [h('span', { text: d.offer.code })]) : null,
+      d.offer.terms ? h('p', { class: 'menu-coupon-small', text: d.offer.terms }) : null
+    ]));
+    book.coupons.forEach(function (sec) {
+      sec.items.forEach(function (it) {
+        coupons.push(h('div', { class: 'menu-coupon' }, [
+          h('p', { class: 'menu-coupon-label', text: sec.section }),
+          h('p', { class: 'menu-coupon-title', text: it.name }),
+          it.price ? h('p', { class: 'menu-coupon-price', text: it.price }) : null,
+          it.description ? h('p', { class: 'menu-coupon-small', text: it.description }) : null,
+          sec.valid_until ? h('p', { class: 'menu-coupon-small', text: 'Valid until ' + fmtDay(sec.valid_until) }) : null
+        ]));
+      });
+    });
+    var pages = book.pages.map(function (pg) {
+      return h('section', { class: 'menu-page', 'data-menu-page': true, 'data-title': pg.title }, pg.sections.map(function (sec) {
+        return h('div', { class: 'menu-section' }, [
+          sec.section ? h('h3', { text: sec.section }) : null,
+          sec.valid_until ? h('p', { class: 'menu-valid', text: 'Valid until ' + fmtDay(sec.valid_until) }) : null,
+          h('ul', { class: 'menu-items' }, sec.items.map(function (it) {
+            return h('li', {}, [
+              h('span', { class: 'menu-item-name', text: it.name }),
+              it.price ? h('span', { class: 'menu-item-price', text: it.price }) : null,
+              it.description ? h('span', { class: 'menu-item-desc', text: it.description }) : null
+            ]);
+          }))
+        ]);
+      }));
+    });
+    if (files.length) pages.push(h('section', { class: 'menu-page', 'data-menu-page': true, 'data-title': printed }, [
+      h('h3', { text: printed }),
+      h('div', { class: 'menu-files' }, files.map(function (f, i) {
+        return isPdf(f)
+          ? h('a', { class: 'btn', href: '#', text: 'View ' + L.fileWord + ' (PDF)' + (files.length > 1 ? ' ' + (i + 1) : '') })
+          : h('a', { class: 'menu-file-thumb', href: '#' }, [thumb(f, L.page + ' ' + (i + 1))]);
+      }))
+    ]));
+    var tabs = book.pages.map(function (pg, i) { return h('button', { type: 'button', 'data-menu-go': String(i), text: pg.title }); });
+    if (files.length) tabs.push(h('button', { type: 'button', 'data-menu-go': String(book.pages.length), text: printed }));
+    var el = h('div', { class: 'menu-book is-inline', 'data-preview-menu': true }, [h('div', { class: 'menu-book-card' }, [
+      h('header', { class: 'menu-book-top' }, [h('div', {}, [
+        h('p', { class: 'menu-book-kicker', text: c.title }),
+        h('h2', { text: L.heading }),
+        book.series ? h('p', { class: 'menu-book-series', text: book.series }) : null
+      ])]),
+      coupons.length ? h('div', { class: 'menu-coupons' }, coupons) : null,
+      pageCount > 1 ? h('nav', { class: 'menu-book-tabs' }, tabs) : null,
+      pageCount ? h('div', { class: 'menu-book-pages', 'data-menu-pages': true }, pages) : null,
+      pageCount > 1 ? h('footer', { class: 'menu-book-nav' }, [
+        h('button', { type: 'button', class: 'menu-flip', 'data-menu-prev': true }, ['← ', h('span')]),
+        h('p', { class: 'menu-book-count', 'data-menu-count': true }),
+        h('button', { type: 'button', class: 'menu-flip', 'data-menu-next': true }, [h('span'), ' →'])
+      ]) : null
+    ])]);
+    if (window.HereMenuBook) setTimeout(function () { window.HereMenuBook.init(el, { inline: true }); }, 0);
+    return el;
+  }
   function renderPage(c) {
     var d = c.display, kids = [];
     kids.push(h('p', { class: 'article-back' }, [h('a', { href: '#', text: '← Local businesses' })]));
@@ -613,30 +680,7 @@
       h('h2', { class: 'small-heading', text: 'What they offer' }),
       h('ul', {}, c.highlights.map(function (x) { return h('li', { text: x }); }))
     ]));
-    if (hasMenu) {
-      var menuBox = h('section', { class: 'business-menu', 'data-preview-menu': true }, [h('h2', { class: 'small-heading', text: L.heading })]);
-      c.menu.forEach(function (sec) {
-        menuBox.appendChild(h('div', { class: 'menu-section' }, [
-          sec.section ? h('h3', { text: sec.section }) : null,
-          sec.valid_until ? h('p', { class: 'small menu-valid', text: 'Valid until ' + new Date(sec.valid_until).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }) }) : null,
-          h('ul', { class: 'menu-items' }, sec.items.map(function (it) {
-            return h('li', {}, [
-              h('span', { class: 'menu-item-name', text: it.name }),
-              it.price ? h('span', { class: 'menu-item-price', text: it.price }) : null,
-              it.description ? h('span', { class: 'menu-item-desc', text: it.description }) : null
-            ]);
-          }))
-        ]));
-      });
-      if (c.menu_files.length) {
-        menuBox.appendChild(h('div', { class: 'menu-files' }, c.menu_files.map(function (f, i) {
-          return isPdf(f)
-            ? h('a', { class: 'btn', href: '#', text: 'View ' + L.fileWord + ' (PDF)' + (c.menu_files.length > 1 ? ' ' + (i + 1) : '') })
-            : h('a', { class: 'menu-file-thumb', href: '#' }, [thumb(f, L.page + ' ' + (i + 1))]);
-        })));
-      }
-      kids.push(menuBox);
-    }
+    if (hasMenu) kids.push(renderMenuBook(c, d));
     if (c.gallery.length) kids.push(h('section', { class: 'business-gallery' }, [
       h('h2', { class: 'small-heading', text: 'Photos' }),
       h('div', { class: 'gallery-grid' }, c.gallery.map(function (g) { return h('a', { href: '#' }, [thumb(g, c.title + ' photo')]); }))

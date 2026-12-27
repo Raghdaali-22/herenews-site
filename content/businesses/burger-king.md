@@ -1,5 +1,9 @@
 ---
 title: "Burger King"
+website: "https://www.bk.com"
+instagram: "https://www.instagram.com/burgerking"
+facebook: "https://www.facebook.com/BurgerKing"
+x: "https://x.com/burgerking"
 slug: "burger-king"
 tier: "listing"
 billing: "complimentary"

@@ -1,5 +1,6 @@
 ---
 title: "Cocorico Chicken"
+logo: "/assets/uploads/logos/cocorico-chicken.png"
 slug: "cocorico-chicken"
 tier: "listing"
 billing: "complimentary"

@@ -463,6 +463,8 @@ module.exports = function(eleventyConfig) {
   // Menu / offers sections with a "Valid until" date stop showing the day
   // after it (the site rebuilds every night).
   eleventyConfig.addFilter("currentMenu", menu => currentMenu(menu));
+  // Pages and coupons of the menu book (assets/menu-book.js groups them the same way in the portal preview).
+  eleventyConfig.addFilter("menuBook", (menu, food) => require("./assets/menu-book.js").pack(asList(menu), food !== false));
   eleventyConfig.addFilter("lines", value => String(value || "").split(/\n+/).map(l => l.trim()).filter(Boolean));
   eleventyConfig.addFilter("businessTypes", items => [...new Set(asList(items).map(i => i.data.business_type).filter(Boolean))].sort());
   // Local business search: everything the browser needs to search and
