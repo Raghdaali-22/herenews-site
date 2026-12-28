@@ -15,7 +15,7 @@ ads: true
 ---
 
 
-**SPRINGFIELD, Va.** — Fairfax County Public Schools students return to class Jan. 4 after a 16-day winter break, and the division's calendar shows a steady run of holidays, teacher workdays and early dismissals through June — dates that local business owners say they plan around even when they have no children in school.
+**SPRINGFIELD, Va.**: Fairfax County Public Schools students return to class Jan. 4 after a 16-day winter break, and the division's calendar shows a steady run of holidays, teacher workdays and early dismissals through June, dates that local business owners say they plan around even when they have no children in school.
 
 According to the division's 2026-27 calendar, students have six more days off before summer: Jan. 18 for Martin Luther King Jr.'s Birthday, Feb. 15 for Washington's Birthday and Presidents' Day, March 9 for Eid al-Fitr, March 22-26 for spring break, May 17 for Eid al-Adha and May 31 for Memorial Day. The last day of school is June 16.
 
@@ -25,13 +25,13 @@ The 2027-28 calendar, posted by FCPS as its standard school year calendar, opens
 
 ## Why it matters to owners
 
-Business owners do not need a child in class to feel a school calendar. A 180,559-student division — the figure the calendar site lists for Fairfax County — changes the shape of the day for everyone: buses and parents on the roads at 7 and 3, teenagers available for shifts only after 3:30, and a long list of days when the customers a business counts on are at home or out of town.
+Business owners do not need a child in class to feel a school calendar. A 180,559-student division, the figure the calendar site lists for Fairfax County, changes the shape of the day for everyone: buses and parents on the roads at 7 and 3, teenagers available for shifts only after 3:30, and a long list of days when the customers a business counts on are at home or out of town.
 
 Those dates land on the bottom line in ordinary ways. A restaurant near a school loses the lunch rush on a teacher workday. A home-services company finds it easier to schedule a crew during spring break, when driveways are empty. A shop hiring seasonal help knows that a 16-year-old can work late in June, not in March. Even a business with no school-age customers still has employees who need childcare on the 10 days in 2027 when buildings are closed but offices are not.
 
 The calendar also interacts with religious observance. Eid al-Fitr, which falls March 9 in 2027, and Eid al-Adha, May 5 in 2028, are full closures, which means Muslim-owned businesses and their Muslim staff can plan around a day the whole district takes off. Diwali, new to the 2027-28 list as a closure, does the same for a growing part of the county's customer base.
 
-Owners who set budgets, staffing and promotions by the school year rather than the calendar year get the better end of the schedule. Back-to-school buying peaks in mid-August, not January. Holiday-season staffing is set by the December break, which in 2027 starts Dec. 20. And the quiet weeks — late June through early August, the last week of December, spring break — are when many small operators schedule maintenance, inventory or time off.
+Owners who set budgets, staffing and promotions by the school year rather than the calendar year get the better end of the schedule. Back-to-school buying peaks in mid-August, not January. Holiday-season staffing is set by the December break, which in 2027 starts Dec. 20. And the quiet weeks (late June through early August, the last week of December, spring break) are when many small operators schedule maintenance, inventory or time off.
 
 ## Where to buy the calendar you write on
 
