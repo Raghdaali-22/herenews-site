@@ -10,7 +10,7 @@ featured: false
 pinned: false
 author: Ali Gamal
 image: /assets/uploads/r2pacy9v-20261227-210837.png
-image_size: medium
+image_size: full
 ads: true
 ---
 
