@@ -14,7 +14,7 @@ image: /assets/uploads/lake-sunset-golden-hour-20261231-163241.jpg
 image_size: full
 ads: true
 ---
-SPRINGFIELD, Va. — Fairfax County wants residents on a trail Friday with a camera in hand.
+SPRINGFIELD, Va.: Fairfax County wants residents on a trail Friday with a camera in hand.
 
 The Fairfax County Park Authority's First Hike Fairfax photo contest returns for 2027, asking hikers to walk any Park Authority trail on New Year's Day, take a picture along the way and submit it online by noon Saturday, Jan. 2.
 
@@ -24,13 +24,13 @@ The Park Authority will post the submission link on its contest page, [fairfaxco
 
 The contest is open to amateur and professional photographers of all ages. Only one photo per person will be accepted, though individual family members may enter separately. Entries must be in JPG format, preferably under 5 megabytes and no more than 16 megabytes, and must state the date and the trail where the photo was taken.
 
-Cropping, red-eye removal, filters and corrective adjustments are permitted. Significant alteration is not, and neither are borders, frames, backgrounds, watermarks, dates, signatures or copyright marks. Photos that show violations of park rules — an unleashed dog, a hiker off the trail, a visit after closing — will be disqualified. Sharing a photo on social media with the hashtag #FirstHikeFairfax is welcome, but it does not count as an entry.
+Cropping, red-eye removal, filters and corrective adjustments are permitted. Significant alteration is not, and neither are borders, frames, backgrounds, watermarks, dates, signatures or copyright marks. Photos that show violations of park rules (an unleashed dog, a hiker off the trail, a visit after closing) will be disqualified. Sharing a photo on social media with the hashtag #FirstHikeFairfax is welcome, but it does not count as an entry.
 
 Submitting a photo grants the Park Authority and the Fairfax County Park Foundation nonexclusive rights to use it in advertising, on websites and in publications; entrants keep their own usage rights, and no payment or credit is promised beyond the prizes.
 
 **The prizes**
 
-The Fairfax County Park Foundation sponsors seven awards. The People's Choice and Judges' Choice winners each receive a $100 Park Authority gift card or a 25-visit FCPA Rec Center Discount Fast Pass valued at $175. The Director's Choice winner receives a $100 gift card. Four Best in Show prizes — for scenery and landscapes, people, wildlife, and pets — carry $75 gift cards.
+The Fairfax County Park Foundation sponsors seven awards. The People's Choice and Judges' Choice winners each receive a $100 Park Authority gift card or a 25-visit FCPA Rec Center Discount Fast Pass valued at $175. The Director's Choice winner receives a $100 gift card. Four Best in Show prizes (for scenery and landscapes, people, wildlife, and pets) carry $75 gift cards.
 
 The Park Authority will announce the Director's Choice, Judges' Choice and Best in Show winners on Jan. 7. Voting for People's Choice opens that day and closes at 5 p.m. Jan. 12, with the winner announced by Jan. 14.
 
@@ -46,7 +46,7 @@ The agency's flyer and its Dec. 3 announcement describe more than 334 miles of P
 
 **Huntley Meadows Park**, at 3701 Lockheed Blvd. in Alexandria, is a wetland with a boardwalk that has been productive ground for contest entrants. Dogs are not allowed on the boardwalk, and bicycles are restricted to the South Kings Highway trail.
 
-> "Starting the year outdoors sets a positive tone for the months ahead. Our parks provide welcoming spaces where people can move, reflect and build a deeper connection to nature all year long." — Jai Cole, Park Authority executive director, in January, when the 2026 winners were announced
+> "Starting the year outdoors sets a positive tone for the months ahead. Our parks provide welcoming spaces where people can move, reflect and build a deeper connection to nature all year long.": Jai Cole, Park Authority executive director, in January, when the 2026 winners were announced
 
 **Last year's winners**
 
